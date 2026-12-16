@@ -104,6 +104,11 @@ deploys `build/` to Pages.
   snapshots via `asset()`, the `explorer` db); tests use `testing.ts` (jsdom, files from disk). Lessons that show a real page load it with
   `snapshotPage(day, url)` (both files have it) inside `$effect`. The Explorer UI only
   renders traces and never re-implements stage logic.
+- **`src/lib/explorer/`** (the Explorer, page in `routes/[lang=lang]/explorer/`): pure `layout.ts` (canvas geometry
+  from the config), `summary.ts` (readouts from a trace), `presets.ts` (config + World events + EN/DE story; every
+  claim pinned on both engines in `presets.test.ts`), `text.ts` (all wording, `de: Text` typed against `en`; a new
+  log code in the engine needs a line here, `text.test.ts` checks it). `session.svelte.ts` holds the state and runs
+  the days; the components only render it.
 - **Python `requests` shim** (`python/requestsShim.ts`): in Pyodide, `requests` serves the snapshots of
   `<PythonPanel day=…>` (default: latest), with 403 for the default User-Agent, like the real site. API URLs (`/w/api.php`) are answered from the saved API responses (`prop=revisions`
   by title, that day's revision; `list=categorymembers` with `continue`); `etl/sources/wikiApi.ts` is the TS twin

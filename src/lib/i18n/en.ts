@@ -21,7 +21,7 @@ export default {
 		'Put a whole pipeline together from its pieces and run it over several days while the sources change.',
 	'explorer.title': 'Pipeline Explorer',
 	'explorer.intro':
-		'Coming soon: build the NFL pipeline from its pieces, run it day after day, and see what each piece changes in the tables at the end.',
+		'Build the NFL pipeline from its pieces, run it day after day over saved Wikipedia pages, and see what each piece changes in the tables at the end.',
 	'credits.wikipedia': 'Source pages: Wikipedia, CC BY-SA 4.0 (saved snapshots).',
 	'nav.home': 'Home',
 	'nav.menu': 'Menu',

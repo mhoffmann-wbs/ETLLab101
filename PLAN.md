@@ -160,9 +160,20 @@ head coaches change every day (Patriots: Belichick → Mayo → Vrabel). One cap
       at cmlimit 10, 69 members, 32 in ns 0), `csv-encodings` (the Chiefs' en dashes, `E2 80 93` vs `96`, mojibake
       vs `UnicodeDecodeError`). `runSnippet` now runs in a temporary cwd
 
-### Phase 5 – Explorer MVP
+### Phase 5 – Explorer MVP ✅ (2026-12-16)
 
-- [ ] Canvas, inspector, timeline, target tables, 2–3 presets
+- [x] `src/lib/explorer/` (2026-12-16): `layout.ts` (canvas geometry from the config: the lane source → fetch →
+      extract → transform → validate → load fanning out to the four tables, a quarantine node when a rule
+      quarantines, ✕ and "+" for validate/load), `summary.ts` (node readouts and status from a day's trace),
+      `presets.ts`, `text.ts` (EN/DE, every log code worded), `links.ts`, `session.svelte.ts` (runs day after day
+      on the `explorer` db through one queue; any config or dialect change starts over; a packet plays along the
+      edges, none with reduced motion). Components: `Canvas`, `Timeline` (run next/all, start over, skip; rows per
+      table after each day), `Inspector` (settings bound to the config, what the piece did on the day shown, how it
+      works, module links), `DayDetail`, `Settings`; the page adds a SqlPanel on the `explorer` db (its "Reset
+      database" starts over). Presets, each story pinned on both engines in `presets.test.ts`: "Built for today's
+      page" (caption finder: only 2026 loads), "The 403 wall" (no User-Agent: one request a day, retries or not),
+      "62001 championships" (glued text: 10 range warnings, loaded anyway; quarantine → 22 rows). a11y: zero
+      violations idle and after a run (every inspector view, light/dark, EN/DE); narrow widths scroll the canvas
 
 ### Phase 6 – Chapters 3–5
 
@@ -179,6 +190,12 @@ head coaches change every day (Patriots: Belichick → Mayo → Vrabel). One cap
 - [ ] Full a11y audit (light/dark, EN/DE, W=500), deploy
 
 ## Additional examples (backlog)
+
+- Explorer: outline the cells of a target table that changed since the day before; more presets from the plan
+  ("run it twice", "coach carousel", "the rename", "label drift", "partial failure", "the silent zero", "markup
+  drift"; Phase 7). Facts found for them: with the table found by header names but the columns by position,
+  2019–2022 fetch team pages that do not exist (404s); by header names everywhere, the team keyed by name grows
+  to 35 rows through the renames, and 2022 loads 0 league championships for nearly every team (the "(6)" form).
 
 - `extract-web/table-grid`: the 2019/2020 layout (no Conference column, the conference as a `colspan=8` row) as a
   second example; a colspan example; `pd.read_html` on the same table in the Python panel.

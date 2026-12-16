@@ -23,7 +23,7 @@ export default {
 		'Setze eine ganze Pipeline aus ihren Teilen zusammen und lass sie über mehrere Tage laufen, während sich die Quellen ändern.',
 	'explorer.title': 'Pipeline-Explorer',
 	'explorer.intro':
-		'Bald hier: Du baust die NFL-Pipeline aus ihren Teilen, lässt sie Tag für Tag laufen und siehst, was jedes Teil an den Tabellen am Ende ändert.',
+		'Bau die NFL-Pipeline aus ihren Teilen, lass sie Tag für Tag über gespeicherte Wikipedia-Seiten laufen und sieh, was jedes Teil an den Tabellen am Ende ändert.',
 	'credits.wikipedia': 'Quellseiten: Wikipedia, CC BY-SA 4.0 (gespeicherte Schnappschüsse).',
 	'nav.home': 'Start',
 	'nav.menu': 'Menü',
