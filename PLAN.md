@@ -1,0 +1,133 @@
+# ETLLab101 – Implementation Plan
+
+## Decisions
+
+| Topic       | Decision                                                                                                                                                                                                                 |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Framework   | SvelteKit 3 + adapter-static, mdsvex, d3 for scales only. The shell is copied from SQLLab101                                                                                                                             |
+| Routing     | Prerendered `/{lang}/{chapter}/{module}`, `/{lang}/explorer/`                                                                                                                                                            |
+| Languages   | EN/DE. Identifiers, SQL and data stay English. The text never names a target audience                                                                                                                                    |
+| Execution   | Real engines + bundled snapshots: a pure-TS ETL engine for the visuals, real PGlite/SQLite for Load, and a Pyodide Python panel (from StatLab101) that mirrors each step                                                 |
+| Data        | NFL from saved Wikipedia HTML snapshots (CC BY-SA, credited in the footer). Real historical revisions; only failure events (403, timeout) are synthetic and marked as such                                               |
+| Dialects    | SQLLab's dialect switch: PostgreSQL (PGlite) and SQLite run in a Worker, MySQL is notes mode. Upsert syntax (`ON CONFLICT` vs `ON DUPLICATE KEY … AS new`) is a teaching point                                           |
+| Explorer    | RAG Explorer's ideas in Svelte: a canvas with "+" adders and ✕, an inspector, a timeline of runs (Day 1…N), presets with "what to notice", A/B compare, a setups × presets scoreboard, a step player. No graded missions |
+| Module text | Intuition → interactive visual → Python and/or SQL panel → TryThis → takeaway                                                                                                                                            |
+| Notebook    | `notebook_example.ipynb` is fixed and extended in place, gitignored, never committed (the user moves it)                                                                                                                 |
+| Tests       | Vitest: engine claims on both SQL engines, the TS ETL engine against fixtures from the fixed Python functions, preset stories, registry EN/DE coverage                                                                   |
+| Deploy      | GitHub Actions → Pages (`deploy.yml` identical to the siblings')                                                                                                                                                         |
+
+Assumptions (change them if you like): repo name `ETLLab101` on GitHub Pages under `/ETLLab101`; `/` redirects by
+browser language; light/dark theme follows the OS with a toggle; PostgreSQL is the default dialect.
+
+## Notebook findings (verified live on 2026-12-16)
+
+1. Every request gets 403: Wikipedia blocks the default `python-requests` User-Agent. → A shared `requests.Session` with a descriptive UA, a timeout, a polite delay and retries.
+2. `established_year` is always None: the infobox label is "Founded" now, not "Established". → An alias list.
+3. `owner` is always None: the label is "Owner"/"Owners", not "Owner(s)". → An alias list.
+4. Patriots `league_championships = 62001`: `get_text(strip=True)` glues "6" to "(2001…". → `get_text(' ', strip=True)` + an anchored regex.
+5. Washington `colors = None`: the parsing path misses plain-text cells. → The td text without `<sup>`.
+6. `NameError: teams_to_push_df` in the Task 3.1 solution. → Push `static_teams_df`.
+7. Smaller fixes:
+   - Task 2.4's description names the wrong signature.
+   - `VALUES(col)` in `ON DUPLICATE KEY UPDATE` is deprecated → use a row alias.
+   - bs4 `text=` → `string=`.
+   - A missing caption crashes before the None check.
+   - `pymysql` is a missing requirement.
+
+## Architecture (target)
+
+- **Shell** (done, from SQLLab101): routes, `paths.ts`, i18n, `ui/`, viz basics, the registry,
+  `sql/engines` (named databases `lessons` / `explorer` / `scratch`, empty NFL schema from `sql/dataset`),
+  `sql/dialects` (load-related notes only), `editor/`, `python/` (from StatLab101), `scripts/`, `deploy.yml`.
+- **`src/lib/etl/`**: pure TS, no UI.
+  - `sources/`: snapshot index; `World` per day (`fetch(url) → { status, html }`, also 403/429/timeout).
+  - `html/`: parsing via `DOMParser` in the browser and `linkedom` in tests; grid reconstruction (rowspan/colspan);
+    infobox label→value; text-extraction modes (glued vs separated).
+  - `transform/`: cleaners (footnotes), coercion, label/name aliases, normalise to the four tables, dedupe.
+  - `validate/`: rules → pass / quarantine / fail.
+  - `load/`: SQL generation per dialect and strategy (replace / append / upsert / SCD2, with or without a
+    transaction), run on the real engine.
+  - `pipeline.ts`: `runPipeline(config, day, db) → Trace` (one stage record per stage, `skipped` when off);
+    `runTimeline(config, days)` → traces + table states after each day.
+  - `presets.ts`, `setups.ts`: scenarios and named configs, as in RAG Explorer.
+- **Fixtures invariant**: `scripts/gen_fixtures.py` runs the fixed notebook functions (bs4/pandas) on every snapshot
+  → `src/lib/etl/__fixtures__/python.json`. The TS extractors/transforms must match it.
+- **Snapshots**: `scripts/snapshot_wiki.py` fetches historical revisions via the Wikipedia API (`rvstart`) for a few
+  dates and trims each page to the teams table + infobox → `static/snapshots/<day>/…`. Candidate days: 2019, 2020,
+  2022, 2024, 2026, chosen to show real changes (Oakland → Las Vegas Raiders, Redskins → Football Team →
+  Commanders, coach changes, label drift).
+- **Pyodide `requests` shim**: the worker installs a fake `requests` module that maps Wikipedia URLs to snapshot
+  files, so snippets keep realistic code. The panel note says it reads snapshots.
+- **Explorer UI** (`routes/[lang]/explorer/`, `lib/explorer/`):
+  - **Canvas**: lanes sources → extract → transform → validate → load → tables; `buildLayout()`; "+" adders and ✕;
+    SVG `animateMotion`.
+  - **Timeline bar**: Day 1…N, "run next day" / "run all", row-count sparklines.
+  - **Inspector**: playground + explanation + links to modules.
+  - **Target tables**: SqlPanel on the `explorer` db.
+  - **Presets**: "the 403 wall", "62001", "run it twice", "coach carousel" (SCD2), "the rename", "label drift",
+    "partial failure".
+  - **A/B compare**, **scoreboard**, **step player** with captions.
+
+## Chapters
+
+0. **Pipelines 101**: what ETL is, extract/transform/load as functions, ETL vs ELT, batch vs streaming, idempotency teaser
+1. **Extract: the web**: HTTP requests & status codes (403/User-Agent, 429, timeouts), polite scraping (robots, rate limits, licence), HTML/DOM & selectors, ⭐ table grids with rowspan/colspan (an interactive grid builder, the reference module), infobox label→value parsing, text-extraction pitfalls (the 62001 bug)
+2. **Extract: other sources**: Wikipedia API vs scraping, JSON & flattening nested data, pagination, CSV & encodings
+3. **Transform: cleaning**: regex cleaning (footnotes), type coercion ("1959; 67 years ago"), NULLs & defaults, name normalisation (Redskins → Football Team → Commanders)
+4. **Transform: shaping**: normalising into tables, natural vs surrogate keys, merges & lost rows (inner-merge drop), dedupe
+5. **Load**: schema & FK load order, full refresh vs append vs upsert, SCD Type 2 history (personnel), transactions & partial failure, row-by-row vs bulk
+6. **Data quality**: validation rules/contracts, schema drift detection, quarantine (dead-letter), reconciliation counts
+7. **Running pipelines**: incremental loads & change detection (hashes/watermarks), retries & backoff, run logs/observability, DAGs & scheduling, testing pipelines with fixtures/snapshots
+
+## Phases
+
+### Phase 0 – Setup ✅ (2026-12-16)
+
+- [x] git init; `.gitignore` incl. `notebook_example.ipynb`
+- [x] Copy the SQLLab101 shell. Leave out `teach/`, missions, sandbox, the bookshop dataset, StepPlayer, TableView and SchemaDiagram. Add `python/` from StatLab101 (+ highlight.js)
+- [x] Empty NFL target schema as the dataset; trim the dialect notes to load-related ones; rewrite the engine tests on the NFL schema
+- [x] i18n, brand, chapters 0–7, Explorer placeholder route, Wikipedia credit in the footer
+- [x] CLAUDE.md, PLAN.md; check / lint / test / build green; a11y audit light + dark at zero violations
+
+### Phase 1 – Notebook
+
+- [ ] Fix findings 1–7 in place
+- [ ] Part 5 "Make it trustworthy": validation checks (32 teams, ranges, catches 62001), an idempotency test (run twice), a label-drift alias map, a reflection on snapshots vs live sources
+- [ ] Run end to end against live Wikipedia + a local MySQL, twice (or report what couldn't be run)
+
+### Phase 2 – Snapshots & fixtures
+
+- [ ] `scripts/snapshot_wiki.py` (historical revisions, trimmed) → `static/snapshots/`
+- [ ] `scripts/gen_fixtures.py` + `.venv` setup documented in CLAUDE.md
+
+### Phase 3 – ETL engine core
+
+- [ ] `src/lib/etl/` sources, html, transform, validate, load, pipeline + tests against the Python fixtures
+- [ ] The Pyodide `requests` shim
+
+### Phase 4 – Chapters 0–2
+
+- [ ] ⭐ `extract-web/table-grid` first (reference module); then remove `handleUnseenRoutes: 'warn'` from `vite.config.ts` and the `skipIf` in `registry.test.ts`
+- [ ] The remaining modules of chapters 0–2
+
+### Phase 5 – Explorer MVP
+
+- [ ] Canvas, inspector, timeline, target tables, 2–3 presets
+
+### Phase 6 – Chapters 3–5
+
+- [ ] Transform & load modules, each linked from the matching Explorer nodes
+
+### Phase 7 – Explorer complete
+
+- [ ] All presets, A/B compare, scoreboard, step player with captions
+
+### Phase 8 – Chapters 6–7 & polish
+
+- [ ] Quality and operations modules
+- [ ] Each chapter's own `ChapterArt` (replace the `BORROWED` map)
+- [ ] Full a11y audit (light/dark, EN/DE, W=500), deploy
+
+## Additional examples (backlog)
+
+- (none yet)

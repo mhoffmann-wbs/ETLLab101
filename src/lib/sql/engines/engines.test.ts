@@ -1,0 +1,237 @@
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { datasetScript, targetTables } from '../dataset/index.ts';
+import type { Engine, ExecOutcome, Runnable, StatementResult } from '../types.ts';
+import { createNodeEngine } from './node.ts';
+
+const both = ['postgres', 'sqlite'] as const;
+const engines = {} as Record<Runnable, Engine>;
+
+beforeAll(async () => {
+	for (const d of both) {
+		engines[d] = await createNodeEngine(d);
+		await engines[d].reset(datasetScript(d));
+	}
+}, 30_000);
+
+afterAll(async () => {
+	for (const e of Object.values(engines)) await e.close();
+});
+
+const fresh = async () => {
+	for (const d of both) await engines[d].reset(datasetScript(d));
+};
+
+function only(outcome: ExecOutcome): StatementResult {
+	if (!outcome.ok) throw new Error(outcome.error);
+	expect(outcome.results).toHaveLength(1);
+	return outcome.results[0];
+}
+
+async function last(d: Runnable, sql: string): Promise<StatementResult> {
+	const r = await engines[d].exec(sql);
+	if (!r.ok) throw new Error(`${d}: ${r.error}`);
+	return r.results.at(-1)!;
+}
+
+const addTeam = (name: string, city: string) =>
+	`INSERT INTO teams (team_name, city) VALUES ('${name}', '${city}')`;
+
+describe.each(both)('%s engine', (dialect) => {
+	it('starts with the four empty target tables', async () => {
+		await fresh();
+		for (const t of targetTables) {
+			const r = only(await engines[dialect].exec(`SELECT COUNT(*) AS n FROM ${t}`));
+			expect(r.rows[0][0], t).toBe(0);
+			expect(r.columns[0]).toEqual({ name: 'n', kind: 'number' });
+		}
+	});
+
+	it('numbers teams by itself (autoId) and reports one result per statement', async () => {
+		await fresh();
+		const out = await engines[dialect].exec(
+			`${addTeam('Buffalo Bills', 'Orchard Park')}; ${addTeam('Miami Dolphins', 'Miami Gardens')}; SELECT team_id FROM teams ORDER BY team_id`
+		);
+		if (!out.ok) throw new Error(out.error);
+		expect(out.results.map((r) => r.command)).toEqual(['INSERT', 'INSERT', 'SELECT']);
+		expect(out.results[2].rows).toEqual([[1], [2]]);
+	});
+
+	it('returns SQL errors instead of throwing, and keeps working afterwards', async () => {
+		const bad = await engines[dialect].exec('SELECT nope FROM teams');
+		expect(bad.ok).toBe(false);
+		if (!bad.ok) expect(bad.error).toMatch(/nope/);
+		expect(only(await engines[dialect].exec('SELECT 1 AS one')).rows).toEqual([[1]]);
+	});
+
+	it('keeps dates as ISO strings', async () => {
+		await fresh();
+		const r = await last(
+			dialect,
+			`${addTeam('Buffalo Bills', 'Orchard Park')}; INSERT INTO personnel (team_id, head_coach, extraction_date) VALUES (1, 'Sean McDermott', '2024-09-01'); SELECT extraction_date FROM personnel`
+		);
+		expect(r.rows[0][0]).toBe('2024-09-01');
+		expect(r.columns[0].kind).toBe('date');
+	});
+
+	it('enforces foreign keys: a conference row needs its team first', async () => {
+		await fresh();
+		const out = await engines[dialect].exec(
+			"INSERT INTO conferences (team_id, conference, division) VALUES (99, 'AFC', 'East')"
+		);
+		expect(out.ok).toBe(false);
+	});
+
+	it('enforces the natural key: a second team with the same name fails', async () => {
+		await fresh();
+		const out = await engines[dialect].exec(
+			`${addTeam('Buffalo Bills', 'Orchard Park')}; ${addTeam('Buffalo Bills', 'Buffalo')}`
+		);
+		expect(out.ok).toBe(false);
+	});
+
+	it('upsert: ON CONFLICT … DO UPDATE updates instead of failing', async () => {
+		await fresh();
+		const r = await last(
+			dialect,
+			`${addTeam('Oakland Raiders', 'Oakland')};
+			INSERT INTO teams (team_name, city) VALUES ('Oakland Raiders', 'Las Vegas')
+			  ON CONFLICT (team_name) DO UPDATE SET city = excluded.city;
+			SELECT team_id, city FROM teams`
+		);
+		expect(r.rows).toEqual([[1, 'Las Vegas']]);
+	});
+
+	it('reset restores the empty schema after changes', async () => {
+		const e = engines[dialect];
+		await e.exec(addTeam('Buffalo Bills', 'Orchard Park'));
+		await e.reset(datasetScript(dialect));
+		expect(only(await e.exec('SELECT COUNT(*) FROM teams')).rows[0][0]).toBe(0);
+	});
+});
+
+describe('dialect notes hold in the real engines', () => {
+	it('returning: both engines return the changed rows', async () => {
+		await fresh();
+		for (const d of both) {
+			const r = await last(
+				d,
+				`${addTeam('Oakland Raiders', 'Oakland')}; UPDATE teams SET city = 'Las Vegas' WHERE team_id = 1 RETURNING team_id, team_name`
+			);
+			expect(r.rows).toEqual([[1, 'Oakland Raiders']]);
+		}
+	});
+
+	it('updateCount: both engines count rows that keep their value', async () => {
+		await fresh();
+		for (const d of both) {
+			const r = await last(
+				d,
+				`${addTeam('Buffalo Bills', 'Orchard Park')}; UPDATE teams SET city = city`
+			);
+			expect(r.rowsAffected).toBe(1);
+		}
+	});
+
+	it('typeCheck: PostgreSQL rejects text in an integer column, SQLite stores it', async () => {
+		await fresh();
+		const sql = `${addTeam('Buffalo Bills', 'Orchard Park')}; UPDATE teams SET established_year = 'unknown'`;
+		expect((await engines.postgres.exec(sql)).ok).toBe(false);
+		const r = await last('sqlite', `${sql}; SELECT established_year FROM teams`);
+		expect(r.rows).toEqual([['unknown']]);
+	});
+
+	it('varcharLength: SQLite ignores the length', async () => {
+		const sql = "CREATE TABLE v (c VARCHAR(3)); INSERT INTO v VALUES ('abcd')";
+		expect((await engines.postgres.exec(sql)).ok).toBe(false);
+		expect((await engines.sqlite.exec(sql)).ok).toBe(true);
+		await fresh();
+	});
+
+	it('foreignKeyCheck: SQLite checks only with the pragma on', async () => {
+		await fresh();
+		const sql =
+			"INSERT INTO conferences (team_id, conference, division) VALUES (99, 'AFC', 'East')";
+		expect((await engines.sqlite.exec(`PRAGMA foreign_keys = OFF; ${sql}`)).ok).toBe(true);
+		await engines.sqlite.exec('PRAGMA foreign_keys = ON');
+		await fresh();
+	});
+});
+
+describe('transactions', () => {
+	const teams = async (d: Runnable) =>
+		only(await engines[d].exec('SELECT COUNT(*) FROM teams')).rows[0][0];
+	/** Runs with continueOnError; returns each statement's command, or `!` + its error. */
+	const steps = async (d: Runnable, sql: string) => {
+		const out = await engines[d].exec(sql, { continueOnError: true });
+		if (!out.ok) throw new Error(out.error);
+		return out.results.map((r) => (r.error ? `!${r.error}` : r.command));
+	};
+
+	it.each(both)(
+		'%s: without BEGIN every statement commits on its own, even if a later one fails',
+		async (d) => {
+			await fresh();
+			const out = await engines[d].exec(
+				`${addTeam('Buffalo Bills', 'Orchard Park')}; ${addTeam('Buffalo Bills', 'Buffalo')}`
+			);
+			expect(out.ok).toBe(false);
+			expect(out.transaction).toBe('none');
+			expect(await teams(d)).toBe(1);
+		}
+	);
+
+	it.each(both)('%s: BEGIN … ROLLBACK undoes a half-done load', async (d) => {
+		await fresh();
+		const open = await engines[d].exec(`BEGIN; ${addTeam('Buffalo Bills', 'Orchard Park')}`);
+		expect(open.transaction).toBe('open');
+		expect((await engines[d].exec('ROLLBACK')).transaction).toBe('none');
+		expect(await teams(d)).toBe(0);
+	});
+
+	it('errorInTransaction: PostgreSQL aborts the whole transaction, SQLite only the statement', async () => {
+		await fresh();
+		const sql = `BEGIN; ${addTeam('Buffalo Bills', 'Orchard Park')}; ${addTeam('Buffalo Bills', 'Buffalo')}; SELECT COUNT(*) FROM teams; COMMIT`;
+		expect(await steps('postgres', sql)).toEqual([
+			'BEGIN',
+			'INSERT',
+			expect.stringMatching(/^!duplicate key value violates unique constraint/),
+			expect.stringMatching(/^!current transaction is aborted/),
+			'ROLLBACK'
+		]);
+		expect(await teams('postgres')).toBe(0);
+		expect(await steps('sqlite', sql)).toEqual([
+			'BEGIN',
+			'INSERT',
+			'!UNIQUE constraint failed: teams.team_name',
+			'SELECT',
+			'COMMIT'
+		]);
+		expect(await teams('sqlite')).toBe(1);
+	});
+
+	it.each(both)('transactionalDdl: %s rolls back a CREATE TABLE', async (d) => {
+		await fresh();
+		await engines[d].exec('BEGIN; CREATE TABLE staging (id INTEGER PRIMARY KEY); ROLLBACK');
+		expect((await engines[d].exec('SELECT * FROM staging')).ok).toBe(false);
+	});
+
+	it('startTransaction: START TRANSACTION in PostgreSQL (and MySQL), not in SQLite', async () => {
+		expect((await engines.postgres.exec('START TRANSACTION; END')).ok).toBe(true);
+		const lite = await engines.sqlite.exec('START TRANSACTION');
+		expect(lite.ok || lite.error).toMatch(/syntax error/);
+	});
+
+	it('strayCommands: SQLite refuses COMMIT without BEGIN, PostgreSQL only warns', async () => {
+		expect((await engines.postgres.exec('COMMIT')).ok).toBe(true);
+		const commit = await engines.sqlite.exec('COMMIT');
+		expect(commit.ok || commit.error).toBe('cannot commit - no transaction is active');
+	});
+
+	it('savepoints: PostgreSQL needs a transaction, in SQLite a savepoint starts one', async () => {
+		const pg = await engines.postgres.exec('SAVEPOINT s');
+		expect(pg.ok || pg.error).toMatch(/can only be used in transaction blocks/);
+		const lite = await engines.sqlite.exec('SAVEPOINT s');
+		expect(lite.transaction).toBe('open');
+		await engines.sqlite.exec('RELEASE SAVEPOINT s');
+	});
+});
