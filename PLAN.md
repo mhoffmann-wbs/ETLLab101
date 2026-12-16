@@ -184,7 +184,13 @@ head coaches change every day (Patriots: Belichick → Mayo → Vrabel). One cap
       `missing-values` (league row 2022 vs 2026: the silent zero, NULL vs 0, explicit policy, COUNT/SUM/AVG),
       `renames` (keyed by name 32 → 34 → 35, AFC West with 5 teams; a rename map). Explorer links: transform →
       the four modules, load → renames
-- [ ] Chapter 4 (shaping) and chapter 5 (load) modules, each linked from the matching Explorer nodes
+- [x] Chapter 4 complete (2026-12-16), data from real pipeline runs over the five days (both engines), the saved
+      API and the snapshots: `normalise` (wide table 32 → 160 rows vs personnel 32 → 121; 754 of 1120 cells repeat;
+      the wide view is one JOIN away), `keys` (name/URL change with renames, `pageid` stays; `team_id` under replace
+      / upsert by name / by franchise: 5 / 3 / 1 values), `merges` (10 of 32 page names carry `*`/`†`: inner 22,
+      left 32 with 10 NaN, outer 42; clean first → 32), `dedupe` (personnel appended: all columns 160, without the
+      id the rerun 64 → 32, team + people 121)
+- [ ] Chapter 5 (load) modules, each linked from the matching Explorer nodes
 
 ### Phase 7 – Explorer complete
 
@@ -237,6 +243,12 @@ head coaches change every day (Patriots: Belichick → Mayo → Vrabel). One cap
   the load.
 - `cleaning/renames`: conference names ("American Football Conference" → "AFC", 2019–2022); Wikipedia's `pageid`
   as a key that survives renames (Raiders 22312, Washington 33673 on every day).
+
+- `shaping/normalise`: team facts (stadium, colours) as a third group once their labels are read on every day.
+- `shaping/keys`: a franchise table keyed by `pageid` in the load (engine option).
+- `shaping/merges`: `validate='one_to_one'` with a duplicated key; merging the API category list with the table.
+- `shaping/dedupe`: near-duplicates (`Mark and Carol Davis` vs `Mark & Carol Davis`, `Stephen M. Ross` vs
+  `Stephen Ross`); an A → B → A history.
 
 - `extract-sources/api-vs-scraping`: `action=parse` (rendered HTML through the API); Wikidata claims instead of
   infobox text; parsing wikitext with `mwparserfromhell`; mapping renamed templates.
