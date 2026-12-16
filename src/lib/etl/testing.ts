@@ -3,7 +3,11 @@
 
 import { readFileSync } from 'node:fs';
 import { JSDOM } from 'jsdom';
-import type { SnapshotIndex } from './sources/world.ts';
+import { datasetScript } from '#lib/sql/dataset/index.ts';
+import { createNodeEngine } from '#lib/sql/engines/node.ts';
+import type { Runnable } from '#lib/sql/types.ts';
+import type { RunContext } from './pipeline.ts';
+import { createWorld, type SnapshotIndex, type WorldEvent } from './sources/world.ts';
 
 export const snapshotIndex: SnapshotIndex = JSON.parse(
 	readFileSync('static/snapshots/index.json', 'utf8')
@@ -40,4 +44,22 @@ export function loadDay(day: string): { pages: Record<string, string> } {
 export function snapshotPage(day: string, url: string): Document | null {
 	const entry = snapshotIndex.days.find((d) => d.day === day)?.pages[url];
 	return entry ? parseHtml(readFileSync(`static/snapshots/${entry.file}`, 'utf8')) : null;
+}
+
+/**
+ * A pipeline context on a real Node SQL engine (PGlite or sql.js) over the snapshots, for module
+ * tests that run the pipeline. Close it in afterAll.
+ */
+export async function nodeContext(
+	dialect: Runnable,
+	events: WorldEvent[] = []
+): Promise<RunContext & { close: () => Promise<void> }> {
+	const engine = await createNodeEngine(dialect);
+	return {
+		world: createWorld(snapshotIndex, loadFile, events),
+		parse: parseHtml,
+		dialect,
+		db: { exec: (sql) => engine.exec(sql), reset: () => engine.reset(datasetScript(dialect)) },
+		close: () => engine.close()
+	};
 }
