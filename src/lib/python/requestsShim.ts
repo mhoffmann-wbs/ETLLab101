@@ -161,6 +161,18 @@ def _api_categorymembers(index, p):
     return _load_json(page['file'])
 
 
+_COMMON = ['action', 'format', 'formatversion']
+_ALLOWED = {
+    'revisions': _COMMON + ['prop', 'titles', 'rvprop', 'rvslots'],
+    'categorymembers': _COMMON + ['list', 'cmtitle', 'cmlimit', 'cmcontinue', 'continue'],
+}
+
+
+def _unknown_param(p, allowed):
+    extra = [k for k in p if k not in allowed]
+    return _unsupported(f"Not saved with: {', '.join(extra)}.") if extra else None
+
+
 def _api(p):
     if p.get('format') != 'json' or p.get('formatversion') != '2':
         return _unsupported('Use format=json and formatversion=2.')
@@ -168,9 +180,9 @@ def _api(p):
         return _unsupported('Only action=query is saved.')
     index = _api_index()
     if p.get('prop') == 'revisions' and 'list' not in p:
-        return _api_revisions(index, p)
+        return _unknown_param(p, _ALLOWED['revisions']) or _api_revisions(index, p)
     if p.get('list') == 'categorymembers' and 'prop' not in p:
-        return _api_categorymembers(index, p)
+        return _unknown_param(p, _ALLOWED['categorymembers']) or _api_categorymembers(index, p)
     return _unsupported('Only prop=revisions or list=categorymembers is saved.')
 
 

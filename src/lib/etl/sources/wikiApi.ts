@@ -93,6 +93,18 @@ async function categoryResponse(index: ApiIndex, load: LoadJson, p: Params): Pro
 	return structuredClone(await load(page.file)) as Json;
 }
 
+const COMMON = ['action', 'format', 'formatversion'];
+const ALLOWED = {
+	revisions: [...COMMON, 'prop', 'titles', 'rvprop', 'rvslots'],
+	categorymembers: [...COMMON, 'list', 'cmtitle', 'cmlimit', 'cmcontinue', 'continue']
+};
+
+/** A parameter the saved answers don't reflect (a filter, a limit …) would make them wrong. */
+function unknownParam(params: Params, allowed: string[]): Json | null {
+	const extra = Object.keys(params).filter((k) => !allowed.includes(k));
+	return extra.length ? unsupported(`Not saved with: ${extra.join(', ')}.`) : null;
+}
+
 /** The JSON the saved API gives for these parameters on a snapshot day. */
 export async function apiResponse(
 	index: ApiIndex,
@@ -105,10 +117,10 @@ export async function apiResponse(
 	}
 	if (params.action !== 'query') return unsupported('Only action=query is saved.');
 	if (params.prop === 'revisions' && !params.list) {
-		return revisionsResponse(index, load, day, params);
+		return unknownParam(params, ALLOWED.revisions) ?? revisionsResponse(index, load, day, params);
 	}
 	if (params.list === 'categorymembers' && !params.prop) {
-		return categoryResponse(index, load, params);
+		return unknownParam(params, ALLOWED.categorymembers) ?? categoryResponse(index, load, params);
 	}
 	return unsupported('Only prop=revisions or list=categorymembers is saved.');
 }

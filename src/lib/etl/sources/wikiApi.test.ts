@@ -82,6 +82,8 @@ describe('saved Wikipedia API', () => {
 		});
 		expect((r.error as { code: string }).code).toBe('etllab101-unsupported');
 		expect((await wikiApi('', members('20'))).error).toBeDefined();
+		// A filter the saved answers don't reflect must not be ignored silently
+		expect((await wikiApi('', { ...members('10'), cmnamespace: '0' })).error).toBeDefined();
 	});
 
 	it('reads parameters from the URL and from params, like requests', () => {
@@ -99,7 +101,8 @@ describe.skipIf(!hasVenvPython())('the Python shim answers the same', () => {
 		['2024-09-01', revisions('New_York_Jets|Buffalo Bills|Miami Dolphins|Nope')],
 		['', members('10')],
 		['', members('500')],
-		['2026-12-01', { ...base, action: 'parse', page: 'X' }]
+		['2026-12-01', { ...base, action: 'parse', page: 'X' }],
+		['', { ...members('10'), cmtype: 'page' }]
 	];
 	it.each(cases)('day %s %o', async (day, params) => {
 		const code = `import json, requests
