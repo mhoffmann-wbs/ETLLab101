@@ -143,7 +143,13 @@ head coaches change every day (Patriots: Belichick → Mayo → Vrabel). One cap
       rows from a snapshot, credited), `python.ts`, `Art.svelte`, `table-grid.test.ts` (pins the claims the text
       makes). The grid uses the engine's `placeCells` (pure, so the page prerenders; `buildGrid` is now a DOM adapter
       over it). `handleUnseenRoutes` and the registry `skipIf`s are gone
-- [ ] The remaining modules of chapters 0–2
+- [x] Chapter 1 complete (2026-12-16): `http-requests` (the pipeline's `Fetcher` on a one-URL World: UA/403,
+      429, Retry-After, 503, timeout vs hang), `polite-scraping` (97 vs 33 requests, polite delay, the rules),
+      `html-selectors` (caption vs header selectors over the 5 days: 1/5, 2/5, 5/5), `infobox-labels` (2024 vs
+      2026 labels, `LABELS_TODAY` vs `LABEL_ALIASES`, the drift warning), `text-pitfalls` (62001 vs 6). Each test
+      pins its text's claims and its Python output (`runSnippet`). `SegmentedControl` now shows its label
+- [ ] Chapter 0 (Pipelines 101)
+- [ ] Chapter 2 (Extract: other sources)
 
 ### Phase 5 – Explorer MVP
 
@@ -167,6 +173,17 @@ head coaches change every day (Patriots: Belichick → Mayo → Vrabel). One cap
 
 - `extract-web/table-grid`: the 2019/2020 layout (no Conference column, the conference as a `colspan=8` row) as a
   second example; a colspan example; `pd.read_html` on the same table in the Python panel.
+
+- `extract-web/http-requests`: a 404 for a renamed team page (Washington Redskins on 2026); `HTTPAdapter` +
+  `urllib3 Retry`; jitter on backoff.
+- `extract-web/polite-scraping`: `urllib.robotparser` and `can_fetch`; conditional requests (ETag, 304); an on-disk
+  cache (`requests-cache`).
+- `extract-web/html-selectors`: `soup.select('table.wikitable')` (several matches on the full page); finding a table
+  by its heading; a row-count check right after extraction.
+- `extract-web/infobox-labels`: 2019 (the class-based finder fails, a text-based one works); parsing "Established …"
+  from the full-width row; fuzzy label matching vs explicit aliases.
+- `extract-web/text-pitfalls`: the Owners row ("Kraft GroupRobert Kraft" glued); `<br>` as a line separator
+  (`get_text('\n')`); footnotes `[2][3][4]` in the Colors cell (chapter 3).
 
 - Engine ideas for Phases 5–7: bulk (multi-row) inserts vs row-by-row; SCD2 with `valid_from`/`valid_to` (needs a
   schema change); an inner vs left merge knob; parsing "Established November 16, 1959" from the full-width

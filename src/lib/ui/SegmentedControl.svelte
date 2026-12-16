@@ -3,29 +3,54 @@
 		options,
 		value = $bindable(),
 		label,
-		disabled = false
+		disabled = false,
+		hideLabel = false
 	}: {
 		options: { value: T; label: string }[];
 		value: T;
-		/** Accessible name of the group. */
+		/** Name of the group, shown before the options (and read by screen readers). */
 		label: string;
 		/** Keeps the control in place but inactive (no option highlighted). */
 		disabled?: boolean;
+		/** Only for the rare case where the surrounding text already names the group. */
+		hideLabel?: boolean;
 	} = $props();
 
 	const name = $props.id();
 </script>
 
-<div class="seg" class:disabled role="radiogroup" aria-label={label} aria-disabled={disabled}>
-	{#each options as o (o.value)}
-		<label>
-			<input type="radio" {name} value={o.value} bind:group={value} {disabled} />
-			<span>{o.label}</span>
-		</label>
-	{/each}
+<div class="field">
+	{#if !hideLabel}<span class="name" id="{name}-label">{label}</span>{/if}
+	<div
+		class="seg"
+		class:disabled
+		role="radiogroup"
+		aria-label={hideLabel ? label : undefined}
+		aria-labelledby={hideLabel ? undefined : `${name}-label`}
+		aria-disabled={disabled}
+	>
+		{#each options as o (o.value)}
+			<label>
+				<input type="radio" {name} value={o.value} bind:group={value} {disabled} />
+				<span class="opt">{o.label}</span>
+			</label>
+		{/each}
+	</div>
 </div>
 
 <style>
+	.field {
+		display: inline-flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.25rem 0.5rem;
+		max-width: 100%;
+	}
+	.name {
+		font-size: 0.8rem;
+		font-weight: 600;
+		color: var(--ink-2);
+	}
 	.seg {
 		display: inline-flex;
 		flex-wrap: wrap; /* many or long options wrap on narrow screens instead of widening the page */
@@ -46,7 +71,7 @@
 		margin: 0;
 		cursor: pointer;
 	}
-	span {
+	.opt {
 		display: block;
 		font-size: 0.8rem;
 		font-weight: 600;
@@ -55,7 +80,7 @@
 		color: var(--ink-2);
 		white-space: nowrap;
 	}
-	input:checked + span {
+	input:checked + .opt {
 		background: var(--surface);
 		color: var(--ink);
 		box-shadow: var(--shadow);
@@ -64,12 +89,12 @@
 	.disabled input {
 		cursor: not-allowed;
 	}
-	.disabled input:checked + span {
+	.disabled input:checked + .opt {
 		background: none;
 		color: var(--ink-2);
 		box-shadow: none;
 	}
-	input:focus-visible + span {
+	input:focus-visible + .opt {
 		outline: 2px solid var(--accent);
 		outline-offset: 1px;
 	}
