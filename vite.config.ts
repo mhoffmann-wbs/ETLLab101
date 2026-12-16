@@ -13,9 +13,7 @@ export default defineConfig({
 			},
 			adapter: adapter({ fallback: '404.html' }),
 			paths: { base: (process.env.BASE_PATH ?? '') as '' | `/${string}` },
-			// handleUnseenRoutes: no module exists yet, so /[lang]/[chapter]/[module] is never reached.
-			// Remove it with the first module (PLAN.md, Phase 4).
-			prerender: { handleMissingId: 'warn', handleUnseenRoutes: 'warn' },
+			prerender: { handleMissingId: 'warn' },
 			preprocess: [mdsvex({ extensions: ['.svx', '.md'] })],
 			extensions: ['.svelte', '.svx', '.md']
 		})

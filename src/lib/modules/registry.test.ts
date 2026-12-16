@@ -9,21 +9,16 @@ describe('module registry', () => {
 		expect(chapters.map((c) => c.number)).toEqual(chapters.map((_, i) => i));
 	});
 
-	// Skipped until the first module exists (Phase 4).
-	it.skipIf(modules.length === 0)('puts every module in a known chapter', () => {
+	it('puts every module in a known chapter', () => {
 		const ids = new Set(chapters.map((c) => c.id));
 		for (const m of modules) expect(ids.has(m.chapter), `${m.chapter}/${m.slug}`).toBe(true);
 	});
 
-	it.skipIf(modules.length === 0)(
-		'has content in every language for every module',
-		async () => {
-			for (const m of modules) {
-				for (const lang of langs) {
-					await expect(loadContent(m, lang)).resolves.toBeTruthy();
-				}
+	it('has content in every language for every module', async () => {
+		for (const m of modules) {
+			for (const lang of langs) {
+				await expect(loadContent(m, lang)).resolves.toBeTruthy();
 			}
-		},
-		60_000
-	); // compiles every module; slow on CI
+		}
+	}, 60_000); // compiles every module; slow on CI
 });

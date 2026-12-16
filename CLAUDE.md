@@ -77,7 +77,7 @@ deploys `build/` to Pages.
 - **Modules**: a folder `src/lib/modules/<chapter>/<slug>/` with `meta.ts`, `content.{en,de}.md`, a module-local
   `Lesson.svelte` (own state, local `{en,de}` strings), optional `python.ts` (`(params) => string`, rendered with
   `<PythonPanel>`) and `Art.svelte` (tile art built from `ui/art.css`). `registry.test.ts` checks content in both
-  languages. The reference module (to copy) is listed in PLAN.md once it is built.
+  languages. `extract-web/table-grid` is the reference module to copy (it adds `example.ts` and a test that pins the claims its text makes).
 - **`src/lib/sql/`** (from SQLLab101, minus the teaching engine): a common `Engine` interface over PGlite and sql.js
   in one Web Worker (`engines/engine.worker.ts`, started by `client.ts`). There is one engine per dialect and named
   database (`DbName`: `lessons`, `explorer`, `scratch`), so changes never leak between them. Every database starts

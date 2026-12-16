@@ -24,29 +24,38 @@ export function gridCellText(cell: Element): string {
 	return pyStrip(squash(getText(cell)));
 }
 
+/** One cell of a table row, as the grid algorithm sees it. */
+export interface CellSpec {
+	value: string;
+	rowspan: number;
+	colspan: number;
+	/** A `th`: only header cells of the first row count towards the column number. */
+	header: boolean;
+}
+
 /**
- * The notebook's algorithm: the column count comes from the first row's colspans; each cell goes
- * into the next free slot of its row and is copied into every slot its rowspan × colspan covers.
+ * The notebook's algorithm: the column count comes from the first row's header colspans; each cell
+ * goes into the next free slot of its row and is copied into every slot its rowspan × colspan
+ * covers. With `spans: false`, every cell counts as 1 × 1 (what code that ignores spans gets).
  */
-export function buildGrid(rows: Element[], text: (cell: Element) => string = gridCellText): Grid {
-	const first = rows[0] ? [...rows[0].querySelectorAll('th')] : [];
-	const cols = first.reduce((n, th) => n + span(th, 'colspan'), 0);
+export function placeCells(rows: CellSpec[][], { spans = true } = {}): Grid {
+	const cols = (rows[0] ?? [])
+		.filter((cell) => cell.header)
+		.reduce((n, cell) => n + (spans ? cell.colspan : 1), 0);
 	const slots: (GridSlot | null)[][] = rows.map(() => Array.from({ length: cols }, () => null));
 	const dropped: Grid['dropped'] = [];
 
-	rows.forEach((row, r) => {
+	rows.forEach((cells, r) => {
 		let c = 0;
-		const cells = [...row.querySelectorAll('th, td')];
 		for (let k = 0; k < cells.length; k++) {
 			while (c < cols && slots[r][c] !== null) c++;
 			if (c >= cols) {
 				for (let rest = k; rest < cells.length; rest++) dropped.push({ row: r, cell: rest });
 				break;
 			}
-			const cell = cells[k];
-			const rowspan = span(cell, 'rowspan');
-			const colspan = span(cell, 'colspan');
-			const value = text(cell);
+			const { value } = cells[k];
+			const rowspan = spans ? cells[k].rowspan : 1;
+			const colspan = spans ? cells[k].colspan : 1;
 			for (let i = r; i < r + rowspan; i++) {
 				for (let j = c; j < c + colspan; j++) {
 					if (i < slots.length && j < cols) {
@@ -58,6 +67,26 @@ export function buildGrid(rows: Element[], text: (cell: Element) => string = gri
 		}
 	});
 	return { cols, slots, dropped };
+}
+
+/** The cells of HTML table rows (`th` and `td` in document order, as bs4's find_all). */
+export function cellSpecs(
+	rows: Element[],
+	text: (cell: Element) => string = gridCellText
+): CellSpec[][] {
+	return rows.map((row) =>
+		[...row.querySelectorAll('th, td')].map((cell) => ({
+			value: text(cell),
+			rowspan: span(cell, 'rowspan'),
+			colspan: span(cell, 'colspan'),
+			header: cell.localName === 'th'
+		}))
+	);
+}
+
+/** The grid of HTML table rows (see placeCells). */
+export function buildGrid(rows: Element[], text: (cell: Element) => string = gridCellText): Grid {
+	return placeCells(cellSpecs(rows, text));
 }
 
 /** Just the values, null where nothing landed. */

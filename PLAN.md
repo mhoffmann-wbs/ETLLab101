@@ -138,7 +138,11 @@ head coaches change every day (Patriots: Belichick → Mayo → Vrabel). One cap
 
 ### Phase 4 – Chapters 0–2
 
-- [ ] ⭐ `extract-web/table-grid` first (reference module); then remove `handleUnseenRoutes: 'warn'` from `vite.config.ts` and the `skipIf` in `registry.test.ts`
+- [x] ⭐ `extract-web/table-grid`, **the reference module to copy** (2026-12-16): `meta.ts`, `content.{en,de}.md`,
+      `Lesson.svelte` (own state, local `{en,de}` strings, PythonPanel driven by its settings), `example.ts` (real
+      rows from a snapshot, credited), `python.ts`, `Art.svelte`, `table-grid.test.ts` (pins the claims the text
+      makes). The grid uses the engine's `placeCells` (pure, so the page prerenders; `buildGrid` is now a DOM adapter
+      over it). `handleUnseenRoutes` and the registry `skipIf`s are gone
 - [ ] The remaining modules of chapters 0–2
 
 ### Phase 5 – Explorer MVP
@@ -160,6 +164,9 @@ head coaches change every day (Patriots: Belichick → Mayo → Vrabel). One cap
 - [ ] Full a11y audit (light/dark, EN/DE, W=500), deploy
 
 ## Additional examples (backlog)
+
+- `extract-web/table-grid`: the 2019/2020 layout (no Conference column, the conference as a `colspan=8` row) as a
+  second example; a colspan example; `pd.read_html` on the same table in the Python panel.
 
 - Engine ideas for Phases 5–7: bulk (multi-row) inserts vs row-by-row; SCD2 with `valid_from`/`valid_to` (needs a
   schema change); an inner vs left merge knob; parsing "Established November 16, 1959" from the full-width

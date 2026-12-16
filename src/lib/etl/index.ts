@@ -19,8 +19,8 @@ export type {
 	WorldEvent,
 	WorldResponse
 } from './sources/world.ts';
-export { buildGrid, gridValues, gridCellText } from './html/grid.ts';
-export type { Grid, GridSlot } from './html/grid.ts';
+export { buildGrid, cellSpecs, placeCells, gridValues, gridCellText } from './html/grid.ts';
+export type { CellSpec, Grid, GridSlot } from './html/grid.ts';
 export { extractTeamsTable, findTeamsTable, cleanTeamName } from './extract/teamsTable.ts';
 export {
 	extractTeamPage,
