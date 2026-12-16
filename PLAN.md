@@ -148,7 +148,12 @@ head coaches change every day (Patriots: Belichick → Mayo → Vrabel). One cap
       `html-selectors` (caption vs header selectors over the 5 days: 1/5, 2/5, 5/5), `infobox-labels` (2024 vs
       2026 labels, `LABELS_TODAY` vs `LABEL_ALIASES`, the drift warning), `text-pitfalls` (62001 vs 6). Each test
       pins its text's claims and its Python output (`runSnippet`). `SegmentedControl` now shows its label
-- [ ] Chapter 0 (Pipelines 101)
+- [x] Chapter 0 complete (2026-12-16), four modules ("E/T/L as functions" folded into the first): `what-is-etl`
+      (the Patriots through extract → transform → load, SQL in the current dialect), `etl-vs-elt` (raw infobox
+      rows of 2024 in `raw_infobox`, the label fix as SQL: 4 of 4 owners NULL before, all filled after),
+      `batch-vs-streaming` (the crawl's arrival times: streaming 15 of 32 at 6.2 s, batch 0 until 12.4 s),
+      `idempotency` (the real pipeline run again: append fails, replace renumbers ids, upsert with appended
+      personnel grows 32 → 64 → 96, upsert + changes is idempotent). German hyphenation is off in table cells
 - [ ] Chapter 2 (Extract: other sources)
 
 ### Phase 5 – Explorer MVP
@@ -184,6 +189,14 @@ head coaches change every day (Patriots: Belichick → Mayo → Vrabel). One cap
   from the full-width row; fuzzy label matching vs explicit aliases.
 - `extract-web/text-pitfalls`: the Owners row ("Kraft GroupRobert Kraft" glued); `<br>` as a line separator
   (`get_text('\n')`); footnotes `[2][3][4]` in the Colors cell (chapter 3).
+
+- `pipelines/what-is-etl`: the same journey on 2019 (extract finds nothing); a renamed franchise (Washington).
+- `pipelines/etl-vs-elt`: whole raw HTML pages (a data lake) vs extracted label rows; dbt-style SQL models; ELT on
+  the 2019 pages.
+- `pipelines/batch-vs-streaming`: micro-batches (every 8 pages); a change feed between snapshot days (coach
+  changes); late or out-of-order events.
+- `pipelines/idempotency`: a run that crashes halfway and is restarted (db-drop + transaction); two days with a
+  real coach change (Mayo → Vrabel), personnel "changes" vs "latest"; idempotency keys for event streams.
 
 - Engine ideas for Phases 5–7: bulk (multi-row) inserts vs row-by-row; SCD2 with `valid_from`/`valid_to` (needs a
   schema change); an inner vs left merge knob; parsing "Established November 16, 1959" from the full-width
