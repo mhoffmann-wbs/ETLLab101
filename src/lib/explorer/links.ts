@@ -3,7 +3,7 @@
 
 import type { NodeId } from './layout.ts';
 
-const TABLES = ['pipelines/what-is-etl', 'pipelines/etl-vs-elt'];
+const TABLES = ['pipelines/what-is-etl', 'load/load-order', 'pipelines/etl-vs-elt'];
 
 export const LINKS: Record<NodeId, string[]> = {
 	source: ['extract-sources/api-vs-scraping', 'extract-web/polite-scraping'],
@@ -23,9 +23,15 @@ export const LINKS: Record<NodeId, string[]> = {
 	],
 	validate: ['quality'],
 	quarantine: ['quality'],
-	load: ['pipelines/idempotency', 'cleaning/renames', 'load'],
+	load: [
+		'load/load-order',
+		'load/upsert',
+		'load/history',
+		'load/transactions',
+		'pipelines/idempotency'
+	],
 	teams: TABLES,
 	conferences: TABLES,
-	personnel: TABLES,
+	personnel: [...TABLES, 'load/history'],
 	championships: TABLES
 };

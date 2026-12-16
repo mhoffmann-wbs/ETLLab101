@@ -190,7 +190,13 @@ head coaches change every day (Patriots: Belichick → Mayo → Vrabel). One cap
       / upsert by name / by franchise: 5 / 3 / 1 values), `merges` (10 of 32 page names carry `*`/`†`: inner 22,
       left 32 with 10 NaN, outer 42; clean first → 32), `dedupe` (personnel appended: all columns 160, without the
       id the rerun 64 → 32, team + people 121)
-- [ ] Chapter 5 (load) modules, each linked from the matching Explorer nodes
+- [x] Chapter 5 complete (2026-12-16), outcomes pinned on both engines and in pandas/sqlite3: `load-order`
+      (children first: ids → FK error, lookup → 0 rows silently; empty children first; ids 3 and 4 after a reload),
+      `upsert` (the Patriots row of 2024 meets 2026: unique error / ignore keeps NULL / update keeps id 3 and the
+      mascot / replace → FK error or a new id 4 with the mascot lost), `history` (121 change rows as versions with
+      LEAD; as-of query; dates are run days), `transactions` (the real pipeline with the connection dropped after N
+      of 124 statements: half 2024 / half 2026 vs rolled back; a retry heals both). Explorer links: load → the four
+      modules, personnel → history. Row-by-row vs bulk is in the backlog
 
 ### Phase 7 – Explorer complete
 
@@ -249,6 +255,17 @@ head coaches change every day (Patriots: Belichick → Mayo → Vrabel). One cap
 - `shaping/merges`: `validate='one_to_one'` with a duplicated key; merging the API category list with the table.
 - `shaping/dedupe`: near-duplicates (`Mark and Carol Davis` vs `Mark & Carol Davis`, `Stephen M. Ross` vs
   `Stephen Ross`); an A → B → A history.
+
+- `load/load-order`: `ON DELETE CASCADE` vs restrict; deferred constraints (`DEFERRABLE INITIALLY DEFERRED`) that
+  check foreign keys at COMMIT; `TRUNCATE … CASCADE`.
+- `load/upsert`: MySQL's rows-affected 2 for an update; upserting the child tables (`conferences` by `team_id`);
+  `MERGE` (PostgreSQL 15+); an upsert that only updates when a value differs (`WHERE … IS DISTINCT FROM`).
+- `load/history`: storing `valid_to` in the load (UPDATE the old version, INSERT the new one) as an engine option;
+  a history of `teams` (stadium, website) instead of personnel; joining a fact to the version valid on its date.
+- `load/transactions`: savepoints for per-team recovery; a staging table swapped in at the end (load beside, then
+  rename); several runs at once (locks, isolation levels).
+- Row-by-row vs bulk loading (one INSERT per row, multi-row VALUES, `COPY` / `executemany`, `to_sql(chunksize=…)`):
+  a chapter-5 module still to write.
 
 - `extract-sources/api-vs-scraping`: `action=parse` (rendered HTML through the API); Wikidata claims instead of
   infobox text; parsing wikitext with `mwparserfromhell`; mapping renamed templates.
