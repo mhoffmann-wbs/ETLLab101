@@ -89,11 +89,11 @@ browser language; light/dark theme follows the OS with a toggle; PostgreSQL is t
 - [x] i18n, brand, chapters 0–7, Explorer placeholder route, Wikipedia credit in the footer
 - [x] CLAUDE.md, PLAN.md; check / lint / test / build green; a11y audit light + dark at zero violations
 
-### Phase 1 – Notebook
+### Phase 1 – Notebook ✅ (2026-12-16)
 
-- [ ] Fix findings 1–7 in place
-- [ ] Part 5 "Make it trustworthy": validation checks (32 teams, ranges, catches 62001), an idempotency test (run twice), a label-drift alias map, a reflection on snapshots vs live sources
-- [ ] Run end to end against live Wikipedia + a local MySQL, twice (or report what couldn't be run)
+- [x] Fix findings 1–7 in place. New: Task 2.0 `fetch_soup` (UA, timeout, retries, polite delay, cache) and shared helpers (`LABEL_ALIASES`, `find_team_infobox`, `cell_text`, `infobox_rows`, `field_for`). Also fixed: NaN → NULL before inserts, `dropna(inplace=True)` (deprecated in pandas 3.1)
+- [x] Part 5 "Make it trustworthy": 5.1 `validate_tables`, 5.2 run it twice (`table_counts`), 5.3 `unknown_labels` (drift early warning), a reflection on snapshots vs live sources
+- [x] Run end to end against live Wikipedia + MySQL 8.4 (scratch server), from an empty database: no errors, all checks pass, the second run changes no counts. Patriots 6 / 12 / 23, every team has a founding year, owner and colours. (Option A's connection cell fails by design when run before Option B.)
 
 ### Phase 2 – Snapshots & fixtures
 
