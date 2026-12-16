@@ -14,10 +14,16 @@ export const LINKS: Record<NodeId, string[]> = {
 		'extract-web/infobox-labels',
 		'extract-web/text-pitfalls'
 	],
-	transform: ['cleaning', 'shaping'],
+	transform: [
+		'cleaning/footnotes',
+		'cleaning/type-coercion',
+		'cleaning/missing-values',
+		'cleaning/renames',
+		'shaping'
+	],
 	validate: ['quality'],
 	quarantine: ['quality'],
-	load: ['pipelines/idempotency', 'load'],
+	load: ['pipelines/idempotency', 'cleaning/renames', 'load'],
 	teams: TABLES,
 	conferences: TABLES,
 	personnel: TABLES,

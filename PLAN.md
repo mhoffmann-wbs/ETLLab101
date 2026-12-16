@@ -177,7 +177,14 @@ head coaches change every day (Patriots: Belichick → Mayo → Vrabel). One cap
 
 ### Phase 6 – Chapters 3–5
 
-- [ ] Transform & load modules, each linked from the matching Explorer nodes
+- [x] Chapter 3 complete (2026-12-16), each module's data derived from the snapshots and pinned (text claims,
+      pandas output, SQL on both engines): `footnotes` (owner cells of 2026: `\[\d+\]` removes 0 of 18 markers,
+      `[ 8 ]` vs `[8]`, letter notes, trailing spaces, = dropping `<sup>`), `type-coercion` (Founded cells: astype
+      error, to_numeric all NaN, first number = day of month for 30, four digits, to_datetime NaT for year-only),
+      `missing-values` (league row 2022 vs 2026: the silent zero, NULL vs 0, explicit policy, COUNT/SUM/AVG),
+      `renames` (keyed by name 32 → 34 → 35, AFC West with 5 teams; a rename map). Explorer links: transform →
+      the four modules, load → renames
+- [ ] Chapter 4 (shaping) and chapter 5 (load) modules, each linked from the matching Explorer nodes
 
 ### Phase 7 – Explorer complete
 
@@ -223,6 +230,13 @@ head coaches change every day (Patriots: Belichick → Mayo → Vrabel). One cap
   schema change); an inner vs left merge knob; parsing "Established November 16, 1959" from the full-width
   infobox row on 2019–2024 (no "Founded" label then); a "replace with zero rows" story (today the load skips
   when no team was extracted, as the notebook does).
+
+- `cleaning/footnotes`: the Colors column (`[ 4 ] [ 5 ]`); the `*`/`†`/`[G]` marks on team names in the NFL table.
+- `cleaning/type-coercion`: `format='mixed'` as a fourth date option; the 2019–2024 "Established" row.
+- `cleaning/missing-values`: conference championships (3 teams without a row on 2026); `fillna` vs a NULL policy in
+  the load.
+- `cleaning/renames`: conference names ("American Football Conference" → "AFC", 2019–2022); Wikipedia's `pageid`
+  as a key that survives renames (Raiders 22312, Washington 33673 on every day).
 
 - `extract-sources/api-vs-scraping`: `action=parse` (rendered HTML through the API); Wikidata claims instead of
   infobox text; parsing wikitext with `mwparserfromhell`; mapping renamed templates.
