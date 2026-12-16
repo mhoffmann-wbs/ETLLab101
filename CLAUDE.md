@@ -91,13 +91,19 @@ deploys `build/` to Pages.
   `ResultGrid` renders one result set. CodeMirror is imported dynamically on mount.
 - **`src/lib/python/`** (from StatLab101): `PythonPanel` + one shared Pyodide worker (created on the first Run
   click, Pyodide from the jsDelivr CDN, packages loaded from the snippet's imports). Snippets must also run in a
-  normal Python install (pandas, beautifulsoup4, requests). Planned: a `requests` shim in the worker that serves
-  saved snapshots, so snippets keep realistic `requests.get(url, headers=HEADERS)` code.
-- **Planned (see PLAN.md)**: `src/lib/etl/` is a pure-TS, UI-free ETL engine (sources/World per day, html parsing,
-  transform, validate, load SQL per dialect and strategy). `runPipeline(config, day) → Trace` has one stage record
-  per stage, with `skipped` for stages that are off, as in RAG Explorer. The Explorer UI only renders traces and
-  never re-implements stage logic. The engine is cross-checked against the fixed notebook functions via
-  `scripts/gen_fixtures.py` → `__fixtures__/python.json`.
+  normal Python install (pandas, beautifulsoup4, requests); `requests` is shimmed in the worker (see below).
+- **`src/lib/etl/`** (pure TS, UI-free): `types.ts` is the contract (`PipelineConfig`, `Trace`, `Db`);
+  `config.ts` has `NOTEBOOK` (reproduces `__fixtures__/python.json` exactly; `extract/extract.test.ts` checks every
+  team on every day) and `ROBUST`. `runPipeline(config, day, ctx) → Trace` has one stage record per stage
+  (`fetch, extract, transform, validate, load, report`), `skipped` when off or nothing to do; log entries are codes +
+  params, worded by the UI. `runTimeline` resets the db and runs day after day. `sources/world.ts` serves the
+  snapshots per day; synthetic failures are `WorldEvent`s. `html/dom.ts` emulates BeautifulSoup on the DOM (`get_text`
+  glued vs spaced, `.string`, Python whitespace), so keep new extractors on those helpers. `load/sql.ts` writes the
+  SQL per dialect (literals, child rows via `INSERT … SELECT`). `browser.ts` is the browser glue (DOMParser,
+  snapshots via `asset()`, the `explorer` db); tests use `testing.ts` (jsdom, files from disk). The Explorer UI only
+  renders traces and never re-implements stage logic.
+- **Python `requests` shim** (`python/requestsShim.ts`): in Pyodide, `requests` serves the snapshots of
+  `<PythonPanel day=…>` (default: latest), with 403 for the default User-Agent, like the real site.
 - **Theme**: CSS tokens in `src/app.css` (light/dark). Never use raw hex in components; text uses text tokens
   (`--ink`, `--ink-2`, …).
 

@@ -41,7 +41,7 @@ browser language; light/dark theme follows the OS with a toggle; PostgreSQL is t
   `sql/dialects` (load-related notes only), `editor/`, `python/` (from StatLab101), `scripts/`, `deploy.yml`.
 - **`src/lib/etl/`**: pure TS, no UI.
   - `sources/`: snapshot index; `World` per day (`fetch(url) → { status, html }`, also 403/429/timeout).
-  - `html/`: parsing via `DOMParser` in the browser and `linkedom` in tests; grid reconstruction (rowspan/colspan);
+  - `html/`: parsing via `DOMParser` in the browser and `jsdom` in tests; grid reconstruction (rowspan/colspan);
     infobox label→value; text-extraction modes (glued vs separated).
   - `transform/`: cleaners (footnotes), coercion, label/name aliases, normalise to the four tables, dedupe.
   - `validate/`: rules → pass / quarantine / fail.
@@ -118,10 +118,23 @@ Also real: Oakland → Las Vegas Raiders (2020), Redskins → Washington Footbal
 head coaches change every day (Patriots: Belichick → Mayo → Vrabel). One capture is 48 days off its day (Jaguars,
 2020).
 
-### Phase 3 – ETL engine core
+### Phase 3 – ETL engine core ✅ (2026-12-16)
 
-- [ ] `src/lib/etl/` sources, html, transform, validate, load, pipeline + tests against the Python fixtures
-- [ ] The Pyodide `requests` shim
+- [x] `src/lib/etl/` sources, html, transform, validate, load, pipeline + tests against the Python fixtures.
+      `config.NOTEBOOK` reproduces `python.json` on all 5 days (every team, every field); `config.ROBUST` loads
+      32 teams on every day. Stages: `fetch` (simulated HTTP on a clock: UA/403, retries, backoff, timeout/hang,
+      polite delay, cache) → `extract` (the notebook's functions; knobs: table finder, column map, name cleaning,
+      infobox finder, label sets `LABEL_ALIASES`/`LABELS_TODAY`, glued/spaced text, championship pattern,
+      missing-as-zero) → `transform` → `validate` (the notebook's rules; off/warn/quarantine/stop per rule) →
+      `load` (replace/append/upsert, personnel append/changes/latest, key by name/franchise, transaction; SQL per
+      dialect, MySQL shown and PostgreSQL run) → `report` (counts before/after). Log entries are codes + params
+      for i18n. `runTimeline` resets the db and returns each day's trace + all four tables. Synthetic World events:
+      429/5xx, timeout, db-drop. Tests parse with jsdom (spec parser like the browser), not linkedom.
+      `etl/browser.ts` wires DOMParser, the snapshots (`asset()`) and the `explorer` db; checked in the dev server
+      on all three dialects
+- [x] The Pyodide `requests` shim (`python/requestsShim.ts`): Wikipedia URLs → the snapshots of a day
+      (`<PythonPanel day=…>`, default latest), 403 for the default User-Agent, 404 for unknown pages,
+      `Session`, `raise_for_status`, `requests.exceptions`. Tested in CPython (`requestsShim.test.ts`)
 
 ### Phase 4 – Chapters 0–2
 
@@ -148,4 +161,7 @@ head coaches change every day (Patriots: Belichick → Mayo → Vrabel). One cap
 
 ## Additional examples (backlog)
 
-- (none yet)
+- Engine ideas for Phases 5–7: bulk (multi-row) inserts vs row-by-row; SCD2 with `valid_from`/`valid_to` (needs a
+  schema change); an inner vs left merge knob; parsing "Established November 16, 1959" from the full-width
+  infobox row on 2019–2024 (no "Founded" label then); a "replace with zero rows" story (today the load skips
+  when no team was extracted, as the notebook does).

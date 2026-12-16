@@ -1,3 +1,4 @@
+import { asset } from '$app/paths';
 import type { RunRequest, WorkerMessage } from './pyodide.worker.ts';
 
 // One shared worker for the whole site; created on the first "Run" click.
@@ -14,12 +15,23 @@ function getWorker(): Worker {
 	return worker;
 }
 
-/** Runs code in the shared Pyodide worker; `onMessage` receives status updates and the final result. */
-export function runPython(code: string, onMessage: (message: WorkerMessage) => void): void {
+/**
+ * Runs code in the shared Pyodide worker; `onMessage` receives status updates and the final result.
+ * `requests` in the snippet serves the snapshots of `day` (default: the latest).
+ */
+export function runPython(
+	code: string,
+	onMessage: (message: WorkerMessage) => void,
+	day = ''
+): void {
 	const id = nextId++;
 	listeners.set(id, (message) => {
 		onMessage(message);
 		if (message.type !== 'status') listeners.delete(id);
 	});
-	getWorker().postMessage({ id, code } satisfies RunRequest);
+	const base = new URL(asset('snapshots/index.json'), location.href).href.replace(
+		/index\.json$/,
+		''
+	);
+	getWorker().postMessage({ id, code, snapshots: { base, day } } satisfies RunRequest);
 }

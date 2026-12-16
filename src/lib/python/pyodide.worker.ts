@@ -2,11 +2,15 @@
 // Runs Python snippets with Pyodide in a Web Worker, so the page stays responsive.
 // Pyodide (~10 MB plus packages) is fetched from the CDN on the first run only.
 
+import { INSTALL_REQUESTS_SHIM, REQUESTS_SHIM, withoutRequestsImports } from './requestsShim.ts';
+
 const PYODIDE_URL = 'https://cdn.jsdelivr.net/pyodide/v314.0.7/full/';
 
 export interface RunRequest {
 	id: number;
 	code: string;
+	/** Where `requests` finds the snapshots (absolute URL ending in /) and which day it serves ('' = latest). */
+	snapshots: { base: string; day: string };
 }
 
 export type WorkerMessage =
@@ -21,6 +25,16 @@ interface Pyodide {
 	setStderr(options: { batched: (text: string) => void }): void;
 	globals: { get(name: string): unknown };
 }
+
+// requests reads snapshots with a synchronous XMLHttpRequest (allowed in workers).
+const READ = `
+from js import XMLHttpRequest
+def _read_snapshot(url):
+    xhr = XMLHttpRequest.new()
+    xhr.open('GET', url, False)
+    xhr.send(None)
+    return xhr.status, xhr.responseText
+`;
 
 let pyodide: Promise<Pyodide> | null = null;
 
@@ -50,13 +64,16 @@ async function load(): Promise<Pyodide> {
 	const py: Pyodide = await loadPyodide({ indexURL: PYODIDE_URL });
 	await py.loadPackagesFromImports('import matplotlib');
 	await py.runPythonAsync(SETUP);
+	await py.runPythonAsync(READ + INSTALL_REQUESTS_SHIM);
+	const install = py.globals.get('_install_requests') as (source: string, read: unknown) => void;
+	install(REQUESTS_SHIM, py.globals.get('_read_snapshot'));
 	return py;
 }
 
 const post = (message: WorkerMessage) => self.postMessage(message);
 
 self.onmessage = async (event: MessageEvent<RunRequest>) => {
-	const { id, code } = event.data;
+	const { id, code, snapshots } = event.data;
 	let stdout = '';
 	try {
 		if (!pyodide) {
@@ -68,7 +85,10 @@ self.onmessage = async (event: MessageEvent<RunRequest>) => {
 			throw error;
 		});
 		post({ id, type: 'status', status: 'packages' });
-		await py.loadPackagesFromImports(code);
+		await py.loadPackagesFromImports(withoutRequestsImports(code));
+		await py.runPythonAsync(
+			`import requests as _rq\n_rq._state.update(base=${JSON.stringify(snapshots.base)}, day=${JSON.stringify(snapshots.day)})`
+		);
 		py.setStdout({ batched: (text) => (stdout += text + '\n') });
 		py.setStderr({ batched: (text) => (stdout += text + '\n') });
 		post({ id, type: 'status', status: 'running' });

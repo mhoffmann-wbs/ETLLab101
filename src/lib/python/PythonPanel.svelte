@@ -6,7 +6,8 @@
 
 	hljs.registerLanguage('python', python);
 
-	let { code }: { code: string } = $props();
+	/** `day`: the snapshot day `requests` serves (default: the latest). */
+	let { code, day = '' }: { code: string; day?: string } = $props();
 	const lang = $derived(currentLang());
 	const html = $derived(hljs.highlight(code, { language: 'python' }).value);
 	let copied = $state(false);
@@ -30,12 +31,16 @@
 
 	function execute() {
 		run = { kind: 'busy', status: 'running' };
-		runPython(code, (message) => {
-			if (message.type === 'status') run = { kind: 'busy', status: message.status };
-			else if (message.type === 'result')
-				run = { kind: 'done', stdout: message.stdout, images: message.images };
-			else run = { kind: 'error', message: message.message, stdout: message.stdout };
-		});
+		runPython(
+			code,
+			(message) => {
+				if (message.type === 'status') run = { kind: 'busy', status: message.status };
+				else if (message.type === 'result')
+					run = { kind: 'done', stdout: message.stdout, images: message.images };
+				else run = { kind: 'error', message: message.message, stdout: message.stdout };
+			},
+			day
+		);
 	}
 
 	async function copy() {
