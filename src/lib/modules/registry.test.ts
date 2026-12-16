@@ -21,4 +21,25 @@ describe('module registry', () => {
 			}
 		}
 	}, 60_000); // compiles every module; slow on CI
+
+	it('content links only to modules and chapters that exist, never from the start of a line', () => {
+		const files = import.meta.glob<string>('./*/*/content.*.md', {
+			eager: true,
+			query: '?raw',
+			import: 'default'
+		});
+		const known = new Set([
+			...chapters.map((c) => c.id),
+			...modules.map((m) => `${m.chapter}/${m.slug}`)
+		]);
+		for (const [path, text] of Object.entries(files)) {
+			// mdsvex turns a line that starts with a component into a block and splits the paragraph.
+			expect(text, path).not.toMatch(/^\s*<ModuleLink/m);
+			for (const [, to] of text.matchAll(/<ModuleLink to="([^"]+)"/g)) {
+				expect(known.has(to), `${path} → ${to}`).toBe(true);
+			}
+			// The pages stand on their own: no references to the source notebook.
+			expect(text, path).not.toMatch(/notebook/i);
+		}
+	});
 });

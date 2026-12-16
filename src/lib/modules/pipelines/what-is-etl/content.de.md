@@ -3,20 +3,29 @@
 	import TryThis from '#lib/ui/TryThis.svelte';
 </script>
 
-ETL steht für **Extract, Transform, Load**. Es ist eine Aufgabe, die du immer wieder ausführst: Die Daten ändern
-sich, also holst du sie erneut. Jeder Schritt macht eine Sache.
+ETL steht für **Extract, Transform, Load**. Es ist die Aufgabe, Daten von dort, wo sie liegen, dorthin zu bringen,
+wo du sie brauchst, und zwar in der Form, die du brauchst. Und es ist eine Aufgabe, die du immer wieder ausführst: Die
+Quelle ändert sich, also holst du sie erneut.
 
-- **Extract** holt die Daten so aus einer Quelle, wie sie sind. Hier sind die Quellen zwei Wikipedia-Seiten.
-- **Transform** formt und bereinigt sie in die Form, die das Ziel erwartet: Aus Records werden Zeilen der vier
-  Tabellen `teams`, `conferences`, `personnel` und `championships`.
+Das Beispiel auf dieser Website ist American Football. Wikipedia hat eine Seite über die National Football League (NFL)
+mit einer Tabelle ihrer 32 Teams, und jedes Team hat eine eigene Seite mit einer **Infobox**, dem Kasten mit Fakten
+rechts: die Stadt, das Stadion, der Head Coach und so weiter. Angenommen, du willst diese Fakten in einer kleinen
+Datenbank haben, in der du sie mit SQL abfragen kannst. Jeder der drei Schritte erledigt einen Teil dieser Aufgabe:
+
+- **Extract** holt die Daten so aus der Quelle, wie sie sind. Hier liest es die NFL-Seite und die Seite des Teams und
+  pickt die Werte heraus.
+- **Transform** formt und bereinigt die Werte in die Form, die das Ziel erwartet. Das Ziel hat vier Tabellen: `teams`
+  (Name, Stadt, Stadion, Farben …), `conferences` (welche Hälfte der Liga, AFC oder NFC, und in welcher Division das
+  Team spielt), `personnel` (Owner, Head Coach, General Manager) und `championships` (wie viele Titel).
 - **Load** schreibt die Zeilen mit SQL-`INSERT`-Anweisungen ins Ziel.
 
 Jeder Schritt ist eine Funktion mit klarer Eingabe und klarer Ausgabe, die ganze Aufgabe ist also
-`load(transform(extract(day)))`. Das macht ETL beherrschbar. Du kannst jeden Schritt einzeln testen, und wenn etwas
-schiefgeht, siehst du, welcher Schritt kaputt ist.
+`load(transform(extract(day)))`. Der `day` ist da, weil sich Wikipedia ändert: Dieselbe Aufgabe liefert an einem
+anderen Tag ein anderes Ergebnis. Diese Website liest gespeicherte Kopien der Seiten (Snapshots), du bekommst also bei
+jedem Versuch dasselbe Ergebnis.
 
-Unten macht ein Team die Reise: die New England Patriots am 2026-12-01. Geh die Schritte durch und vergleiche, was
-hineingeht und was herauskommt.
+Unten macht ein Team die Reise: die New England Patriots, so wie ihre Seiten am 2026-12-01 aussahen. Geh die Schritte
+durch und vergleiche, was hineingeht und was herauskommt.
 
 <Lesson />
 
@@ -36,9 +45,9 @@ Kopfzeile.
 
 </TryThis>
 
-Das Notebook hinter dieser App hat dieselben drei Schritte, nur für alle 32 Teams. Kapitel 1 und 2 behandeln
-Extract, Kapitel 3 und 4 Transform und Kapitel 5 Load. In Kapitel 6 und 7 geht es darum, was die ganze Aufgabe
-gesund hält, wenn sie jeden Tag läuft.
+Die ganze Aufgabe macht dasselbe für alle 32 Teams: eine NFL-Seite und 32 Teamseiten. Die anderen Seiten dieses
+Kapitels fragen, was um die drei Schritte herum passiert: wo die Transformation läuft, wann die Zeilen ankommen und
+was passiert, wenn die Aufgabe zweimal läuft.
 
 **Das Wichtigste:** ETL ist `extract`, `transform` und `load`, immer wieder ausgeführt, jeweils als Funktion mit
 klarer Eingabe und Ausgabe. So kannst du jeden Schritt allein testen und erkennen, welcher kaputt ist.

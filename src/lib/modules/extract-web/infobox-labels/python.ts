@@ -13,7 +13,7 @@ export const python = ({ labels }: Params) => {
 	const comment =
 		labels === 'today'
 			? '# Only the labels the page uses today'
-			: "# Every label a field has had over the years (the notebook's LABEL_ALIASES)";
+			: '# Every label a field has had over the years';
 
 	return `import requests
 from bs4 import BeautifulSoup

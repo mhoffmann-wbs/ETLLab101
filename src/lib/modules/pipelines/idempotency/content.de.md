@@ -1,6 +1,7 @@
 <script>
 	import Lesson from './Lesson.svelte';
 	import TryThis from '#lib/ui/TryThis.svelte';
+	import ModuleLink from '#lib/ui/ModuleLink.svelte';
 </script>
 
 Eine Pipeline läuft nicht nur einmal. Sie läuft jeden Tag, sie läuft nach einem Absturz noch einmal, und manchmal
@@ -8,12 +9,24 @@ startet sie jemand versehentlich zweimal. Stelle deshalb jeder Pipeline eine Fra
 derselben Eingabe noch einmal läuft?
 
 Eine Pipeline ist **idempotent**, wenn die Antwort „nichts“ lautet. Nach dem zweiten Lauf sieht das Ziel genauso aus
-wie nach dem ersten. Ob deine es ist, hängt vor allem davon ab, wie die Load-Stufe schreibt: mit einfachen
-`INSERT`s, mit Löschen und Neueinfügen oder mit einem Upsert.
+wie nach dem ersten. Ob deine es ist, hängt vor allem davon ab, wie der letzte Schritt, das Load, seine Zeilen
+schreibt.
 
-Unten läuft die echte Pipeline auf dem Snapshot vom 2026-12-01, immer wieder in dieselbe leere Datenbank. Wähle eine
-Strategie, klicke ein paar Mal auf **Pipeline ausführen** und lies die Tabelle. Eine Zelle, die sich gegenüber dem
-Lauf davor verändert hat, ist umrandet und zeigt, was sich verändert hat.
+Die Pipeline unten sammelt Fakten über die 32 Teams der National Football League (NFL) von Wikipedia: die NFL-Seite,
+die die Teams auflistet, und eine Seite je Team. Sie schreibt sie in vier Tabellen: `teams` (eine Zeile je Team, jede
+mit einer `team_id`, die die Datenbank vergibt), `conferences` und `championships` (je eine Zeile je Team) und
+`personnel` (Owner, Head Coach und General Manager, mit dem Datum, an dem sie gelesen wurden). Ihre Schritte erklärt <ModuleLink to="pipelines/what-is-etl" />.
+Hier liest sie gespeicherte Kopien der Seiten vom 2026-12-01, immer wieder,
+in dieselbe Datenbank. Du wählst, wie sie lädt:
+
+- **append**: ein einfaches `INSERT` für jede Zeile, bei jedem Lauf.
+- **replace**: alle Zeilen löschen, dann wieder einfügen.
+- **upsert**: ein Team einfügen oder aktualisieren, wenn es schon ein Team mit diesem Namen gibt. `personnel` ist eine
+  Chronik, wer das Team wann geleitet hat, und wird deshalb nicht an Ort und Stelle aktualisiert. Es bekommt eine neue
+  Zeile, entweder bei jedem Lauf oder nur, wenn sich etwas geändert hat.
+
+Klicke ein paar Mal auf **Pipeline ausführen** und lies die Tabelle. Eine Zelle, die sich gegenüber dem Lauf davor
+verändert hat, ist umrandet und zeigt, was sich verändert hat.
 
 <Lesson />
 
@@ -31,9 +44,8 @@ denselben IDs, Lauf für Lauf.
 
 </TryThis>
 
-Das Laden im Notebook ist die letzte Strategie: Es macht ein Upsert für die Teams und fügt nur dann eine
-personnel-Zeile ein, wenn sich Coach oder Management geändert haben. Kapitel 5 (Load) geht darauf ausführlich ein:
-Upserts, Schlüssel, Transaktionen und was zu tun ist, wenn ein Lauf mittendrin stoppt.
+Zu Load-Strategien gehört mehr, als hier Platz hat: welche Spalte eine Zeile identifiziert, wie du die Chronik
+behältst und was zu tun ist, wenn ein Lauf mittendrin stoppt. <ModuleLink to="load" /> kommt darauf zurück.
 
 **Das Wichtigste:** Eine Pipeline, die du gefahrlos noch einmal ausführen kannst, kannst du wiederholen, planen und
 neu starten, ohne dich zu fürchten. Lass jeden Schreibvorgang sagen „stelle diesen Zustand her“ statt „füge das

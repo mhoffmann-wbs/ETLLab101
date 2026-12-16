@@ -54,7 +54,7 @@
 			templateNew: '✗ renamed, was “{was}”',
 			templateSame: 'same name',
 			classFinder:
-				'The notebook’s class finder finds no infobox in this HTML. The API still has it.',
+				'A finder that looks for the class infobox-header finds no infobox in this HTML. The API still has it.',
 			all: 'All 32 team pages',
 			allHint: 'Counted from the saved API answers of this day.',
 			templates: 'Template names',
@@ -93,7 +93,7 @@
 			templateNew: '✗ umbenannt, war „{was}“',
 			templateSame: 'gleicher Name',
 			classFinder:
-				'Der Class-Finder aus dem Notebook findet in diesem HTML keine Infobox. Die API hat sie trotzdem.',
+				'Ein Finder, der nach der Klasse infobox-header sucht, findet in diesem HTML keine Infobox. Die API hat sie trotzdem.',
 			all: 'Alle 32 Team-Seiten',
 			allHint: 'Gezählt aus den gespeicherten API-Antworten dieses Tages.',
 			templates: 'Template-Namen',

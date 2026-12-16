@@ -23,7 +23,7 @@
 	const text = {
 		en: {
 			selector: 'Selector',
-			notebook: 'Notebook caption',
+			notebook: 'Exact caption',
 			widened: 'Wider caption',
 			headers: 'Header names',
 			day: 'Snapshot day',
@@ -39,8 +39,8 @@
 			summary: 'Found on {n} of 5 days.',
 			capMatch: '“{caption}” matches, so find returns the caption and find_parent gives the table.',
 			capMiss:
-				'The caption says “{caption}”. It does not match, so find returns None and the notebook loads 0 teams.',
-			noCaption: 'No caption on this page, so find returns None and the notebook loads 0 teams.',
+				'The caption says “{caption}”. It does not match, so find returns None and you get 0 teams.',
+			noCaption: 'No caption on this page, so find returns None and you get 0 teams.',
 			noCaptionWide:
 				'No caption on this page, so find returns None. Widening the regex cannot help.',
 			hdrMatch: 'The header row has “division” and “club” or “team”, so the table is found.',
@@ -48,7 +48,7 @@
 		},
 		de: {
 			selector: 'Selektor',
-			notebook: 'Caption wie im Notebook',
+			notebook: 'Exakte Caption',
 			widened: 'Weitere Caption',
 			headers: 'Spaltennamen',
 			day: 'Snapshot-Tag',
@@ -64,9 +64,9 @@
 			summary: 'Gefunden an {n} von 5 Tagen.',
 			capMatch: '„{caption}“ passt, also liefert find die Caption und find_parent die Tabelle.',
 			capMiss:
-				'Die Caption lautet „{caption}“. Sie passt nicht, also liefert find None und das Notebook lädt 0 Teams.',
+				'Die Caption lautet „{caption}“. Sie passt nicht, also liefert find None und du bekommst 0 Teams.',
 			noCaption:
-				'Auf dieser Seite gibt es keine Caption, also liefert find None und das Notebook lädt 0 Teams.',
+				'Auf dieser Seite gibt es keine Caption, also liefert find None und du bekommst 0 Teams.',
 			noCaptionWide:
 				'Auf dieser Seite gibt es keine Caption, also liefert find None. Ein weiterer Regex hilft nicht.',
 			hdrMatch:

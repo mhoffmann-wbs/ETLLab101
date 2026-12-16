@@ -1,13 +1,15 @@
 <script>
 	import Lesson from './Lesson.svelte';
 	import TryThis from '#lib/ui/TryThis.svelte';
+	import ModuleLink from '#lib/ui/ModuleLink.svelte';
 </script>
 
-Auf der Wikipedia-Seite sieht die Tabelle der NFL-Teams wie ein ordentliches Rechteck aus: Jedes Team steht in einer
-Zeile neben seiner Conference und Division. Das HTML dahinter ist kein Rechteck. „AFC“ steht dort nur **einmal**, mit
-`rowspan="16"`, und der Browser zieht diese eine Zelle über 16 Zeilen nach unten. „East“ steht einmal mit
-`rowspan="4"` da. Die zweite Zeile im HTML, die Miami Dolphins, enthält deshalb nur zwei Zellen: das Team und seinen
-Head Coach.
+Die Wikipedia-Seite der National Football League (NFL) hat eine Tabelle ihrer 32 Teams. Die Liga ist in zwei
+Conferences geteilt, AFC und NFC, mit je vier Divisions, und auf dem Bildschirm sieht die Tabelle wie ein
+ordentliches Rechteck aus: Jedes Team steht in einer Zeile neben seiner Conference und Division. Das HTML dahinter ist
+kein Rechteck. „AFC“ steht dort nur **einmal**, mit `rowspan="16"`, und der Browser zieht diese eine Zelle über 16
+Zeilen nach unten. „East“ steht einmal mit `rowspan="4"` da. Die zweite Zeile im HTML, die Miami Dolphins, enthält
+deshalb nur zwei Zellen: das Team und seinen Head Coach.
 
 Wenn dein Code die Zellen jeder Zeile von links nach rechts liest, wird die erste Zelle der Dolphins zur
 „Conference“. Um zu bekommen, was du auf dem Bildschirm siehst, musst du das **Raster** nachbauen, das der Browser
@@ -34,10 +36,11 @@ dann die erste Zelle der Zeile ein.
 
 </TryThis>
 
-Genau das macht `get_nfl_teams_from_wiki()` im Notebook: Es zählt die Spalten in der Kopfzeile, legt ein Raster aus
-`None`-Feldern an und füllt es Zelle für Zelle. Erst danach liest es Conference, Division und Team aus den Spalten 0, 1
-und 2. `read_html` von pandas nutzt dieselbe Idee und kann dir die Schleife ersparen. Den Algorithmus zu kennen hilft
+Code, der diese Tabelle liest, muss genau das tun: die Spalten in der Kopfzeile zählen, ein Raster aus `None`-Feldern
+anlegen und es Zelle für Zelle füllen. Erst danach kann er Conference, Division und Team aus den Spalten 0, 1 und 2
+lesen. `read_html` von pandas nutzt dieselbe Idee und kann dir die Schleife ersparen. Den Algorithmus zu kennen hilft
 trotzdem, wenn eine Tabelle unregelmäßig ist und du sehen willst, warum ein Wert in der falschen Spalte gelandet ist.
+(Zuerst kommt, die Tabelle auf der Seite zu finden: <ModuleLink to="extract-web/html-selectors" />.)
 
 **Das Wichtigste:** Eine HTML-Tabelle mit `rowspan` oder `colspan` ist keine Liste von Zeilen. Bau zuerst das Raster
 nach: Setze jede Zelle in das nächste freie Feld ihrer Zeile und kopiere sie in jedes Feld, das sie abdeckt. Dann

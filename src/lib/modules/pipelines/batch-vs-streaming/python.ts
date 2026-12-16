@@ -4,7 +4,7 @@ from bs4 import BeautifulSoup
 BASE = 'https://en.wikipedia.org/wiki/'
 HEADERS = {'User-Agent': 'NFL-ETL-Workshop/1.0 (educational project; contact: you@example.com)'}
 
-# The first 4 teams, hardcoded to keep this short (the notebook reads all 32 from the teams table)
+# The first 4 teams, hardcoded to keep this short (a real run reads all 32 from the NFL page)
 TEAMS = ['Buffalo Bills', 'Miami Dolphins', 'New England Patriots', 'New York Jets']
 
 

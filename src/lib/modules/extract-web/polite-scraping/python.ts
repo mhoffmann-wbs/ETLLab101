@@ -30,7 +30,7 @@ def fetch_soup(url):
     return soup
 
 
-# The three team functions of the notebook, cut down to the one thing they share: each fetches the page
+# Three functions, one per kind of fact (basics, personnel, championships), cut down to the one thing they share: each fetches the page
 def get_static_team_data(team):
     return fetch_soup(BASE + team.replace(' ', '_')).find('table', class_='infobox')
 
@@ -41,8 +41,8 @@ def get_championship_data(team):
     return fetch_soup(BASE + team.replace(' ', '_')).find('table', class_='infobox')
 
 
-# To keep this fast: the NFL page plus the first 4 teams (hardcoded here; the notebook reads all 32
-# from the teams table)
+# To keep this fast: the NFL page plus the first 4 teams (hardcoded here; a real crawl reads all 32
+# from the teams table on the NFL page)
 fetch_soup(BASE + 'National_Football_League')
 for team in ['Buffalo Bills', 'Miami Dolphins', 'New England Patriots', 'New York Jets']:
     get_static_team_data(team)

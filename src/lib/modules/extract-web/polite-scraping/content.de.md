@@ -1,12 +1,15 @@
 <script>
 	import Lesson from './Lesson.svelte';
 	import TryThis from '#lib/ui/TryThis.svelte';
+	import ModuleLink from '#lib/ui/ModuleLink.svelte';
 </script>
 
-Das Notebook braucht 33 Seiten: die NFL-Seite und je eine Seite für jedes der 32 Teams. Es hat aber pro Team drei
-Funktionen, `get_static_team_data`, `get_personnel_data` und `get_championship_data`, und jede holt die Teamseite
-**noch einmal**. Ohne Cache sind das 1 + 32 × 3 = 97 Anfragen für 33 verschiedene Seiten. Ein Cache ist ein Dict von
-URL auf Seite: Fragst du nach einer URL, die du schon hast, bekommst du sie ohne Anfrage zurück.
+Angenommen, du sammelst von Wikipedia Fakten über die 32 Teams der National Football League (NFL). Du brauchst 33
+Seiten: die NFL-Seite, deren Tabelle die Teams auflistet, und je eine Seite für jedes Team. Dein Code liest drei Arten
+von Fakten aus jeder Teamseite, jede mit einer eigenen Funktion: die Basisdaten (Stadt, Stadion, Farben), das Personal
+(Eigentümer, Head Coach) und die Meisterschaften. Und jede der drei Funktionen holt die Teamseite **selbst**. Ohne
+Cache sind das 1 + 32 × 3 = 97 Anfragen für 33 verschiedene Seiten. Ein Cache ist ein Dict von URL auf Seite: Fragst
+du nach einer URL, die du schon hast, bekommst du sie ohne Anfrage zurück.
 
 Eine **höfliche Pause** wartet vor jeder Anfrage, damit sich die Last auf der Seite über die Zeit verteilt. Sie ist
 nicht gratis: Der Lauf dauert länger. Darum lohnt es sich, 33 statt 97 Anfragen zu senden. Die Zeiten unten sind
@@ -34,9 +37,10 @@ Texte der Seiten stehen unter CC BY-SA: Nenne die Quelle und gib deine Daten unt
 
 </TryThis>
 
-Im Notebook ist `fetch_soup` die eine Stelle, die Seiten abruft, also gehören User-Agent, Cache und Pause auch genau
-dorthin. Führe den Python-Code mit und ohne Cache aus: Er crawlt nur die NFL-Seite und die ersten 4 Teams, damit er
-schnell bleibt, und sendet ohne Cache 13 Anfragen, mit Cache 5. Der volle Crawl sendet 97 und 33.
+Gib deinem Code eine Funktion, die Seiten abruft, und lass jede andere Funktion sie benutzen. Dann gehören User-Agent,
+Cache und Pause genau dorthin, und auch die Timeouts und Wiederholungen aus <ModuleLink
+to="extract-web/http-requests" />. Führe den Python-Code mit und ohne Cache aus: Er crawlt nur die NFL-Seite und die
+ersten 4 Teams, damit er schnell bleibt, und sendet ohne Cache 13 Anfragen, mit Cache 5. Der volle Crawl sendet 97 und 33.
 
 **Das Wichtigste:** Hole jede Seite nur einmal und halte sie im Cache, mach Pausen zwischen den Anfragen, sende sie
 nacheinander und gib dich zu erkennen. Du bekommst dieselben Daten mit einem Drittel der Anfragen, und die Seite kann

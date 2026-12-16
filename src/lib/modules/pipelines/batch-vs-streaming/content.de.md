@@ -1,6 +1,7 @@
 <script>
 	import Lesson from './Lesson.svelte';
 	import TryThis from '#lib/ui/TryThis.svelte';
+	import ModuleLink from '#lib/ui/ModuleLink.svelte';
 </script>
 
 Eine Pipeline kann ihr Ziel auf zwei Arten laden. Im **Batch** sammelt sie zuerst alles, verarbeitet und lädt es dann
@@ -8,9 +9,12 @@ in einem Rutsch, zum Beispiel einmal am Tag. Das Ziel ändert sich auf einmal, i
 konsistent, aber nur so aktuell wie der letzte Lauf. Im **Stream** verarbeitet sie jeden Datensatz, sobald er
 ankommt. Das Ziel ist frisch, aber solange der Stream läuft, sieht ein Leser nur einen Teil.
 
-Der Crawl zeigt den Unterschied. Die Pipeline holt die NFL-Seite und dann die 32 Teamseiten nacheinander, und jede
-Seite kommt zu einer bekannten Zeit an. Die Zeiten sind simuliert, mit einer höflichen Pause von 100 ms vor jeder
-Anfrage. Bewege den Regler und vergleiche die beiden Tabellen `teams` zur Zeit t.
+Ein Crawl zeigt den Unterschied. Nimm eine Pipeline, die Fakten über die 32 Teams der National Football League (NFL)
+von Wikipedia sammelt. Sie holt die NFL-Seite, die die Teams auflistet, und dann die eigene Seite jedes Teams,
+nacheinander, und lädt eine Zeile je Team in eine Tabelle `teams`. Jede Seite kommt zu einer bekannten Zeit an. Die
+Zeiten sind simuliert, mit einer höflichen Pause von 100 ms vor jeder Anfrage (<ModuleLink to="extract-web/polite-scraping" /> erklärt,
+warum). Bewege den Regler und vergleiche die beiden Tabellen `teams` zur
+Zeit t.
 
 <Lesson />
 
@@ -31,13 +35,11 @@ vollständige Stand?“.
 
 </TryThis>
 
-Für diese Daten ist Batch die natürliche Wahl. Die Infobox einer Teamseite ändert sich ein paar Mal pro Saison, also
-reicht ein täglicher Lauf, und das Notebook ist ein Batch-Job. Streaming-Quellen gibt es aber: Wikimedia veröffentlicht
-jede Bearbeitung seiner Wikis als Live-Ereignisstrom, genannt EventStreams (der Strom `recentchange`). So sieht die
-Quelle einer Streaming-Pipeline aus: Ereignisse, die immer weiter kommen, ohne „letzte Seite“. Führe den Python-Code
-aus, um denselben Gegensatz mit einem Generator zu sehen: Er lädt 4 Teams einzeln, dann einmal am Ende.
-
-Kapitel 7, Pipelines betreiben, behandelt, wie eine Pipeline geplant und ausgeführt wird.
+Für diese Daten ist Batch die natürliche Wahl. Die Infobox einer Teamseite, der Kasten mit Fakten rechts, ändert sich
+ein paar Mal pro Saison, also reicht ein Lauf am Tag. Streaming-Quellen gibt es aber: Wikimedia veröffentlicht jede
+Bearbeitung seiner Wikis als Live-Ereignisstrom, genannt EventStreams (der Strom `recentchange`). So sieht die Quelle
+einer Streaming-Pipeline aus: Ereignisse, die immer weiter kommen, ohne „letzte Seite“. Führe den Python-Code aus, um
+denselben Gegensatz mit einem Generator zu sehen: Er lädt 4 Teams einzeln, dann einmal am Ende.
 
 **Fazit:** Batch lädt alles auf einmal und ist konsistent, aber alt. Streaming lädt jeden Datensatz, wenn er ankommt,
 und ist frisch, aber während des Laufs unvollständig. Wähle den Modus, der zur Änderungsrate der Daten und zur nötigen

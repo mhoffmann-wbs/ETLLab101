@@ -1,12 +1,15 @@
 <script>
 	import Lesson from './Lesson.svelte';
 	import TryThis from '#lib/ui/TryThis.svelte';
+	import ModuleLink from '#lib/ui/ModuleLink.svelte';
 </script>
 
-The notebook needs 33 pages: the NFL page and one page for each of the 32 teams. But it has three functions per
-team, `get_static_team_data`, `get_personnel_data` and `get_championship_data`, and each of them fetches the team
-page **again**. Without a cache that is 1 + 32 × 3 = 97 requests for 33 different pages. A cache is a dict from URL to
-page: ask for a URL you already have and you get it back without a request.
+Say you collect facts about the 32 teams of the National Football League (NFL) from Wikipedia. You need 33 pages:
+the NFL page, whose table lists the teams, and one page for each team. Your code reads three kinds of facts from each
+team page, each with its own function: the basics (city, stadium, colors), the personnel (owner, head coach) and the
+championships. And each of the three functions fetches the team page **itself**. Without a cache that is
+1 + 32 × 3 = 97 requests for 33 different pages. A cache is a dict from URL to page: ask for a URL you already have
+and you get it back without a request.
 
 A **polite delay** is a pause before every request, so the load on the site is spread out over time. It is not free:
 the run takes longer. That is why it pays to send 33 requests instead of 97. The times below are simulated: every page
@@ -35,9 +38,10 @@ the pages is licensed CC BY-SA: credit the source and share your data under the 
 
 </TryThis>
 
-In the notebook, `fetch_soup` is the one place that fetches pages, so it is also the one place where the User-Agent,
-the cache and the pause belong. Run the Python code with and without the cache: it crawls the NFL page and only the
-first 4 teams to stay fast, so it sends 13 requests without the cache and 5 with it. The full crawl sends 97 and 33.
+Give your code one function that fetches pages, and let every other function use it. Then it is the one place where
+the User-Agent, the cache and the pause belong, and the timeouts and retries from <ModuleLink to="extract-web/http-requests" /> too. Run the Python code with and without the cache: it crawls the NFL
+page and only the first 4 teams to stay fast, so it sends 13 requests without the cache and 5 with it. The full crawl
+sends 97 and 33.
 
 **Takeaway:** fetch every page once and keep it in a cache, pause between requests, send them one after another and
 identify yourself. You get the same data with a third of the requests, and the site can serve everybody else too.

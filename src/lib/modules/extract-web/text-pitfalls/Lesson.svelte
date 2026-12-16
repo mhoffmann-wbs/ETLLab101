@@ -26,7 +26,7 @@
 	const text = {
 		en: {
 			separator: 'Separator',
-			glued: 'none (notebook)',
+			glued: 'none (the default)',
 			space: 'space',
 			bar: 'space-bar-space',
 			loading: 'Loading the page …',
@@ -47,14 +47,13 @@
 			spaceWhy: 'The space after {pieces} ends the number, so the regex reads {value}.',
 			barWhy:
 				'Between “championships” and the colon there is now a “|”. The pattern only allows spaces there, so it finds nothing.',
-			range:
-				'{value} titles is impossible. A range check (0 to 50, the engine’s championship_range rule) would flag it.',
+			range: '{value} titles is impossible. A range check (0 to 50) would flag it.',
 			right: 'This matches the six Super Bowl years in the row.',
 			and: 'and'
 		},
 		de: {
 			separator: 'Trennzeichen',
-			glued: 'keins (Notebook)',
+			glued: 'keins (Standard)',
 			space: 'Leerzeichen',
 			bar: 'Leerzeichen-Strich-Leerzeichen',
 			loading: 'Die Seite wird geladen …',
@@ -75,8 +74,7 @@
 			spaceWhy: 'Das Leerzeichen nach {pieces} beendet die Zahl, also liest der Regex {value}.',
 			barWhy:
 				'Zwischen „championships“ und dem Doppelpunkt steht jetzt ein „|“. Das Muster erlaubt dort nur Leerzeichen, also findet es nichts.',
-			range:
-				'{value} Titel sind unmöglich. Eine Bereichsprüfung (0 bis 50, die Regel championship_range der Engine) würde das melden.',
+			range: '{value} Titel sind unmöglich. Eine Bereichsprüfung (0 bis 50) würde das melden.',
 			right: 'Das passt zu den sechs Super-Bowl-Jahren in der Zeile.',
 			and: 'und'
 		}

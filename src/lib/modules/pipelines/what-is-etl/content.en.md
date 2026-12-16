@@ -3,20 +3,27 @@
 	import TryThis from '#lib/ui/TryThis.svelte';
 </script>
 
-ETL stands for **extract, transform, load**. It is a job you run again and again: the data changes, so you fetch it
-again. Each step does one thing.
+ETL stands for **extract, transform, load**. It is the job of getting data from where it is to where you need it,
+in the shape you need it. And it is a job you run again and again: the source changes, so you fetch it again.
 
-- **Extract** gets the data out of a source as it is. Here the sources are two Wikipedia pages.
-- **Transform** shapes and cleans it into the form the target expects: records become rows of the four tables
-  `teams`, `conferences`, `personnel` and `championships`.
+The example on this site is American football. Wikipedia has a page about the National Football League (NFL) with a
+table of its 32 teams, and every team has its own page with an **infobox**, the box of facts on the right: the city,
+the stadium, the head coach and so on. Say you want those facts in a small database, where you can query them with
+SQL. Each of the three steps does one part of that job:
+
+- **Extract** gets the data out of the source as it is. Here it reads the NFL page and the team's page and picks
+  out the values.
+- **Transform** shapes and cleans the values into the form the target expects. The target has four tables: `teams`
+  (name, city, stadium, colors …), `conferences` (which half of the league, AFC or NFC, and which division the team
+  plays in), `personnel` (owner, head coach, general manager) and `championships` (how many titles).
 - **Load** writes the rows into the target, with SQL `INSERT` statements.
 
 Each step is a function with a clear input and a clear output, so the whole job is `load(transform(extract(day)))`.
-That is what makes ETL manageable. You can test every step on its own, and when something goes wrong you can see
-which step broke.
+The `day` is there because Wikipedia changes: the same job gives a different result on another day. This site reads
+saved copies of the pages (snapshots), so you get the same result every time you try.
 
-Below, one team makes the trip: the New England Patriots on 2026-12-01. Step through it and compare what goes in
-with what comes out.
+Below, one team makes the trip: the New England Patriots, as their pages looked on 2026-12-01. Step through it and
+compare what goes in with what comes out.
 
 <Lesson />
 
@@ -34,9 +41,9 @@ changes. If you change the database, only `load` changes. Try it with the dialec
 
 </TryThis>
 
-The notebook behind this app has the same three steps, only for all 32 teams. Chapters 1 and 2 cover extract,
-chapters 3 and 4 transform, and chapter 5 load. Chapters 6 and 7 are about what keeps the whole job healthy when it
-runs every day.
+The full job does the same for all 32 teams: one NFL page and 32 team pages. The other pages of this chapter ask
+what happens around the three steps: where the transform runs, when the rows arrive, and what happens when the job
+runs twice.
 
 **Takeaway:** ETL is `extract`, `transform` and `load` run again and again, each as a function with a clear input
 and output. That lets you test each step alone and tell which one broke.

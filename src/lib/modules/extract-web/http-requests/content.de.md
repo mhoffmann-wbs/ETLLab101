@@ -1,25 +1,28 @@
 <script>
 	import Lesson from './Lesson.svelte';
 	import TryThis from '#lib/ui/TryThis.svelte';
+	import ModuleLink from '#lib/ui/ModuleLink.svelte';
 </script>
 
-Jede Seite, die deine Pipeline liest, beginnt mit einer Anfrage. Die Antwort hat einen **Statuscode**, und diese
-Zahl sagt deinem Code, was als Nächstes zu tun ist. 200: Lies die Seite. 403: Der Server akzeptiert dich als Absender
-nicht. Wikipedia blockiert den Standard-User-Agent von `requests`, eine erneute Anfrage bringt dieselbe Antwort. 404:
-Diese Seite gibt es nicht. 429, 500, 502 und 503 betreffen den Zeitpunkt: Der Server ist ausgelastet oder hat
+Eine Pipeline, die Webseiten liest, beginnt jede Seite mit einer Anfrage, und die Antwort kommt mit einem
+**Statuscode**. Diese Zahl sagt deinem Code, was als Nächstes zu tun ist. 200: Lies die Seite. 403: Der Server
+akzeptiert dich als Absender nicht. Wikipedia blockiert zum Beispiel den Standard-User-Agent der Python-Bibliothek
+`requests` (der Name, den dein Code bei jeder Anfrage mitsendet), eine erneute Anfrage bringt also dieselbe Antwort.
+404: Diese Seite gibt es nicht. 429, 500, 502 und 503 betreffen den Zeitpunkt: Der Server ist ausgelastet oder hat
 Probleme, also warte und versuche es noch einmal. Ein Timeout heißt, dass keine Antwort rechtzeitig kam.
 
-Die Lektion unten schickt eine Anfrage für die Seite der New England Patriots an einen Server, den du kaputt machen
-kannst. Die Seiten selbst sind echte Wikipedia-Snapshots. Die Fehler sind simuliert, weil die gespeicherten Seiten
-nie scheitern.
+Die Lektion unten schickt eine Anfrage für die Wikipedia-Seite der New England Patriots, eines American-Football-Teams,
+an einen Server, den du kaputt machen kannst. Die Seite selbst ist eine gespeicherte Kopie (ein Snapshot) der echten.
+Die Fehler sind simuliert, weil eine gespeicherte Seite nie scheitert.
 
 <Lesson />
 
-Die hellen Abschnitte sind Wartezeit: höfliche 100 ms vor jeder Anfrage und vor einer Wiederholung der Backoff (oder
-das `Retry-After` des Servers, das Vorrang hat). Die kräftigen Abschnitte sind die Anfragen. Die letzte Antwort
-bestimmt die Zeile, die in der Tabelle markiert ist. Der Python-Code führt dieselbe Schleife mit `requests` aus. Die
-gespeicherten Seiten antworten nie mit 429 oder 503, deshalb klappt die Schleife dort gleich beim ersten Versuch.
-Nur die Lektion oben simuliert die Fehler.
+Die hellen Abschnitte sind Wartezeit: höfliche 100 ms vor jeder Anfrage (<ModuleLink
+to="extract-web/polite-scraping" /> erklärt, warum) und vor einer Wiederholung der Backoff (oder das `Retry-After` des
+Servers, das Vorrang hat). Die kräftigen Abschnitte sind die Anfragen. Die letzte Antwort bestimmt die Zeile, die in
+der Tabelle markiert ist. Der Python-Code führt dieselbe Schleife mit `requests` aus. Die gespeicherten Seiten
+antworten nie mit 429 oder 503, deshalb klappt die Schleife dort gleich beim ersten Versuch. Nur die Lektion oben
+simuliert die Fehler.
 
 <TryThis>
 
@@ -34,9 +37,9 @@ Nur die Lektion oben simuliert die Fehler.
 
 </TryThis>
 
-Im Notebook ist `fetch_soup()` genau diese Schleife: Sie sendet einen User-Agent, setzt einen Timeout und speichert
-jede Seite zwischen, sodass jede URL pro Lauf nur einmal geholt wird. Wiederholungen mit Backoff halten einen Lauf
-über 32 Team-Seiten am Leben, wenn mittendrin eine Anfrage scheitert.
+Pack diese Schleife in eine Funktion, die jeder Teil deines Codes zum Abrufen einer Seite benutzt. Dann liegen
+User-Agent, Timeout und Wiederholungen an einer Stelle. Wiederholungen mit Backoff halten einen langen Lauf am Leben:
+Ein Job, der 33 Seiten nacheinander holt, sollte nicht scheitern, weil mittendrin eine Anfrage scheitert.
 
 **Das Wichtigste:** Der Statuscode entscheidet, was als Nächstes passiert. Wiederhole, was vorübergehend ist (429,
 5xx, Timeouts), und warte zwischen den Versuchen. Wiederhole nie, was endgültig ist (403, 404). Setze immer einen

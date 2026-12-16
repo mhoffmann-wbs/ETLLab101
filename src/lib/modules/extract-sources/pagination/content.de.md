@@ -1,10 +1,12 @@
 <script>
 	import Lesson from './Lesson.svelte';
 	import TryThis from '#lib/ui/TryThis.svelte';
+	import ModuleLink from '#lib/ui/ModuleLink.svelte';
 </script>
 
-Eine API liefert dir eine lange Liste nicht in einer Antwort. Sie schickt eine **Seite** und ein **Token** für die
-nächste. Bei `list=categorymembers` enthält die Seite höchstens `cmlimit` Einträge, und die Antwort bringt einen
+Angenommen, du willst die Liste aller NFL-Team-Artikel auf Wikipedia. Die Wikipedia-API kann die Mitglieder einer
+Kategorie auflisten, und `Category:NFL teams` enthält sie. Aber eine API liefert dir eine lange Liste nicht in einer
+Antwort. Sie schickt eine **Seite** und ein **Token** für die nächste. Bei `list=categorymembers` enthält die Seite höchstens `cmlimit` Einträge, und die Antwort bringt einen
 `continue`-Block mit einem `cmcontinue`-Wert mit. Diese Werte schickst du mit der nächsten Anfrage zurück. Kommt
 eine Antwort ohne `continue`, hast du die letzte Seite. Das ist die Abbruchbedingung deiner Schleife.
 
@@ -31,11 +33,10 @@ nicht, also filterst du in deinem Code nach `ns`. Das funktioniert bei jeder API
 
 </TryThis>
 
-Das Notebook holt die 32 Teams aus der Tabelle auf der Liga-Seite, aber eine Kategorie ist der übliche Weg, über die
-API „alle Seiten einer Art“ aufzulisten. Wer nach einer Seitenzahl schleift oder vergisst, `continue`
-zurückzuschicken, bekommt ewig dieselbe Seite. Ein echter Abruf braucht deshalb auch eine Obergrenze für die Anfragen.
-Kapitel 7 (Running pipelines) kommt darauf zurück, einen Abruf nach einem Absturz fortzusetzen. Weiter geht es mit
-den Feldern der Seite selbst: Kapitel 3 (Transform: cleaning).
+Du könntest die 32 Teams auch aus der Tabelle auf der NFL-Seite lesen (<ModuleLink to="extract-web/table-grid" />),
+aber eine Kategorie ist der übliche Weg, über die API „alle Seiten einer Art“ aufzulisten. Wer nach einer Seitenzahl
+schleift oder vergisst, `continue` zurückzuschicken, bekommt ewig dieselbe Seite. Ein echter Abruf braucht deshalb auch
+eine Obergrenze für die Anfragen.
 
 **Das Wichtigste:** Schleife, bis die Antwort kein `continue` mehr hat, schicke seine Werte unverändert zurück und
 filtere, was du sammelst. Eine Seite ist nicht die Liste, und eine Kategorie besteht nicht nur aus ihren Artikeln.

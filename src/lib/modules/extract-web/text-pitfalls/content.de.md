@@ -1,16 +1,19 @@
 <script>
 	import Lesson from './Lesson.svelte';
 	import TryThis from '#lib/ui/TryThis.svelte';
+	import ModuleLink from '#lib/ui/ModuleLink.svelte';
 </script>
 
-Die erste Version des Notebooks meldete die New England Patriots mit **62001** League Championships. So viele hat
-kein Team. Die Infobox-Zeile sieht so aus: `Super Bowl championships:` in Fettschrift, dann `6`, ein Zeilenumbruch,
-dann ein Link pro Jahr, `2001`, `2003`, `2004` und so weiter, jeweils gefolgt vom Spiel in Klammern.
+Die Wikipedia-Seite der New England Patriots, eines American-Football-Teams, hat rechts eine Infobox, einen Kasten mit
+Fakten. Eine ihrer Zeilen zählt die Super-Bowl-Titel des Teams. Sie sieht so aus: `Super Bowl championships:` in
+Fettschrift, dann `6`, ein Zeilenumbruch, dann ein Link pro Jahr, `2001`, `2003`, `2004` und so weiter, jeweils
+gefolgt vom Spiel in Klammern.
 
-`get_text(strip=True)` von BeautifulSoup geht alle Textstücke dieser Zeile durch, entfernt bei jedem die Leerzeichen
-am Rand und **klebt sie ohne Trennzeichen aneinander**. Die Stücke `6` und `2001` stehen in verschiedenen Tags, auf
-dem Bildschirm sind sie also weit voneinander entfernt. Im String berühren sie sich: `62001`. Der Regex
-`Super Bowl championships\s*:\s*(\d+)` liest dann jede Ziffer, die er findet.
+Lies diese Zeile mit `get_text(strip=True)` von BeautifulSoup und dem Regex `Super Bowl championships\s*:\s*(\d+)`,
+dem naheliegenden Code, und die Patriots haben **62001** Meisterschaften. So viele hat kein Team. `get_text` geht alle
+Textstücke der Zeile durch, entfernt bei jedem die Leerzeichen am Rand und **klebt sie ohne Trennzeichen
+aneinander**. Die Stücke `6` und `2001` stehen in verschiedenen Tags, auf dem Bildschirm sind sie also weit
+voneinander entfernt. Im String berühren sie sich: `62001`. Der Regex liest dann jede Ziffer, die er findet.
 
 <Lesson />
 
@@ -19,8 +22,8 @@ hört nach der 6 auf. Der Text sieht jetzt etwas seltsam aus (`( XXXVI )`), aber
 
 <TryThis>
 
-- Lass das Trennzeichen auf _keins_. Aus welchen zwei Stücken liest der Regex seine Ziffern? In welchen Tags stehen
-  sie?
+- Lass das Trennzeichen auf _keins (Standard)_. Aus welchen zwei Stücken liest der Regex seine Ziffern? In welchen
+  Tags stehen sie?
 - Wechsle zu _Leerzeichen_. Sieht sonst etwas im String seltsam aus? Spielt das für diesen Regex eine Rolle?
 - Wechsle zu _Leerzeichen-Strich-Leerzeichen_. Warum findet der Regex jetzt nichts? Was sagt das darüber, wie du ein
   Muster gegen extrahierten Text schreiben solltest?
@@ -34,7 +37,7 @@ hört nach der 6 auf. Der Text sieht jetzt etwas seltsam aus (`( XXXVI )`), aber
 Die Stücke tragen eine Bedeutung, die reiner Text verliert: Ein Tag oder ein `<br>` ist eine Grenze, und `get_text`
 kennt sie nur, wenn du es ihm sagst. Wähle das Trennzeichen also mit Absicht und sieh dir den String an, bevor du
 einen Regex darauf schreibst. Eine Bereichsprüfung auf dem Ergebnis (0 bis 50 Meisterschaften) ist das zweite
-Sicherheitsnetz.
+Sicherheitsnetz. Solche Prüfungen bekommen ein eigenes Kapitel: <ModuleLink to="quality" />.
 
 **Das Wichtigste:** Textextraktion wirft die Struktur des HTML weg. Wähle das Trennzeichen mit Absicht, prüfe den
 extrahierten String und lass eine Bereichsprüfung auffangen, was durchrutscht.
