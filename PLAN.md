@@ -136,7 +136,7 @@ head coaches change every day (Patriots: Belichick → Mayo → Vrabel). One cap
       (`<PythonPanel day=…>`, default latest), 403 for the default User-Agent, 404 for unknown pages,
       `Session`, `raise_for_status`, `requests.exceptions`. Tested in CPython (`requestsShim.test.ts`)
 
-### Phase 4 – Chapters 0–2
+### Phase 4 – Chapters 0–2 ✅ (2026-12-16)
 
 - [x] ⭐ `extract-web/table-grid`, **the reference module to copy** (2026-12-16): `meta.ts`, `content.{en,de}.md`,
       `Lesson.svelte` (own state, local `{en,de}` strings, PythonPanel driven by its settings), `example.ts` (real
@@ -154,7 +154,11 @@ head coaches change every day (Patriots: Belichick → Mayo → Vrabel). One cap
       `batch-vs-streaming` (the crawl's arrival times: streaming 15 of 32 at 6.2 s, batch 0 until 12.4 s),
       `idempotency` (the real pipeline run again: append fails, replace renumbers ids, upsert with appended
       personnel grows 32 → 64 → 96, upsert + changes is idempotent). German hyphenation is off in table cells
-- [ ] Chapter 2 (Extract: other sources)
+- [x] Chapter 2 complete (2026-12-16), on saved API answers (`snapshot_api.py`, `wikiApi.ts` + the shim):
+      `api-vs-scraping` (HTML labels vs wikitext params on 2019/2024/2026; `owner` on 32 of 32 in 2026),
+      `json-flatten` (4 AFC East revisions, `json_normalize` with `record_path`/`meta`), `pagination` (7 requests
+      at cmlimit 10, 69 members, 32 in ns 0), `csv-encodings` (the Chiefs' en dashes, `E2 80 93` vs `96`, mojibake
+      vs `UnicodeDecodeError`). `runSnippet` now runs in a temporary cwd
 
 ### Phase 5 – Explorer MVP
 
@@ -202,3 +206,12 @@ head coaches change every day (Patriots: Belichick → Mayo → Vrabel). One cap
   schema change); an inner vs left merge knob; parsing "Established November 16, 1959" from the full-width
   infobox row on 2019–2024 (no "Founded" label then); a "replace with zero rows" story (today the load skips
   when no team was extracted, as the notebook does).
+
+- `extract-sources/api-vs-scraping`: `action=parse` (rendered HTML through the API); Wikidata claims instead of
+  infobox text; parsing wikitext with `mwparserfromhell`; mapping renamed templates.
+- `extract-sources/json-flatten`: flattening the `categorymembers` answer; `explode` for list fields; two tables
+  (pages and revisions) joined on `pageid`.
+- `extract-sources/pagination`: `cmnamespace=0` as a server-side filter; a delay between pages; resuming from a
+  saved token.
+- `extract-sources/csv-encodings`: quoting (a comma inside a value); `utf-8-sig` and the byte order mark; `;` as the
+  delimiter (German Excel).
