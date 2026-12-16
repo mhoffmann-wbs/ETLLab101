@@ -5,6 +5,7 @@ export { LABEL_ALIASES, LABELS_TODAY, NOTEBOOK, ROBUST, cloneConfig } from './co
 export {
 	runPipeline,
 	runTimeline,
+	Fetcher,
 	readTables,
 	tableCounts,
 	NFL_URL,

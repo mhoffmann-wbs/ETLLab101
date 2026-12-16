@@ -45,8 +45,11 @@ export interface RunContext {
 
 const RETRYABLE = new Set([429, 500, 502, 503]);
 
-/** Fetches pages for one run: retries, backoff, polite delay and the cache, on a simulated clock. */
-class Fetcher {
+/**
+ * Fetches pages for one run: retries, backoff, polite delay and the cache, on a simulated clock.
+ * Exported for lessons that show one stage of the fetch on its own; the pipeline uses it the same way.
+ */
+export class Fetcher {
 	requests: HttpRequest[] = [];
 	ms = 0;
 	hung = false;
@@ -81,7 +84,7 @@ class Fetcher {
 			this.lastRetryAfter = r.retryAfterMs;
 			const ms = wait + r.ms;
 			this.ms += ms;
-			attempts.push({ status: r.status, error: r.error, ms, synthetic: r.synthetic });
+			attempts.push({ status: r.status, error: r.error, ms, wait, synthetic: r.synthetic });
 			if (r.error === 'hang') {
 				this.hung = true;
 				break;

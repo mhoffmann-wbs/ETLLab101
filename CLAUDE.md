@@ -100,10 +100,13 @@ deploys `build/` to Pages.
   snapshots per day; synthetic failures are `WorldEvent`s. `html/dom.ts` emulates BeautifulSoup on the DOM (`get_text`
   glued vs spaced, `.string`, Python whitespace), so keep new extractors on those helpers. `load/sql.ts` writes the
   SQL per dialect (literals, child rows via `INSERT … SELECT`). `browser.ts` is the browser glue (DOMParser,
-  snapshots via `asset()`, the `explorer` db); tests use `testing.ts` (jsdom, files from disk). The Explorer UI only
+  snapshots via `asset()`, the `explorer` db); tests use `testing.ts` (jsdom, files from disk). Lessons that show a real page load it with
+  `snapshotPage(day, url)` (both files have it) inside `$effect`. The Explorer UI only
   renders traces and never re-implements stage logic.
 - **Python `requests` shim** (`python/requestsShim.ts`): in Pyodide, `requests` serves the snapshots of
-  `<PythonPanel day=…>` (default: latest), with 403 for the default User-Agent, like the real site.
+  `<PythonPanel day=…>` (default: latest), with 403 for the default User-Agent, like the real site. Tests run a snippet
+  the same way in `.venv` with `runSnippet(code, day)` from `python/testing.ts` (guard with `hasVenvPython()`), so a
+  module test can pin what its Python panel prints.
 - **Theme**: CSS tokens in `src/app.css` (light/dark). Never use raw hex in components; text uses text tokens
   (`--ink`, `--ink-2`, …).
 

@@ -35,6 +35,12 @@ export function parseHtml(html: string): Document {
 	return new DOMParser().parseFromString(html, 'text/html');
 }
 
+/** One page as it was on a snapshot day, parsed; null if the page is not in that day's snapshot. */
+export async function snapshotPage(day: string, url: string): Promise<Document | null> {
+	const entry = (await loadSnapshotIndex()).days.find((d) => d.day === day)?.pages[url];
+	return entry ? parseHtml(await loadText(entry.file)) : null;
+}
+
 /** A database of the SQL worker; MySQL (notes mode) runs on PostgreSQL. */
 export function browserDb(dialect: Dialect, db: DbName = 'explorer'): Db {
 	const runnable = dialect === 'sqlite' ? 'sqlite' : 'postgres';

@@ -35,3 +35,9 @@ export function loadDay(day: string): { pages: Record<string, string> } {
 	}
 	return { pages };
 }
+
+/** The Node twin of browser.ts' snapshotPage: one page of a day, parsed with jsdom. */
+export function snapshotPage(day: string, url: string): Document | null {
+	const entry = snapshotIndex.days.find((d) => d.day === day)?.pages[url];
+	return entry ? parseHtml(readFileSync(`static/snapshots/${entry.file}`, 'utf8')) : null;
+}

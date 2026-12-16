@@ -160,6 +160,8 @@ export interface Attempt {
 	error?: 'timeout' | 'hang';
 	/** Simulated time this attempt took, the pause before it included. */
 	ms: number;
+	/** The pause before sending (polite delay + backoff or Retry-After), part of `ms`. */
+	wait: number;
 	/** The answer came from a synthetic World event, not from the real snapshot. */
 	synthetic?: boolean;
 }
