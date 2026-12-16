@@ -52,10 +52,9 @@ browser language; light/dark theme follows the OS with a toggle; PostgreSQL is t
   - `presets.ts`, `setups.ts`: scenarios and named configs, as in RAG Explorer.
 - **Fixtures invariant**: `scripts/gen_fixtures.py` runs the fixed notebook functions (bs4/pandas) on every snapshot
   → `src/lib/etl/__fixtures__/python.json`. The TS extractors/transforms must match it.
-- **Snapshots**: `scripts/snapshot_wiki.py` fetches historical revisions via the Wikipedia API (`rvstart`) for a few
-  dates and trims each page to the teams table + infobox → `static/snapshots/<day>/…`. Candidate days: 2019, 2020,
-  2022, 2024, 2026, chosen to show real changes (Oakland → Las Vegas Raiders, Redskins → Football Team →
-  Commanders, coach changes, label drift).
+- **Snapshots**: `scripts/snapshot_wiki.py` fetches Wayback Machine captures of the pages as they were on 5 days
+  (2019–2026) and trims each page to the teams table + infoboxes → `static/snapshots/<day>/…` (see Phase 2 for why
+  not the Wikipedia API, and for the drift the days show).
 - **Pyodide `requests` shim**: the worker installs a fake `requests` module that maps Wikipedia URLs to snapshot
   files, so snippets keep realistic code. The panel note says it reads snapshots.
 - **Explorer UI** (`routes/[lang]/explorer/`, `lib/explorer/`):
@@ -65,7 +64,7 @@ browser language; light/dark theme follows the OS with a toggle; PostgreSQL is t
   - **Inspector**: playground + explanation + links to modules.
   - **Target tables**: SqlPanel on the `explorer` db.
   - **Presets**: "the 403 wall", "62001", "run it twice", "coach carousel" (SCD2), "the rename", "label drift",
-    "partial failure".
+    "partial failure", "the silent zero" (2022: "League championships (6)" → 0), "markup drift" (2019: no `infobox-header` → all None).
   - **A/B compare**, **scoreboard**, **step player** with captions.
 
 ## Chapters
@@ -95,10 +94,29 @@ browser language; light/dark theme follows the OS with a toggle; PostgreSQL is t
 - [x] Part 5 "Make it trustworthy": 5.1 `validate_tables`, 5.2 run it twice (`table_counts`), 5.3 `unknown_labels` (drift early warning), a reflection on snapshots vs live sources
 - [x] Run end to end against live Wikipedia + MySQL 8.4 (scratch server), from an empty database: no errors, all checks pass, the second run changes no counts. Patriots 6 / 12 / 23, every team has a founding year, owner and colours. (Option A's connection cell fails by design when run before Option B.)
 
-### Phase 2 – Snapshots & fixtures
+### Phase 2 – Snapshots & fixtures ✅ (2026-12-16)
 
-- [ ] `scripts/snapshot_wiki.py` (historical revisions, trimmed) → `static/snapshots/`
-- [ ] `scripts/gen_fixtures.py` + `.venv` setup documented in CLAUDE.md
+- [x] `scripts/snapshot_wiki.py` → `static/snapshots/<day>/` + `index.json` (5 days: 2019-09-01, 2020-09-15,
+      2022-09-01, 2024-09-01, 2026-12-01; 33 pages each, 2.5 MB). **Source changed from the plan: Wayback Machine
+      `id_` captures instead of the Wikipedia API.** `action=parse&oldid=…` renders old wikitext with today's templates,
+      so the 2019 Patriots page showed "Founded"/"Owner" instead of the real "Owner(s)"/"Team colors". Each file
+      credits its Wikipedia revision (oldid) and capture time. The teams table is found by content, the infoboxes are
+      kept whole; images, scripts and styles are removed
+- [x] `scripts/gen_fixtures.py` runs the notebook's functions (copied verbatim to `scripts/etl_reference.py`) on every
+      snapshot → `src/lib/etl/__fixtures__/python.json`; `.venv` setup in CLAUDE.md; `snapshots.test.ts` checks the
+      index
+
+**What the real snapshots show** (the reference code's results per day; ideas for presets and modules):
+
+| Day        | Teams table (notebook)                                                             | Team infoboxes (notebook)                                                                                                         |
+| ---------- | ---------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| 2019, 2020 | No caption, conference as a `colspan=8` row, "Club" column → **not found, 0 rows** | No `infobox-header` class yet → `find_team_infobox` finds nothing → **all fields None for all 32 teams**, no crash                |
+| 2022, 2024 | 2024: caption "National Football League **clubs**" → regex misses it, **0 rows**   | Found, but "League championships **(6)**" (no colon) → **0 instead of 6** (the section exists, so a miss becomes 0); no "Founded" |
+| 2026       | Caption "…teams" + Conference column → 32 rows                                     | Everything filled: Patriots 6 / 12 / 23                                                                                           |
+
+Also real: Oakland → Las Vegas Raiders (2020), Redskins → Washington Football Team (2020) → Commanders (2022);
+head coaches change every day (Patriots: Belichick → Mayo → Vrabel). One capture is 48 days off its day (Jaguars,
+2020).
 
 ### Phase 3 – ETL engine core
 

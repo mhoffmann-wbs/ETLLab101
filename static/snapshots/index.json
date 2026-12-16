@@ -1,0 +1,1190 @@
+{
+ "source": "Wikipedia (https://en.wikipedia.org), CC BY-SA 4.0, via the Internet Archive Wayback Machine",
+ "days": [
+  {
+   "day": "2019-09-01",
+   "teams": [
+    "Buffalo Bills",
+    "Miami Dolphins",
+    "New England Patriots",
+    "New York Jets",
+    "Baltimore Ravens",
+    "Cincinnati Bengals",
+    "Cleveland Browns",
+    "Pittsburgh Steelers",
+    "Houston Texans",
+    "Indianapolis Colts",
+    "Jacksonville Jaguars",
+    "Tennessee Titans",
+    "Denver Broncos",
+    "Kansas City Chiefs",
+    "Los Angeles Chargers",
+    "Oakland Raiders",
+    "Dallas Cowboys",
+    "New York Giants",
+    "Philadelphia Eagles",
+    "Washington Redskins",
+    "Chicago Bears",
+    "Detroit Lions",
+    "Green Bay Packers",
+    "Minnesota Vikings",
+    "Atlanta Falcons",
+    "Carolina Panthers",
+    "New Orleans Saints",
+    "Tampa Bay Buccaneers",
+    "Arizona Cardinals",
+    "Los Angeles Rams",
+    "San Francisco 49ers",
+    "Seattle Seahawks"
+   ],
+   "pages": {
+    "https://en.wikipedia.org/wiki/National_Football_League": {
+     "file": "2019-09-01/National_Football_League.html",
+     "title": "National Football League",
+     "revision": 912876665,
+     "captured": "20190901180812"
+    },
+    "https://en.wikipedia.org/wiki/Buffalo_Bills": {
+     "file": "2019-09-01/Buffalo_Bills.html",
+     "title": "Buffalo Bills",
+     "revision": 910817476,
+     "captured": "20190823011546"
+    },
+    "https://en.wikipedia.org/wiki/Miami_Dolphins": {
+     "file": "2019-09-01/Miami_Dolphins.html",
+     "title": "Miami Dolphins",
+     "revision": 911560870,
+     "captured": "20190829080320"
+    },
+    "https://en.wikipedia.org/wiki/New_England_Patriots": {
+     "file": "2019-09-01/New_England_Patriots.html",
+     "title": "New England Patriots",
+     "revision": 913571556,
+     "captured": "20190902072805"
+    },
+    "https://en.wikipedia.org/wiki/New_York_Jets": {
+     "file": "2019-09-01/New_York_Jets.html",
+     "title": "New York Jets",
+     "revision": 912633397,
+     "captured": "20190901180114"
+    },
+    "https://en.wikipedia.org/wiki/Baltimore_Ravens": {
+     "file": "2019-09-01/Baltimore_Ravens.html",
+     "title": "Baltimore Ravens",
+     "revision": 911580410,
+     "captured": "20190823101645"
+    },
+    "https://en.wikipedia.org/wiki/Cincinnati_Bengals": {
+     "file": "2019-09-01/Cincinnati_Bengals.html",
+     "title": "Cincinnati Bengals",
+     "revision": 911695501,
+     "captured": "20190824152902"
+    },
+    "https://en.wikipedia.org/wiki/Cleveland_Browns": {
+     "file": "2019-09-01/Cleveland_Browns.html",
+     "title": "Cleveland Browns",
+     "revision": 913607206,
+     "captured": "20190902072852"
+    },
+    "https://en.wikipedia.org/wiki/Pittsburgh_Steelers": {
+     "file": "2019-09-01/Pittsburgh_Steelers.html",
+     "title": "Pittsburgh Steelers",
+     "revision": 909560573,
+     "captured": "20190903172158"
+    },
+    "https://en.wikipedia.org/wiki/Houston_Texans": {
+     "file": "2019-09-01/Houston_Texans.html",
+     "title": "Houston Texans",
+     "revision": 911295310,
+     "captured": "20190825112031"
+    },
+    "https://en.wikipedia.org/wiki/Indianapolis_Colts": {
+     "file": "2019-09-01/Indianapolis_Colts.html",
+     "title": "Indianapolis Colts",
+     "revision": 912368238,
+     "captured": "20190902072637"
+    },
+    "https://en.wikipedia.org/wiki/Jacksonville_Jaguars": {
+     "file": "2019-09-01/Jacksonville_Jaguars.html",
+     "title": "Jacksonville Jaguars",
+     "revision": 911587348,
+     "captured": "20190824135255"
+    },
+    "https://en.wikipedia.org/wiki/Tennessee_Titans": {
+     "file": "2019-09-01/Tennessee_Titans.html",
+     "title": "Tennessee Titans",
+     "revision": 912377458,
+     "captured": "20190825122124"
+    },
+    "https://en.wikipedia.org/wiki/Denver_Broncos": {
+     "file": "2019-09-01/Denver_Broncos.html",
+     "title": "Denver Broncos",
+     "revision": 910413700,
+     "captured": "20190829080325"
+    },
+    "https://en.wikipedia.org/wiki/Kansas_City_Chiefs": {
+     "file": "2019-09-01/Kansas_City_Chiefs.html",
+     "title": "Kansas City Chiefs",
+     "revision": 912347793,
+     "captured": "20190829080320"
+    },
+    "https://en.wikipedia.org/wiki/Los_Angeles_Chargers": {
+     "file": "2019-09-01/Los_Angeles_Chargers.html",
+     "title": "Los Angeles Chargers",
+     "revision": 912058659,
+     "captured": "20190823040824"
+    },
+    "https://en.wikipedia.org/wiki/Oakland_Raiders": {
+     "file": "2019-09-01/Oakland_Raiders.html",
+     "title": "Oakland Raiders",
+     "revision": 914512788,
+     "captured": "20190908054219"
+    },
+    "https://en.wikipedia.org/wiki/Dallas_Cowboys": {
+     "file": "2019-09-01/Dallas_Cowboys.html",
+     "title": "Dallas Cowboys",
+     "revision": 912007173,
+     "captured": "20190829080321"
+    },
+    "https://en.wikipedia.org/wiki/New_York_Giants": {
+     "file": "2019-09-01/New_York_Giants.html",
+     "title": "New York Giants",
+     "revision": 910024692,
+     "captured": "20190828042337"
+    },
+    "https://en.wikipedia.org/wiki/Philadelphia_Eagles": {
+     "file": "2019-09-01/Philadelphia_Eagles.html",
+     "title": "Philadelphia Eagles",
+     "revision": 912836903,
+     "captured": "20190828085644"
+    },
+    "https://en.wikipedia.org/wiki/Washington_Redskins": {
+     "file": "2019-09-01/Washington_Redskins.html",
+     "title": "Washington Redskins",
+     "revision": 913890292,
+     "captured": "20190909083950"
+    },
+    "https://en.wikipedia.org/wiki/Chicago_Bears": {
+     "file": "2019-09-01/Chicago_Bears.html",
+     "title": "Chicago Bears",
+     "revision": 913331189,
+     "captured": "20190901180113"
+    },
+    "https://en.wikipedia.org/wiki/Detroit_Lions": {
+     "file": "2019-09-01/Detroit_Lions.html",
+     "title": "Detroit Lions",
+     "revision": 909885319,
+     "captured": "20190829121625"
+    },
+    "https://en.wikipedia.org/wiki/Green_Bay_Packers": {
+     "file": "2019-09-01/Green_Bay_Packers.html",
+     "title": "Green Bay Packers",
+     "revision": 912460669,
+     "captured": "20190829080324"
+    },
+    "https://en.wikipedia.org/wiki/Minnesota_Vikings": {
+     "file": "2019-09-01/Minnesota_Vikings.html",
+     "title": "Minnesota Vikings",
+     "revision": 911476167,
+     "captured": "20190828042327"
+    },
+    "https://en.wikipedia.org/wiki/Atlanta_Falcons": {
+     "file": "2019-09-01/Atlanta_Falcons.html",
+     "title": "Atlanta Falcons",
+     "revision": 905956132,
+     "captured": "20190901180114"
+    },
+    "https://en.wikipedia.org/wiki/Carolina_Panthers": {
+     "file": "2019-09-01/Carolina_Panthers.html",
+     "title": "Carolina Panthers",
+     "revision": 912897246,
+     "captured": "20190830234438"
+    },
+    "https://en.wikipedia.org/wiki/New_Orleans_Saints": {
+     "file": "2019-09-01/New_Orleans_Saints.html",
+     "title": "New Orleans Saints",
+     "revision": 912982023,
+     "captured": "20190901180114"
+    },
+    "https://en.wikipedia.org/wiki/Tampa_Bay_Buccaneers": {
+     "file": "2019-09-01/Tampa_Bay_Buccaneers.html",
+     "title": "Tampa Bay Buccaneers",
+     "revision": 912913257,
+     "captured": "20190829080322"
+    },
+    "https://en.wikipedia.org/wiki/Arizona_Cardinals": {
+     "file": "2019-09-01/Arizona_Cardinals.html",
+     "title": "Arizona Cardinals",
+     "revision": 912499116,
+     "captured": "20190827034842"
+    },
+    "https://en.wikipedia.org/wiki/Los_Angeles_Rams": {
+     "file": "2019-09-01/Los_Angeles_Rams.html",
+     "title": "Los Angeles Rams",
+     "revision": 912406301,
+     "captured": "20190828042336"
+    },
+    "https://en.wikipedia.org/wiki/San_Francisco_49ers": {
+     "file": "2019-09-01/San_Francisco_49ers.html",
+     "title": "San Francisco 49ers",
+     "revision": 912735091,
+     "captured": "20190828042337"
+    },
+    "https://en.wikipedia.org/wiki/Seattle_Seahawks": {
+     "file": "2019-09-01/Seattle_Seahawks.html",
+     "title": "Seattle Seahawks",
+     "revision": 912059715,
+     "captured": "20190827034925"
+    }
+   }
+  },
+  {
+   "day": "2020-09-15",
+   "teams": [
+    "Buffalo Bills",
+    "Miami Dolphins",
+    "New England Patriots",
+    "New York Jets",
+    "Baltimore Ravens",
+    "Cincinnati Bengals",
+    "Cleveland Browns",
+    "Pittsburgh Steelers",
+    "Houston Texans",
+    "Indianapolis Colts",
+    "Jacksonville Jaguars",
+    "Tennessee Titans",
+    "Denver Broncos",
+    "Kansas City Chiefs",
+    "Las Vegas Raiders",
+    "Los Angeles Chargers",
+    "Dallas Cowboys",
+    "New York Giants",
+    "Philadelphia Eagles",
+    "Washington Football Team",
+    "Chicago Bears",
+    "Detroit Lions",
+    "Green Bay Packers",
+    "Minnesota Vikings",
+    "Atlanta Falcons",
+    "Carolina Panthers",
+    "New Orleans Saints",
+    "Tampa Bay Buccaneers",
+    "Arizona Cardinals",
+    "Los Angeles Rams",
+    "San Francisco 49ers",
+    "Seattle Seahawks"
+   ],
+   "pages": {
+    "https://en.wikipedia.org/wiki/National_Football_League": {
+     "file": "2020-09-15/National_Football_League.html",
+     "title": "National Football League",
+     "revision": 978033710,
+     "captured": "20200915171417"
+    },
+    "https://en.wikipedia.org/wiki/Buffalo_Bills": {
+     "file": "2020-09-15/Buffalo_Bills.html",
+     "title": "Buffalo Bills",
+     "revision": 977109231,
+     "captured": "20200910064902"
+    },
+    "https://en.wikipedia.org/wiki/Miami_Dolphins": {
+     "file": "2020-09-15/Miami_Dolphins.html",
+     "title": "Miami Dolphins",
+     "revision": 975307749,
+     "captured": "20200827220623"
+    },
+    "https://en.wikipedia.org/wiki/New_England_Patriots": {
+     "file": "2020-09-15/New_England_Patriots.html",
+     "title": "New England Patriots",
+     "revision": 978803872,
+     "captured": "20200917124831"
+    },
+    "https://en.wikipedia.org/wiki/New_York_Jets": {
+     "file": "2020-09-15/New_York_Jets.html",
+     "title": "New York Jets",
+     "revision": 979077555,
+     "captured": "20200919004048"
+    },
+    "https://en.wikipedia.org/wiki/Baltimore_Ravens": {
+     "file": "2020-09-15/Baltimore_Ravens.html",
+     "title": "Baltimore Ravens",
+     "revision": 979587041,
+     "captured": "20200922020225"
+    },
+    "https://en.wikipedia.org/wiki/Cincinnati_Bengals": {
+     "file": "2020-09-15/Cincinnati_Bengals.html",
+     "title": "Cincinnati Bengals",
+     "revision": 975880588,
+     "captured": "20200911214757"
+    },
+    "https://en.wikipedia.org/wiki/Cleveland_Browns": {
+     "file": "2020-09-15/Cleveland_Browns.html",
+     "title": "Cleveland Browns",
+     "revision": 978247716,
+     "captured": "20200919003917"
+    },
+    "https://en.wikipedia.org/wiki/Pittsburgh_Steelers": {
+     "file": "2020-09-15/Pittsburgh_Steelers.html",
+     "title": "Pittsburgh Steelers",
+     "revision": 972991437,
+     "captured": "20200917020915"
+    },
+    "https://en.wikipedia.org/wiki/Houston_Texans": {
+     "file": "2020-09-15/Houston_Texans.html",
+     "title": "Houston Texans",
+     "revision": 978076551,
+     "captured": "20200915171515"
+    },
+    "https://en.wikipedia.org/wiki/Indianapolis_Colts": {
+     "file": "2020-09-15/Indianapolis_Colts.html",
+     "title": "Indianapolis Colts",
+     "revision": 976283010,
+     "captured": "20200911213159"
+    },
+    "https://en.wikipedia.org/wiki/Jacksonville_Jaguars": {
+     "file": "2020-09-15/Jacksonville_Jaguars.html",
+     "title": "Jacksonville Jaguars",
+     "revision": 964310427,
+     "captured": "20200729113925"
+    },
+    "https://en.wikipedia.org/wiki/Tennessee_Titans": {
+     "file": "2020-09-15/Tennessee_Titans.html",
+     "title": "Tennessee Titans",
+     "revision": 969434135,
+     "captured": "20200801200123"
+    },
+    "https://en.wikipedia.org/wiki/Denver_Broncos": {
+     "file": "2020-09-15/Denver_Broncos.html",
+     "title": "Denver Broncos",
+     "revision": 979431608,
+     "captured": "20200921033713"
+    },
+    "https://en.wikipedia.org/wiki/Kansas_City_Chiefs": {
+     "file": "2020-09-15/Kansas_City_Chiefs.html",
+     "title": "Kansas City Chiefs",
+     "revision": 977153234,
+     "captured": "20200910134147"
+    },
+    "https://en.wikipedia.org/wiki/Las_Vegas_Raiders": {
+     "file": "2020-09-15/Las_Vegas_Raiders.html",
+     "title": "Las Vegas Raiders",
+     "revision": 978356829,
+     "captured": "20200914154028"
+    },
+    "https://en.wikipedia.org/wiki/Los_Angeles_Chargers": {
+     "file": "2020-09-15/Los_Angeles_Chargers.html",
+     "title": "Los Angeles Chargers",
+     "revision": 979045783,
+     "captured": "20200922042327"
+    },
+    "https://en.wikipedia.org/wiki/Dallas_Cowboys": {
+     "file": "2020-09-15/Dallas_Cowboys.html",
+     "title": "Dallas Cowboys",
+     "revision": 973868423,
+     "captured": "20200902211407"
+    },
+    "https://en.wikipedia.org/wiki/New_York_Giants": {
+     "file": "2020-09-15/New_York_Giants.html",
+     "title": "New York Giants",
+     "revision": 973925745,
+     "captured": "20200917103820"
+    },
+    "https://en.wikipedia.org/wiki/Philadelphia_Eagles": {
+     "file": "2020-09-15/Philadelphia_Eagles.html",
+     "title": "Philadelphia Eagles",
+     "revision": 974608387,
+     "captured": "20200911213043"
+    },
+    "https://en.wikipedia.org/wiki/Washington_Football_Team": {
+     "file": "2020-09-15/Washington_Football_Team.html",
+     "title": "Washington Football Team",
+     "revision": 978923035,
+     "captured": "20200918112633"
+    },
+    "https://en.wikipedia.org/wiki/Chicago_Bears": {
+     "file": "2020-09-15/Chicago_Bears.html",
+     "title": "Chicago Bears",
+     "revision": 978247309,
+     "captured": "20200923111042"
+    },
+    "https://en.wikipedia.org/wiki/Detroit_Lions": {
+     "file": "2020-09-15/Detroit_Lions.html",
+     "title": "Detroit Lions",
+     "revision": 968163454,
+     "captured": "20200917063546"
+    },
+    "https://en.wikipedia.org/wiki/Green_Bay_Packers": {
+     "file": "2020-09-15/Green_Bay_Packers.html",
+     "title": "Green Bay Packers",
+     "revision": 970510403,
+     "captured": "20200831110101"
+    },
+    "https://en.wikipedia.org/wiki/Minnesota_Vikings": {
+     "file": "2020-09-15/Minnesota_Vikings.html",
+     "title": "Minnesota Vikings",
+     "revision": 984190688,
+     "captured": "20201019192627"
+    },
+    "https://en.wikipedia.org/wiki/Atlanta_Falcons": {
+     "file": "2020-09-15/Atlanta_Falcons.html",
+     "title": "Atlanta Falcons",
+     "revision": 974651820,
+     "captured": "20200922025800"
+    },
+    "https://en.wikipedia.org/wiki/Carolina_Panthers": {
+     "file": "2020-09-15/Carolina_Panthers.html",
+     "title": "Carolina Panthers",
+     "revision": 973282605,
+     "captured": "20200911213111"
+    },
+    "https://en.wikipedia.org/wiki/New_Orleans_Saints": {
+     "file": "2020-09-15/New_Orleans_Saints.html",
+     "title": "New Orleans Saints",
+     "revision": 978541700,
+     "captured": "20200920093902"
+    },
+    "https://en.wikipedia.org/wiki/Tampa_Bay_Buccaneers": {
+     "file": "2020-09-15/Tampa_Bay_Buccaneers.html",
+     "title": "Tampa Bay Buccaneers",
+     "revision": 978968248,
+     "captured": "20200922014708"
+    },
+    "https://en.wikipedia.org/wiki/Arizona_Cardinals": {
+     "file": "2020-09-15/Arizona_Cardinals.html",
+     "title": "Arizona Cardinals",
+     "revision": 979507747,
+     "captured": "20200922031909"
+    },
+    "https://en.wikipedia.org/wiki/Los_Angeles_Rams": {
+     "file": "2020-09-15/Los_Angeles_Rams.html",
+     "title": "Los Angeles Rams",
+     "revision": 981903092,
+     "captured": "20201009081155"
+    },
+    "https://en.wikipedia.org/wiki/San_Francisco_49ers": {
+     "file": "2020-09-15/San_Francisco_49ers.html",
+     "title": "San Francisco 49ers",
+     "revision": 978783824,
+     "captured": "20200922035848"
+    },
+    "https://en.wikipedia.org/wiki/Seattle_Seahawks": {
+     "file": "2020-09-15/Seattle_Seahawks.html",
+     "title": "Seattle Seahawks",
+     "revision": 977140437,
+     "captured": "20200911213029"
+    }
+   }
+  },
+  {
+   "day": "2022-09-01",
+   "teams": [
+    "Buffalo Bills",
+    "Miami Dolphins",
+    "New England Patriots",
+    "New York Jets",
+    "Baltimore Ravens",
+    "Cincinnati Bengals",
+    "Cleveland Browns",
+    "Pittsburgh Steelers",
+    "Houston Texans",
+    "Indianapolis Colts",
+    "Jacksonville Jaguars",
+    "Tennessee Titans",
+    "Denver Broncos",
+    "Kansas City Chiefs",
+    "Las Vegas Raiders",
+    "Los Angeles Chargers",
+    "Dallas Cowboys",
+    "New York Giants",
+    "Philadelphia Eagles",
+    "Washington Commanders",
+    "Chicago Bears",
+    "Detroit Lions",
+    "Green Bay Packers",
+    "Minnesota Vikings",
+    "Atlanta Falcons",
+    "Carolina Panthers",
+    "New Orleans Saints",
+    "Tampa Bay Buccaneers",
+    "Arizona Cardinals",
+    "Los Angeles Rams",
+    "San Francisco 49ers",
+    "Seattle Seahawks"
+   ],
+   "pages": {
+    "https://en.wikipedia.org/wiki/National_Football_League": {
+     "file": "2022-09-01/National_Football_League.html",
+     "title": "National Football League",
+     "revision": 1107094937,
+     "captured": "20220901071041"
+    },
+    "https://en.wikipedia.org/wiki/Buffalo_Bills": {
+     "file": "2022-09-01/Buffalo_Bills.html",
+     "title": "Buffalo Bills",
+     "revision": 1108660153,
+     "captured": "20220913121203"
+    },
+    "https://en.wikipedia.org/wiki/Miami_Dolphins": {
+     "file": "2022-09-01/Miami_Dolphins.html",
+     "title": "Miami Dolphins",
+     "revision": 1110500281,
+     "captured": "20220916180854"
+    },
+    "https://en.wikipedia.org/wiki/New_England_Patriots": {
+     "file": "2022-09-01/New_England_Patriots.html",
+     "title": "New England Patriots",
+     "revision": 1108222166,
+     "captured": "20220903183128"
+    },
+    "https://en.wikipedia.org/wiki/New_York_Jets": {
+     "file": "2022-09-01/New_York_Jets.html",
+     "title": "New York Jets",
+     "revision": 1106894794,
+     "captured": "20220901040726"
+    },
+    "https://en.wikipedia.org/wiki/Baltimore_Ravens": {
+     "file": "2022-09-01/Baltimore_Ravens.html",
+     "title": "Baltimore Ravens",
+     "revision": 1111258649,
+     "captured": "20220920100805"
+    },
+    "https://en.wikipedia.org/wiki/Cincinnati_Bengals": {
+     "file": "2022-09-01/Cincinnati_Bengals.html",
+     "title": "Cincinnati Bengals",
+     "revision": 1110526885,
+     "captured": "20220916180853"
+    },
+    "https://en.wikipedia.org/wiki/Cleveland_Browns": {
+     "file": "2022-09-01/Cleveland_Browns.html",
+     "title": "Cleveland Browns",
+     "revision": 1106400258,
+     "captured": "20220824165148"
+    },
+    "https://en.wikipedia.org/wiki/Pittsburgh_Steelers": {
+     "file": "2022-09-01/Pittsburgh_Steelers.html",
+     "title": "Pittsburgh Steelers",
+     "revision": 1108903082,
+     "captured": "20220913054858"
+    },
+    "https://en.wikipedia.org/wiki/Houston_Texans": {
+     "file": "2022-09-01/Houston_Texans.html",
+     "title": "Houston Texans",
+     "revision": 1110023404,
+     "captured": "20220916180853"
+    },
+    "https://en.wikipedia.org/wiki/Indianapolis_Colts": {
+     "file": "2022-09-01/Indianapolis_Colts.html",
+     "title": "Indianapolis Colts",
+     "revision": 1105415604,
+     "captured": "20220824165017"
+    },
+    "https://en.wikipedia.org/wiki/Jacksonville_Jaguars": {
+     "file": "2022-09-01/Jacksonville_Jaguars.html",
+     "title": "Jacksonville Jaguars",
+     "revision": 1103660291,
+     "captured": "20220817234005"
+    },
+    "https://en.wikipedia.org/wiki/Tennessee_Titans": {
+     "file": "2022-09-01/Tennessee_Titans.html",
+     "title": "Tennessee Titans",
+     "revision": 1109794091,
+     "captured": "20220916180853"
+    },
+    "https://en.wikipedia.org/wiki/Denver_Broncos": {
+     "file": "2022-09-01/Denver_Broncos.html",
+     "title": "Denver Broncos",
+     "revision": 1110084171,
+     "captured": "20220916180852"
+    },
+    "https://en.wikipedia.org/wiki/Kansas_City_Chiefs": {
+     "file": "2022-09-01/Kansas_City_Chiefs.html",
+     "title": "Kansas City Chiefs",
+     "revision": 1109524695,
+     "captured": "20220913121214"
+    },
+    "https://en.wikipedia.org/wiki/Las_Vegas_Raiders": {
+     "file": "2022-09-01/Las_Vegas_Raiders.html",
+     "title": "Las Vegas Raiders",
+     "revision": 1102810665,
+     "captured": "20220816061152"
+    },
+    "https://en.wikipedia.org/wiki/Los_Angeles_Chargers": {
+     "file": "2022-09-01/Los_Angeles_Chargers.html",
+     "title": "Los Angeles Chargers",
+     "revision": 1102843219,
+     "captured": "20220815102010"
+    },
+    "https://en.wikipedia.org/wiki/Dallas_Cowboys": {
+     "file": "2022-09-01/Dallas_Cowboys.html",
+     "title": "Dallas Cowboys",
+     "revision": 1107960239,
+     "captured": "20220903183312"
+    },
+    "https://en.wikipedia.org/wiki/New_York_Giants": {
+     "file": "2022-09-01/New_York_Giants.html",
+     "title": "New York Giants",
+     "revision": 1108184563,
+     "captured": "20220909073712"
+    },
+    "https://en.wikipedia.org/wiki/Philadelphia_Eagles": {
+     "file": "2022-09-01/Philadelphia_Eagles.html",
+     "title": "Philadelphia Eagles",
+     "revision": 1109765151,
+     "captured": "20220916180853"
+    },
+    "https://en.wikipedia.org/wiki/Washington_Commanders": {
+     "file": "2022-09-01/Washington_Commanders.html",
+     "title": "Washington Commanders",
+     "revision": 1108142262,
+     "captured": "20220903183134"
+    },
+    "https://en.wikipedia.org/wiki/Chicago_Bears": {
+     "file": "2022-09-01/Chicago_Bears.html",
+     "title": "Chicago Bears",
+     "revision": 1107047874,
+     "captured": "20220916180852"
+    },
+    "https://en.wikipedia.org/wiki/Detroit_Lions": {
+     "file": "2022-09-01/Detroit_Lions.html",
+     "title": "Detroit Lions",
+     "revision": 1104084665,
+     "captured": "20220815074916"
+    },
+    "https://en.wikipedia.org/wiki/Green_Bay_Packers": {
+     "file": "2022-09-01/Green_Bay_Packers.html",
+     "title": "Green Bay Packers",
+     "revision": 1107484249,
+     "captured": "20220830164501"
+    },
+    "https://en.wikipedia.org/wiki/Minnesota_Vikings": {
+     "file": "2022-09-01/Minnesota_Vikings.html",
+     "title": "Minnesota Vikings",
+     "revision": 1110600440,
+     "captured": "20220916180851"
+    },
+    "https://en.wikipedia.org/wiki/Atlanta_Falcons": {
+     "file": "2022-09-01/Atlanta_Falcons.html",
+     "title": "Atlanta Falcons",
+     "revision": 1105245112,
+     "captured": "20220830220745"
+    },
+    "https://en.wikipedia.org/wiki/Carolina_Panthers": {
+     "file": "2022-09-01/Carolina_Panthers.html",
+     "title": "Carolina Panthers",
+     "revision": 1110073653,
+     "captured": "20220915091757"
+    },
+    "https://en.wikipedia.org/wiki/New_Orleans_Saints": {
+     "file": "2022-09-01/New_Orleans_Saints.html",
+     "title": "New Orleans Saints",
+     "revision": 1093932915,
+     "captured": "20220816144912"
+    },
+    "https://en.wikipedia.org/wiki/Tampa_Bay_Buccaneers": {
+     "file": "2022-09-01/Tampa_Bay_Buccaneers.html",
+     "title": "Tampa Bay Buccaneers",
+     "revision": 1107619207,
+     "captured": "20220903095017"
+    },
+    "https://en.wikipedia.org/wiki/Arizona_Cardinals": {
+     "file": "2022-09-01/Arizona_Cardinals.html",
+     "title": "Arizona Cardinals",
+     "revision": 1106877545,
+     "captured": "20220909092006"
+    },
+    "https://en.wikipedia.org/wiki/Los_Angeles_Rams": {
+     "file": "2022-09-01/Los_Angeles_Rams.html",
+     "title": "Los Angeles Rams",
+     "revision": 1106760618,
+     "captured": "20220903183306"
+    },
+    "https://en.wikipedia.org/wiki/San_Francisco_49ers": {
+     "file": "2022-09-01/San_Francisco_49ers.html",
+     "title": "San Francisco 49ers",
+     "revision": 1109821568,
+     "captured": "20220915092836"
+    },
+    "https://en.wikipedia.org/wiki/Seattle_Seahawks": {
+     "file": "2022-09-01/Seattle_Seahawks.html",
+     "title": "Seattle Seahawks",
+     "revision": 1110181998,
+     "captured": "20220916180851"
+    }
+   }
+  },
+  {
+   "day": "2024-09-01",
+   "teams": [
+    "Buffalo Bills",
+    "Miami Dolphins",
+    "New England Patriots",
+    "New York Jets",
+    "Baltimore Ravens",
+    "Cincinnati Bengals",
+    "Cleveland Browns",
+    "Pittsburgh Steelers",
+    "Houston Texans",
+    "Indianapolis Colts",
+    "Jacksonville Jaguars",
+    "Tennessee Titans",
+    "Denver Broncos",
+    "Kansas City Chiefs",
+    "Las Vegas Raiders",
+    "Los Angeles Chargers",
+    "Dallas Cowboys",
+    "New York Giants",
+    "Philadelphia Eagles",
+    "Washington Commanders",
+    "Chicago Bears",
+    "Detroit Lions",
+    "Green Bay Packers",
+    "Minnesota Vikings",
+    "Atlanta Falcons",
+    "Carolina Panthers",
+    "New Orleans Saints",
+    "Tampa Bay Buccaneers",
+    "Arizona Cardinals",
+    "Los Angeles Rams",
+    "San Francisco 49ers",
+    "Seattle Seahawks"
+   ],
+   "pages": {
+    "https://en.wikipedia.org/wiki/National_Football_League": {
+     "file": "2024-09-01/National_Football_League.html",
+     "title": "National Football League",
+     "revision": 1242685996,
+     "captured": "20240902013701"
+    },
+    "https://en.wikipedia.org/wiki/Buffalo_Bills": {
+     "file": "2024-09-01/Buffalo_Bills.html",
+     "title": "Buffalo Bills",
+     "revision": 1242263557,
+     "captured": "20240910041133"
+    },
+    "https://en.wikipedia.org/wiki/Miami_Dolphins": {
+     "file": "2024-09-01/Miami_Dolphins.html",
+     "title": "Miami Dolphins",
+     "revision": 1242778920,
+     "captured": "20240910041102"
+    },
+    "https://en.wikipedia.org/wiki/New_England_Patriots": {
+     "file": "2024-09-01/New_England_Patriots.html",
+     "title": "New England Patriots",
+     "revision": 1244726905,
+     "captured": "20240910041229"
+    },
+    "https://en.wikipedia.org/wiki/New_York_Jets": {
+     "file": "2024-09-01/New_York_Jets.html",
+     "title": "New York Jets",
+     "revision": 1243809041,
+     "captured": "20240910041139"
+    },
+    "https://en.wikipedia.org/wiki/Baltimore_Ravens": {
+     "file": "2024-09-01/Baltimore_Ravens.html",
+     "title": "Baltimore Ravens",
+     "revision": 1243351780,
+     "captured": "20240905232000"
+    },
+    "https://en.wikipedia.org/wiki/Cincinnati_Bengals": {
+     "file": "2024-09-01/Cincinnati_Bengals.html",
+     "title": "Cincinnati Bengals",
+     "revision": 1244374546,
+     "captured": "20240910041205"
+    },
+    "https://en.wikipedia.org/wiki/Cleveland_Browns": {
+     "file": "2024-09-01/Cleveland_Browns.html",
+     "title": "Cleveland Browns",
+     "revision": 1240837326,
+     "captured": "20240825123656"
+    },
+    "https://en.wikipedia.org/wiki/Pittsburgh_Steelers": {
+     "file": "2024-09-01/Pittsburgh_Steelers.html",
+     "title": "Pittsburgh Steelers",
+     "revision": 1242509497,
+     "captured": "20240908234001"
+    },
+    "https://en.wikipedia.org/wiki/Houston_Texans": {
+     "file": "2024-09-01/Houston_Texans.html",
+     "title": "Houston Texans",
+     "revision": 1241379740,
+     "captured": "20240904074511"
+    },
+    "https://en.wikipedia.org/wiki/Indianapolis_Colts": {
+     "file": "2024-09-01/Indianapolis_Colts.html",
+     "title": "Indianapolis Colts",
+     "revision": 1240997152,
+     "captured": "20240905210418"
+    },
+    "https://en.wikipedia.org/wiki/Jacksonville_Jaguars": {
+     "file": "2024-09-01/Jacksonville_Jaguars.html",
+     "title": "Jacksonville Jaguars",
+     "revision": 1242469383,
+     "captured": "20240902043015"
+    },
+    "https://en.wikipedia.org/wiki/Tennessee_Titans": {
+     "file": "2024-09-01/Tennessee_Titans.html",
+     "title": "Tennessee Titans",
+     "revision": 1243438567,
+     "captured": "20240910041217"
+    },
+    "https://en.wikipedia.org/wiki/Denver_Broncos": {
+     "file": "2024-09-01/Denver_Broncos.html",
+     "title": "Denver Broncos",
+     "revision": 1244575671,
+     "captured": "20240910041256"
+    },
+    "https://en.wikipedia.org/wiki/Kansas_City_Chiefs": {
+     "file": "2024-09-01/Kansas_City_Chiefs.html",
+     "title": "Kansas City Chiefs",
+     "revision": 1243369301,
+     "captured": "20240904074313"
+    },
+    "https://en.wikipedia.org/wiki/Las_Vegas_Raiders": {
+     "file": "2024-09-01/Las_Vegas_Raiders.html",
+     "title": "Las Vegas Raiders",
+     "revision": 1240837635,
+     "captured": "20240826003641"
+    },
+    "https://en.wikipedia.org/wiki/Los_Angeles_Chargers": {
+     "file": "2024-09-01/Los_Angeles_Chargers.html",
+     "title": "Los Angeles Chargers",
+     "revision": 1241329587,
+     "captured": "20240823011851"
+    },
+    "https://en.wikipedia.org/wiki/Dallas_Cowboys": {
+     "file": "2024-09-01/Dallas_Cowboys.html",
+     "title": "Dallas Cowboys",
+     "revision": 1244239780,
+     "captured": "20240906005329"
+    },
+    "https://en.wikipedia.org/wiki/New_York_Giants": {
+     "file": "2024-09-01/New_York_Giants.html",
+     "title": "New York Giants",
+     "revision": 1242389185,
+     "captured": "20240826202546"
+    },
+    "https://en.wikipedia.org/wiki/Philadelphia_Eagles": {
+     "file": "2024-09-01/Philadelphia_Eagles.html",
+     "title": "Philadelphia Eagles",
+     "revision": 1244595528,
+     "captured": "20240908152744"
+    },
+    "https://en.wikipedia.org/wiki/Washington_Commanders": {
+     "file": "2024-09-01/Washington_Commanders.html",
+     "title": "Washington Commanders",
+     "revision": 1244205263,
+     "captured": "20240910041221"
+    },
+    "https://en.wikipedia.org/wiki/Chicago_Bears": {
+     "file": "2024-09-01/Chicago_Bears.html",
+     "title": "Chicago Bears",
+     "revision": 1241968768,
+     "captured": "20240825123653"
+    },
+    "https://en.wikipedia.org/wiki/Detroit_Lions": {
+     "file": "2024-09-01/Detroit_Lions.html",
+     "title": "Detroit Lions",
+     "revision": 1244850624,
+     "captured": "20240910041310"
+    },
+    "https://en.wikipedia.org/wiki/Green_Bay_Packers": {
+     "file": "2024-09-01/Green_Bay_Packers.html",
+     "title": "Green Bay Packers",
+     "revision": 1243374176,
+     "captured": "20240904074419"
+    },
+    "https://en.wikipedia.org/wiki/Minnesota_Vikings": {
+     "file": "2024-09-01/Minnesota_Vikings.html",
+     "title": "Minnesota Vikings",
+     "revision": 1241724594,
+     "captured": "20240823011843"
+    },
+    "https://en.wikipedia.org/wiki/Atlanta_Falcons": {
+     "file": "2024-09-01/Atlanta_Falcons.html",
+     "title": "Atlanta Falcons",
+     "revision": 1243225958,
+     "captured": "20240905215650"
+    },
+    "https://en.wikipedia.org/wiki/Carolina_Panthers": {
+     "file": "2024-09-01/Carolina_Panthers.html",
+     "title": "Carolina Panthers",
+     "revision": 1243562803,
+     "captured": "20240902043027"
+    },
+    "https://en.wikipedia.org/wiki/New_Orleans_Saints": {
+     "file": "2024-09-01/New_Orleans_Saints.html",
+     "title": "New Orleans Saints",
+     "revision": 1241480173,
+     "captured": "20240901140059"
+    },
+    "https://en.wikipedia.org/wiki/Tampa_Bay_Buccaneers": {
+     "file": "2024-09-01/Tampa_Bay_Buccaneers.html",
+     "title": "Tampa Bay Buccaneers",
+     "revision": 1244847710,
+     "captured": "20240910041116"
+    },
+    "https://en.wikipedia.org/wiki/Arizona_Cardinals": {
+     "file": "2024-09-01/Arizona_Cardinals.html",
+     "title": "Arizona Cardinals",
+     "revision": 1243835087,
+     "captured": "20240907064304"
+    },
+    "https://en.wikipedia.org/wiki/Los_Angeles_Rams": {
+     "file": "2024-09-01/Los_Angeles_Rams.html",
+     "title": "Los Angeles Rams",
+     "revision": 1243516038,
+     "captured": "20240902141827"
+    },
+    "https://en.wikipedia.org/wiki/San_Francisco_49ers": {
+     "file": "2024-09-01/San_Francisco_49ers.html",
+     "title": "San Francisco 49ers",
+     "revision": 1242692718,
+     "captured": "20240829025245"
+    },
+    "https://en.wikipedia.org/wiki/Seattle_Seahawks": {
+     "file": "2024-09-01/Seattle_Seahawks.html",
+     "title": "Seattle Seahawks",
+     "revision": 1244903275,
+     "captured": "20240910041125"
+    }
+   }
+  },
+  {
+   "day": "2026-12-01",
+   "teams": [
+    "Buffalo Bills",
+    "Miami Dolphins",
+    "New England Patriots",
+    "New York Jets",
+    "Baltimore Ravens",
+    "Cincinnati Bengals",
+    "Cleveland Browns",
+    "Pittsburgh Steelers",
+    "Houston Texans",
+    "Indianapolis Colts",
+    "Jacksonville Jaguars",
+    "Tennessee Titans",
+    "Denver Broncos",
+    "Kansas City Chiefs",
+    "Las Vegas Raiders",
+    "Los Angeles Chargers",
+    "Dallas Cowboys",
+    "New York Giants",
+    "Philadelphia Eagles",
+    "Washington Commanders",
+    "Chicago Bears",
+    "Detroit Lions",
+    "Green Bay Packers",
+    "Minnesota Vikings",
+    "Atlanta Falcons",
+    "Carolina Panthers",
+    "New Orleans Saints",
+    "Tampa Bay Buccaneers",
+    "Arizona Cardinals",
+    "Los Angeles Rams",
+    "San Francisco 49ers",
+    "Seattle Seahawks"
+   ],
+   "pages": {
+    "https://en.wikipedia.org/wiki/National_Football_League": {
+     "file": "2026-12-01/National_Football_League.html",
+     "title": "National Football League",
+     "revision": 1388970359,
+     "captured": "20261201132043"
+    },
+    "https://en.wikipedia.org/wiki/Buffalo_Bills": {
+     "file": "2026-12-01/Buffalo_Bills.html",
+     "title": "Buffalo Bills",
+     "revision": 1389312872,
+     "captured": "20261205085028"
+    },
+    "https://en.wikipedia.org/wiki/Miami_Dolphins": {
+     "file": "2026-12-01/Miami_Dolphins.html",
+     "title": "Miami Dolphins",
+     "revision": 1384535455,
+     "captured": "20261209023332"
+    },
+    "https://en.wikipedia.org/wiki/New_England_Patriots": {
+     "file": "2026-12-01/New_England_Patriots.html",
+     "title": "New England Patriots",
+     "revision": 1388413262,
+     "captured": "20261205085028"
+    },
+    "https://en.wikipedia.org/wiki/New_York_Jets": {
+     "file": "2026-12-01/New_York_Jets.html",
+     "title": "New York Jets",
+     "revision": 1387764494,
+     "captured": "20261207103526"
+    },
+    "https://en.wikipedia.org/wiki/Baltimore_Ravens": {
+     "file": "2026-12-01/Baltimore_Ravens.html",
+     "title": "Baltimore Ravens",
+     "revision": 1388952778,
+     "captured": "20261205214054"
+    },
+    "https://en.wikipedia.org/wiki/Cincinnati_Bengals": {
+     "file": "2026-12-01/Cincinnati_Bengals.html",
+     "title": "Cincinnati Bengals",
+     "revision": 1387476958,
+     "captured": "20261201081826"
+    },
+    "https://en.wikipedia.org/wiki/Cleveland_Browns": {
+     "file": "2026-12-01/Cleveland_Browns.html",
+     "title": "Cleveland Browns",
+     "revision": 1389416495,
+     "captured": "20261203205930"
+    },
+    "https://en.wikipedia.org/wiki/Pittsburgh_Steelers": {
+     "file": "2026-12-01/Pittsburgh_Steelers.html",
+     "title": "Pittsburgh Steelers",
+     "revision": 1382403068,
+     "captured": "20261202101030"
+    },
+    "https://en.wikipedia.org/wiki/Houston_Texans": {
+     "file": "2026-12-01/Houston_Texans.html",
+     "title": "Houston Texans",
+     "revision": 1388607093,
+     "captured": "20261203004024"
+    },
+    "https://en.wikipedia.org/wiki/Indianapolis_Colts": {
+     "file": "2026-12-01/Indianapolis_Colts.html",
+     "title": "Indianapolis Colts",
+     "revision": 1387895789,
+     "captured": "20261208105150"
+    },
+    "https://en.wikipedia.org/wiki/Jacksonville_Jaguars": {
+     "file": "2026-12-01/Jacksonville_Jaguars.html",
+     "title": "Jacksonville Jaguars",
+     "revision": 1389072308,
+     "captured": "20261206000824"
+    },
+    "https://en.wikipedia.org/wiki/Tennessee_Titans": {
+     "file": "2026-12-01/Tennessee_Titans.html",
+     "title": "Tennessee Titans",
+     "revision": 1389101431,
+     "captured": "20261204135522"
+    },
+    "https://en.wikipedia.org/wiki/Denver_Broncos": {
+     "file": "2026-12-01/Denver_Broncos.html",
+     "title": "Denver Broncos",
+     "revision": 1388589565,
+     "captured": "20261129023048"
+    },
+    "https://en.wikipedia.org/wiki/Kansas_City_Chiefs": {
+     "file": "2026-12-01/Kansas_City_Chiefs.html",
+     "title": "Kansas City Chiefs",
+     "revision": 1387504554,
+     "captured": "20261204140848"
+    },
+    "https://en.wikipedia.org/wiki/Las_Vegas_Raiders": {
+     "file": "2026-12-01/Las_Vegas_Raiders.html",
+     "title": "Las Vegas Raiders",
+     "revision": 1389010276,
+     "captured": "20261209023335"
+    },
+    "https://en.wikipedia.org/wiki/Los_Angeles_Chargers": {
+     "file": "2026-12-01/Los_Angeles_Chargers.html",
+     "title": "Los Angeles Chargers",
+     "revision": 1386542235,
+     "captured": "20261203083557"
+    },
+    "https://en.wikipedia.org/wiki/Dallas_Cowboys": {
+     "file": "2026-12-01/Dallas_Cowboys.html",
+     "title": "Dallas Cowboys",
+     "revision": 1389006112,
+     "captured": "20261203050745"
+    },
+    "https://en.wikipedia.org/wiki/New_York_Giants": {
+     "file": "2026-12-01/New_York_Giants.html",
+     "title": "New York Giants",
+     "revision": 1387414041,
+     "captured": "20261129150135"
+    },
+    "https://en.wikipedia.org/wiki/Philadelphia_Eagles": {
+     "file": "2026-12-01/Philadelphia_Eagles.html",
+     "title": "Philadelphia Eagles",
+     "revision": 1388347004,
+     "captured": "20261209023336"
+    },
+    "https://en.wikipedia.org/wiki/Washington_Commanders": {
+     "file": "2026-12-01/Washington_Commanders.html",
+     "title": "Washington Commanders",
+     "revision": 1389696271,
+     "captured": "20261207155049"
+    },
+    "https://en.wikipedia.org/wiki/Chicago_Bears": {
+     "file": "2026-12-01/Chicago_Bears.html",
+     "title": "Chicago Bears",
+     "revision": 1387054467,
+     "captured": "20261125201938"
+    },
+    "https://en.wikipedia.org/wiki/Detroit_Lions": {
+     "file": "2026-12-01/Detroit_Lions.html",
+     "title": "Detroit Lions",
+     "revision": 1388173447,
+     "captured": "20261204135523"
+    },
+    "https://en.wikipedia.org/wiki/Green_Bay_Packers": {
+     "file": "2026-12-01/Green_Bay_Packers.html",
+     "title": "Green Bay Packers",
+     "revision": 1387989106,
+     "captured": "20261129201949"
+    },
+    "https://en.wikipedia.org/wiki/Minnesota_Vikings": {
+     "file": "2026-12-01/Minnesota_Vikings.html",
+     "title": "Minnesota Vikings",
+     "revision": 1389076136,
+     "captured": "20261206015955"
+    },
+    "https://en.wikipedia.org/wiki/Atlanta_Falcons": {
+     "file": "2026-12-01/Atlanta_Falcons.html",
+     "title": "Atlanta Falcons",
+     "revision": 1386509420,
+     "captured": "20261205003524"
+    },
+    "https://en.wikipedia.org/wiki/Carolina_Panthers": {
+     "file": "2026-12-01/Carolina_Panthers.html",
+     "title": "Carolina Panthers",
+     "revision": 1384226766,
+     "captured": "20261129202350"
+    },
+    "https://en.wikipedia.org/wiki/New_Orleans_Saints": {
+     "file": "2026-12-01/New_Orleans_Saints.html",
+     "title": "New Orleans Saints",
+     "revision": 1389190586,
+     "captured": "20261204135522"
+    },
+    "https://en.wikipedia.org/wiki/Tampa_Bay_Buccaneers": {
+     "file": "2026-12-01/Tampa_Bay_Buccaneers.html",
+     "title": "Tampa Bay Buccaneers",
+     "revision": 1384500917,
+     "captured": "20261114002009"
+    },
+    "https://en.wikipedia.org/wiki/Arizona_Cardinals": {
+     "file": "2026-12-01/Arizona_Cardinals.html",
+     "title": "Arizona Cardinals",
+     "revision": 1388623347,
+     "captured": "20261201081827"
+    },
+    "https://en.wikipedia.org/wiki/Los_Angeles_Rams": {
+     "file": "2026-12-01/Los_Angeles_Rams.html",
+     "title": "Los Angeles Rams",
+     "revision": 1389496411,
+     "captured": "20261205125837"
+    },
+    "https://en.wikipedia.org/wiki/San_Francisco_49ers": {
+     "file": "2026-12-01/San_Francisco_49ers.html",
+     "title": "San Francisco 49ers",
+     "revision": 1389077991,
+     "captured": "20261206023340"
+    },
+    "https://en.wikipedia.org/wiki/Seattle_Seahawks": {
+     "file": "2026-12-01/Seattle_Seahawks.html",
+     "title": "Seattle Seahawks",
+     "revision": 1387414480,
+     "captured": "20261127043518"
+    }
+   }
+  }
+ ]
+}

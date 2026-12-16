@@ -1,0 +1,4657 @@
+{
+ "generated_by": "scripts/gen_fixtures.py",
+ "days": [
+  {
+   "day": "2019-09-01",
+   "teams_table": [],
+   "teams": [
+    {
+     "team_name": "Buffalo Bills",
+     "static": {
+      "team_name": "Buffalo Bills",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": null,
+      "mascot": null,
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Buffalo Bills",
+      "owner": null,
+      "president": null,
+      "head_coach": null,
+      "general_manager": null,
+      "extraction_date": "2019-09-01"
+     },
+     "championships": {
+      "team_name": "Buffalo Bills",
+      "league_championships": null,
+      "conference_championships": null,
+      "division_championships": null
+     }
+    },
+    {
+     "team_name": "Miami Dolphins",
+     "static": {
+      "team_name": "Miami Dolphins",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": null,
+      "mascot": null,
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Miami Dolphins",
+      "owner": null,
+      "president": null,
+      "head_coach": null,
+      "general_manager": null,
+      "extraction_date": "2019-09-01"
+     },
+     "championships": {
+      "team_name": "Miami Dolphins",
+      "league_championships": null,
+      "conference_championships": null,
+      "division_championships": null
+     }
+    },
+    {
+     "team_name": "New England Patriots",
+     "static": {
+      "team_name": "New England Patriots",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": null,
+      "mascot": null,
+      "website": null
+     },
+     "personnel": {
+      "team_name": "New England Patriots",
+      "owner": null,
+      "president": null,
+      "head_coach": null,
+      "general_manager": null,
+      "extraction_date": "2019-09-01"
+     },
+     "championships": {
+      "team_name": "New England Patriots",
+      "league_championships": null,
+      "conference_championships": null,
+      "division_championships": null
+     }
+    },
+    {
+     "team_name": "New York Jets",
+     "static": {
+      "team_name": "New York Jets",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": null,
+      "mascot": null,
+      "website": null
+     },
+     "personnel": {
+      "team_name": "New York Jets",
+      "owner": null,
+      "president": null,
+      "head_coach": null,
+      "general_manager": null,
+      "extraction_date": "2019-09-01"
+     },
+     "championships": {
+      "team_name": "New York Jets",
+      "league_championships": null,
+      "conference_championships": null,
+      "division_championships": null
+     }
+    },
+    {
+     "team_name": "Baltimore Ravens",
+     "static": {
+      "team_name": "Baltimore Ravens",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": null,
+      "mascot": null,
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Baltimore Ravens",
+      "owner": null,
+      "president": null,
+      "head_coach": null,
+      "general_manager": null,
+      "extraction_date": "2019-09-01"
+     },
+     "championships": {
+      "team_name": "Baltimore Ravens",
+      "league_championships": null,
+      "conference_championships": null,
+      "division_championships": null
+     }
+    },
+    {
+     "team_name": "Cincinnati Bengals",
+     "static": {
+      "team_name": "Cincinnati Bengals",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": null,
+      "mascot": null,
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Cincinnati Bengals",
+      "owner": null,
+      "president": null,
+      "head_coach": null,
+      "general_manager": null,
+      "extraction_date": "2019-09-01"
+     },
+     "championships": {
+      "team_name": "Cincinnati Bengals",
+      "league_championships": null,
+      "conference_championships": null,
+      "division_championships": null
+     }
+    },
+    {
+     "team_name": "Cleveland Browns",
+     "static": {
+      "team_name": "Cleveland Browns",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": null,
+      "mascot": null,
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Cleveland Browns",
+      "owner": null,
+      "president": null,
+      "head_coach": null,
+      "general_manager": null,
+      "extraction_date": "2019-09-01"
+     },
+     "championships": {
+      "team_name": "Cleveland Browns",
+      "league_championships": null,
+      "conference_championships": null,
+      "division_championships": null
+     }
+    },
+    {
+     "team_name": "Pittsburgh Steelers",
+     "static": {
+      "team_name": "Pittsburgh Steelers",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": null,
+      "mascot": null,
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Pittsburgh Steelers",
+      "owner": null,
+      "president": null,
+      "head_coach": null,
+      "general_manager": null,
+      "extraction_date": "2019-09-01"
+     },
+     "championships": {
+      "team_name": "Pittsburgh Steelers",
+      "league_championships": null,
+      "conference_championships": null,
+      "division_championships": null
+     }
+    },
+    {
+     "team_name": "Houston Texans",
+     "static": {
+      "team_name": "Houston Texans",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": null,
+      "mascot": null,
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Houston Texans",
+      "owner": null,
+      "president": null,
+      "head_coach": null,
+      "general_manager": null,
+      "extraction_date": "2019-09-01"
+     },
+     "championships": {
+      "team_name": "Houston Texans",
+      "league_championships": null,
+      "conference_championships": null,
+      "division_championships": null
+     }
+    },
+    {
+     "team_name": "Indianapolis Colts",
+     "static": {
+      "team_name": "Indianapolis Colts",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": null,
+      "mascot": null,
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Indianapolis Colts",
+      "owner": null,
+      "president": null,
+      "head_coach": null,
+      "general_manager": null,
+      "extraction_date": "2019-09-01"
+     },
+     "championships": {
+      "team_name": "Indianapolis Colts",
+      "league_championships": null,
+      "conference_championships": null,
+      "division_championships": null
+     }
+    },
+    {
+     "team_name": "Jacksonville Jaguars",
+     "static": {
+      "team_name": "Jacksonville Jaguars",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": null,
+      "mascot": null,
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Jacksonville Jaguars",
+      "owner": null,
+      "president": null,
+      "head_coach": null,
+      "general_manager": null,
+      "extraction_date": "2019-09-01"
+     },
+     "championships": {
+      "team_name": "Jacksonville Jaguars",
+      "league_championships": null,
+      "conference_championships": null,
+      "division_championships": null
+     }
+    },
+    {
+     "team_name": "Tennessee Titans",
+     "static": {
+      "team_name": "Tennessee Titans",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": null,
+      "mascot": null,
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Tennessee Titans",
+      "owner": null,
+      "president": null,
+      "head_coach": null,
+      "general_manager": null,
+      "extraction_date": "2019-09-01"
+     },
+     "championships": {
+      "team_name": "Tennessee Titans",
+      "league_championships": null,
+      "conference_championships": null,
+      "division_championships": null
+     }
+    },
+    {
+     "team_name": "Denver Broncos",
+     "static": {
+      "team_name": "Denver Broncos",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": null,
+      "mascot": null,
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Denver Broncos",
+      "owner": null,
+      "president": null,
+      "head_coach": null,
+      "general_manager": null,
+      "extraction_date": "2019-09-01"
+     },
+     "championships": {
+      "team_name": "Denver Broncos",
+      "league_championships": null,
+      "conference_championships": null,
+      "division_championships": null
+     }
+    },
+    {
+     "team_name": "Kansas City Chiefs",
+     "static": {
+      "team_name": "Kansas City Chiefs",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": null,
+      "mascot": null,
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Kansas City Chiefs",
+      "owner": null,
+      "president": null,
+      "head_coach": null,
+      "general_manager": null,
+      "extraction_date": "2019-09-01"
+     },
+     "championships": {
+      "team_name": "Kansas City Chiefs",
+      "league_championships": null,
+      "conference_championships": null,
+      "division_championships": null
+     }
+    },
+    {
+     "team_name": "Los Angeles Chargers",
+     "static": {
+      "team_name": "Los Angeles Chargers",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": null,
+      "mascot": null,
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Los Angeles Chargers",
+      "owner": null,
+      "president": null,
+      "head_coach": null,
+      "general_manager": null,
+      "extraction_date": "2019-09-01"
+     },
+     "championships": {
+      "team_name": "Los Angeles Chargers",
+      "league_championships": null,
+      "conference_championships": null,
+      "division_championships": null
+     }
+    },
+    {
+     "team_name": "Oakland Raiders",
+     "static": {
+      "team_name": "Oakland Raiders",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": null,
+      "mascot": null,
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Oakland Raiders",
+      "owner": null,
+      "president": null,
+      "head_coach": null,
+      "general_manager": null,
+      "extraction_date": "2019-09-01"
+     },
+     "championships": {
+      "team_name": "Oakland Raiders",
+      "league_championships": null,
+      "conference_championships": null,
+      "division_championships": null
+     }
+    },
+    {
+     "team_name": "Dallas Cowboys",
+     "static": {
+      "team_name": "Dallas Cowboys",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": null,
+      "mascot": null,
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Dallas Cowboys",
+      "owner": null,
+      "president": null,
+      "head_coach": null,
+      "general_manager": null,
+      "extraction_date": "2019-09-01"
+     },
+     "championships": {
+      "team_name": "Dallas Cowboys",
+      "league_championships": null,
+      "conference_championships": null,
+      "division_championships": null
+     }
+    },
+    {
+     "team_name": "New York Giants",
+     "static": {
+      "team_name": "New York Giants",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": null,
+      "mascot": null,
+      "website": null
+     },
+     "personnel": {
+      "team_name": "New York Giants",
+      "owner": null,
+      "president": null,
+      "head_coach": null,
+      "general_manager": null,
+      "extraction_date": "2019-09-01"
+     },
+     "championships": {
+      "team_name": "New York Giants",
+      "league_championships": null,
+      "conference_championships": null,
+      "division_championships": null
+     }
+    },
+    {
+     "team_name": "Philadelphia Eagles",
+     "static": {
+      "team_name": "Philadelphia Eagles",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": null,
+      "mascot": null,
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Philadelphia Eagles",
+      "owner": null,
+      "president": null,
+      "head_coach": null,
+      "general_manager": null,
+      "extraction_date": "2019-09-01"
+     },
+     "championships": {
+      "team_name": "Philadelphia Eagles",
+      "league_championships": null,
+      "conference_championships": null,
+      "division_championships": null
+     }
+    },
+    {
+     "team_name": "Washington Redskins",
+     "static": {
+      "team_name": "Washington Redskins",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": null,
+      "mascot": null,
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Washington Redskins",
+      "owner": null,
+      "president": null,
+      "head_coach": null,
+      "general_manager": null,
+      "extraction_date": "2019-09-01"
+     },
+     "championships": {
+      "team_name": "Washington Redskins",
+      "league_championships": null,
+      "conference_championships": null,
+      "division_championships": null
+     }
+    },
+    {
+     "team_name": "Chicago Bears",
+     "static": {
+      "team_name": "Chicago Bears",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": null,
+      "mascot": null,
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Chicago Bears",
+      "owner": null,
+      "president": null,
+      "head_coach": null,
+      "general_manager": null,
+      "extraction_date": "2019-09-01"
+     },
+     "championships": {
+      "team_name": "Chicago Bears",
+      "league_championships": null,
+      "conference_championships": null,
+      "division_championships": null
+     }
+    },
+    {
+     "team_name": "Detroit Lions",
+     "static": {
+      "team_name": "Detroit Lions",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": null,
+      "mascot": null,
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Detroit Lions",
+      "owner": null,
+      "president": null,
+      "head_coach": null,
+      "general_manager": null,
+      "extraction_date": "2019-09-01"
+     },
+     "championships": {
+      "team_name": "Detroit Lions",
+      "league_championships": null,
+      "conference_championships": null,
+      "division_championships": null
+     }
+    },
+    {
+     "team_name": "Green Bay Packers",
+     "static": {
+      "team_name": "Green Bay Packers",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": null,
+      "mascot": null,
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Green Bay Packers",
+      "owner": null,
+      "president": null,
+      "head_coach": null,
+      "general_manager": null,
+      "extraction_date": "2019-09-01"
+     },
+     "championships": {
+      "team_name": "Green Bay Packers",
+      "league_championships": null,
+      "conference_championships": null,
+      "division_championships": null
+     }
+    },
+    {
+     "team_name": "Minnesota Vikings",
+     "static": {
+      "team_name": "Minnesota Vikings",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": null,
+      "mascot": null,
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Minnesota Vikings",
+      "owner": null,
+      "president": null,
+      "head_coach": null,
+      "general_manager": null,
+      "extraction_date": "2019-09-01"
+     },
+     "championships": {
+      "team_name": "Minnesota Vikings",
+      "league_championships": null,
+      "conference_championships": null,
+      "division_championships": null
+     }
+    },
+    {
+     "team_name": "Atlanta Falcons",
+     "static": {
+      "team_name": "Atlanta Falcons",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": null,
+      "mascot": null,
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Atlanta Falcons",
+      "owner": null,
+      "president": null,
+      "head_coach": null,
+      "general_manager": null,
+      "extraction_date": "2019-09-01"
+     },
+     "championships": {
+      "team_name": "Atlanta Falcons",
+      "league_championships": null,
+      "conference_championships": null,
+      "division_championships": null
+     }
+    },
+    {
+     "team_name": "Carolina Panthers",
+     "static": {
+      "team_name": "Carolina Panthers",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": null,
+      "mascot": null,
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Carolina Panthers",
+      "owner": null,
+      "president": null,
+      "head_coach": null,
+      "general_manager": null,
+      "extraction_date": "2019-09-01"
+     },
+     "championships": {
+      "team_name": "Carolina Panthers",
+      "league_championships": null,
+      "conference_championships": null,
+      "division_championships": null
+     }
+    },
+    {
+     "team_name": "New Orleans Saints",
+     "static": {
+      "team_name": "New Orleans Saints",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": null,
+      "mascot": null,
+      "website": null
+     },
+     "personnel": {
+      "team_name": "New Orleans Saints",
+      "owner": null,
+      "president": null,
+      "head_coach": null,
+      "general_manager": null,
+      "extraction_date": "2019-09-01"
+     },
+     "championships": {
+      "team_name": "New Orleans Saints",
+      "league_championships": null,
+      "conference_championships": null,
+      "division_championships": null
+     }
+    },
+    {
+     "team_name": "Tampa Bay Buccaneers",
+     "static": {
+      "team_name": "Tampa Bay Buccaneers",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": null,
+      "mascot": null,
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Tampa Bay Buccaneers",
+      "owner": null,
+      "president": null,
+      "head_coach": null,
+      "general_manager": null,
+      "extraction_date": "2019-09-01"
+     },
+     "championships": {
+      "team_name": "Tampa Bay Buccaneers",
+      "league_championships": null,
+      "conference_championships": null,
+      "division_championships": null
+     }
+    },
+    {
+     "team_name": "Arizona Cardinals",
+     "static": {
+      "team_name": "Arizona Cardinals",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": null,
+      "mascot": null,
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Arizona Cardinals",
+      "owner": null,
+      "president": null,
+      "head_coach": null,
+      "general_manager": null,
+      "extraction_date": "2019-09-01"
+     },
+     "championships": {
+      "team_name": "Arizona Cardinals",
+      "league_championships": null,
+      "conference_championships": null,
+      "division_championships": null
+     }
+    },
+    {
+     "team_name": "Los Angeles Rams",
+     "static": {
+      "team_name": "Los Angeles Rams",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": null,
+      "mascot": null,
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Los Angeles Rams",
+      "owner": null,
+      "president": null,
+      "head_coach": null,
+      "general_manager": null,
+      "extraction_date": "2019-09-01"
+     },
+     "championships": {
+      "team_name": "Los Angeles Rams",
+      "league_championships": null,
+      "conference_championships": null,
+      "division_championships": null
+     }
+    },
+    {
+     "team_name": "San Francisco 49ers",
+     "static": {
+      "team_name": "San Francisco 49ers",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": null,
+      "mascot": null,
+      "website": null
+     },
+     "personnel": {
+      "team_name": "San Francisco 49ers",
+      "owner": null,
+      "president": null,
+      "head_coach": null,
+      "general_manager": null,
+      "extraction_date": "2019-09-01"
+     },
+     "championships": {
+      "team_name": "San Francisco 49ers",
+      "league_championships": null,
+      "conference_championships": null,
+      "division_championships": null
+     }
+    },
+    {
+     "team_name": "Seattle Seahawks",
+     "static": {
+      "team_name": "Seattle Seahawks",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": null,
+      "mascot": null,
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Seattle Seahawks",
+      "owner": null,
+      "president": null,
+      "head_coach": null,
+      "general_manager": null,
+      "extraction_date": "2019-09-01"
+     },
+     "championships": {
+      "team_name": "Seattle Seahawks",
+      "league_championships": null,
+      "conference_championships": null,
+      "division_championships": null
+     }
+    }
+   ],
+   "log": [
+    "Error: Could not find the NFL teams table on the page.",
+    "Could not find infobox for Buffalo Bills",
+    "Could not find personnel infobox for Buffalo Bills",
+    "Could not find infobox for Miami Dolphins",
+    "Could not find personnel infobox for Miami Dolphins",
+    "Could not find infobox for New England Patriots",
+    "Could not find personnel infobox for New England Patriots",
+    "Could not find infobox for New York Jets",
+    "Could not find personnel infobox for New York Jets",
+    "Could not find infobox for Baltimore Ravens",
+    "Could not find personnel infobox for Baltimore Ravens",
+    "Could not find infobox for Cincinnati Bengals",
+    "Could not find personnel infobox for Cincinnati Bengals",
+    "Could not find infobox for Cleveland Browns",
+    "Could not find personnel infobox for Cleveland Browns",
+    "Could not find infobox for Pittsburgh Steelers",
+    "Could not find personnel infobox for Pittsburgh Steelers",
+    "Could not find infobox for Houston Texans",
+    "Could not find personnel infobox for Houston Texans",
+    "Could not find infobox for Indianapolis Colts",
+    "Could not find personnel infobox for Indianapolis Colts",
+    "Could not find infobox for Jacksonville Jaguars",
+    "Could not find personnel infobox for Jacksonville Jaguars",
+    "Could not find infobox for Tennessee Titans",
+    "Could not find personnel infobox for Tennessee Titans",
+    "Could not find infobox for Denver Broncos",
+    "Could not find personnel infobox for Denver Broncos",
+    "Could not find infobox for Kansas City Chiefs",
+    "Could not find personnel infobox for Kansas City Chiefs",
+    "Could not find infobox for Los Angeles Chargers",
+    "Could not find personnel infobox for Los Angeles Chargers",
+    "Could not find infobox for Oakland Raiders",
+    "Could not find personnel infobox for Oakland Raiders",
+    "Could not find infobox for Dallas Cowboys",
+    "Could not find personnel infobox for Dallas Cowboys",
+    "Could not find infobox for New York Giants",
+    "Could not find personnel infobox for New York Giants",
+    "Could not find infobox for Philadelphia Eagles",
+    "Could not find personnel infobox for Philadelphia Eagles",
+    "Could not find infobox for Washington Redskins",
+    "Could not find personnel infobox for Washington Redskins",
+    "Could not find infobox for Chicago Bears",
+    "Could not find personnel infobox for Chicago Bears",
+    "Could not find infobox for Detroit Lions",
+    "Could not find personnel infobox for Detroit Lions",
+    "Could not find infobox for Green Bay Packers",
+    "Could not find personnel infobox for Green Bay Packers",
+    "Could not find infobox for Minnesota Vikings",
+    "Could not find personnel infobox for Minnesota Vikings",
+    "Could not find infobox for Atlanta Falcons",
+    "Could not find personnel infobox for Atlanta Falcons",
+    "Could not find infobox for Carolina Panthers",
+    "Could not find personnel infobox for Carolina Panthers",
+    "Could not find infobox for New Orleans Saints",
+    "Could not find personnel infobox for New Orleans Saints",
+    "Could not find infobox for Tampa Bay Buccaneers",
+    "Could not find personnel infobox for Tampa Bay Buccaneers",
+    "Could not find infobox for Arizona Cardinals",
+    "Could not find personnel infobox for Arizona Cardinals",
+    "Could not find infobox for Los Angeles Rams",
+    "Could not find personnel infobox for Los Angeles Rams",
+    "Could not find infobox for San Francisco 49ers",
+    "Could not find personnel infobox for San Francisco 49ers",
+    "Could not find infobox for Seattle Seahawks",
+    "Could not find personnel infobox for Seattle Seahawks"
+   ]
+  },
+  {
+   "day": "2020-09-15",
+   "teams_table": [],
+   "teams": [
+    {
+     "team_name": "Buffalo Bills",
+     "static": {
+      "team_name": "Buffalo Bills",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": null,
+      "mascot": null,
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Buffalo Bills",
+      "owner": null,
+      "president": null,
+      "head_coach": null,
+      "general_manager": null,
+      "extraction_date": "2020-09-15"
+     },
+     "championships": {
+      "team_name": "Buffalo Bills",
+      "league_championships": null,
+      "conference_championships": null,
+      "division_championships": null
+     }
+    },
+    {
+     "team_name": "Miami Dolphins",
+     "static": {
+      "team_name": "Miami Dolphins",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": null,
+      "mascot": null,
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Miami Dolphins",
+      "owner": null,
+      "president": null,
+      "head_coach": null,
+      "general_manager": null,
+      "extraction_date": "2020-09-15"
+     },
+     "championships": {
+      "team_name": "Miami Dolphins",
+      "league_championships": null,
+      "conference_championships": null,
+      "division_championships": null
+     }
+    },
+    {
+     "team_name": "New England Patriots",
+     "static": {
+      "team_name": "New England Patriots",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": null,
+      "mascot": null,
+      "website": null
+     },
+     "personnel": {
+      "team_name": "New England Patriots",
+      "owner": null,
+      "president": null,
+      "head_coach": null,
+      "general_manager": null,
+      "extraction_date": "2020-09-15"
+     },
+     "championships": {
+      "team_name": "New England Patriots",
+      "league_championships": null,
+      "conference_championships": null,
+      "division_championships": null
+     }
+    },
+    {
+     "team_name": "New York Jets",
+     "static": {
+      "team_name": "New York Jets",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": null,
+      "mascot": null,
+      "website": null
+     },
+     "personnel": {
+      "team_name": "New York Jets",
+      "owner": null,
+      "president": null,
+      "head_coach": null,
+      "general_manager": null,
+      "extraction_date": "2020-09-15"
+     },
+     "championships": {
+      "team_name": "New York Jets",
+      "league_championships": null,
+      "conference_championships": null,
+      "division_championships": null
+     }
+    },
+    {
+     "team_name": "Baltimore Ravens",
+     "static": {
+      "team_name": "Baltimore Ravens",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": null,
+      "mascot": null,
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Baltimore Ravens",
+      "owner": null,
+      "president": null,
+      "head_coach": null,
+      "general_manager": null,
+      "extraction_date": "2020-09-15"
+     },
+     "championships": {
+      "team_name": "Baltimore Ravens",
+      "league_championships": null,
+      "conference_championships": null,
+      "division_championships": null
+     }
+    },
+    {
+     "team_name": "Cincinnati Bengals",
+     "static": {
+      "team_name": "Cincinnati Bengals",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": null,
+      "mascot": null,
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Cincinnati Bengals",
+      "owner": null,
+      "president": null,
+      "head_coach": null,
+      "general_manager": null,
+      "extraction_date": "2020-09-15"
+     },
+     "championships": {
+      "team_name": "Cincinnati Bengals",
+      "league_championships": null,
+      "conference_championships": null,
+      "division_championships": null
+     }
+    },
+    {
+     "team_name": "Cleveland Browns",
+     "static": {
+      "team_name": "Cleveland Browns",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": null,
+      "mascot": null,
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Cleveland Browns",
+      "owner": null,
+      "president": null,
+      "head_coach": null,
+      "general_manager": null,
+      "extraction_date": "2020-09-15"
+     },
+     "championships": {
+      "team_name": "Cleveland Browns",
+      "league_championships": null,
+      "conference_championships": null,
+      "division_championships": null
+     }
+    },
+    {
+     "team_name": "Pittsburgh Steelers",
+     "static": {
+      "team_name": "Pittsburgh Steelers",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": null,
+      "mascot": null,
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Pittsburgh Steelers",
+      "owner": null,
+      "president": null,
+      "head_coach": null,
+      "general_manager": null,
+      "extraction_date": "2020-09-15"
+     },
+     "championships": {
+      "team_name": "Pittsburgh Steelers",
+      "league_championships": null,
+      "conference_championships": null,
+      "division_championships": null
+     }
+    },
+    {
+     "team_name": "Houston Texans",
+     "static": {
+      "team_name": "Houston Texans",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": null,
+      "mascot": null,
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Houston Texans",
+      "owner": null,
+      "president": null,
+      "head_coach": null,
+      "general_manager": null,
+      "extraction_date": "2020-09-15"
+     },
+     "championships": {
+      "team_name": "Houston Texans",
+      "league_championships": null,
+      "conference_championships": null,
+      "division_championships": null
+     }
+    },
+    {
+     "team_name": "Indianapolis Colts",
+     "static": {
+      "team_name": "Indianapolis Colts",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": null,
+      "mascot": null,
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Indianapolis Colts",
+      "owner": null,
+      "president": null,
+      "head_coach": null,
+      "general_manager": null,
+      "extraction_date": "2020-09-15"
+     },
+     "championships": {
+      "team_name": "Indianapolis Colts",
+      "league_championships": null,
+      "conference_championships": null,
+      "division_championships": null
+     }
+    },
+    {
+     "team_name": "Jacksonville Jaguars",
+     "static": {
+      "team_name": "Jacksonville Jaguars",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": null,
+      "mascot": null,
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Jacksonville Jaguars",
+      "owner": null,
+      "president": null,
+      "head_coach": null,
+      "general_manager": null,
+      "extraction_date": "2020-09-15"
+     },
+     "championships": {
+      "team_name": "Jacksonville Jaguars",
+      "league_championships": null,
+      "conference_championships": null,
+      "division_championships": null
+     }
+    },
+    {
+     "team_name": "Tennessee Titans",
+     "static": {
+      "team_name": "Tennessee Titans",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": null,
+      "mascot": null,
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Tennessee Titans",
+      "owner": null,
+      "president": null,
+      "head_coach": null,
+      "general_manager": null,
+      "extraction_date": "2020-09-15"
+     },
+     "championships": {
+      "team_name": "Tennessee Titans",
+      "league_championships": null,
+      "conference_championships": null,
+      "division_championships": null
+     }
+    },
+    {
+     "team_name": "Denver Broncos",
+     "static": {
+      "team_name": "Denver Broncos",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": null,
+      "mascot": null,
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Denver Broncos",
+      "owner": null,
+      "president": null,
+      "head_coach": null,
+      "general_manager": null,
+      "extraction_date": "2020-09-15"
+     },
+     "championships": {
+      "team_name": "Denver Broncos",
+      "league_championships": null,
+      "conference_championships": null,
+      "division_championships": null
+     }
+    },
+    {
+     "team_name": "Kansas City Chiefs",
+     "static": {
+      "team_name": "Kansas City Chiefs",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": null,
+      "mascot": null,
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Kansas City Chiefs",
+      "owner": null,
+      "president": null,
+      "head_coach": null,
+      "general_manager": null,
+      "extraction_date": "2020-09-15"
+     },
+     "championships": {
+      "team_name": "Kansas City Chiefs",
+      "league_championships": null,
+      "conference_championships": null,
+      "division_championships": null
+     }
+    },
+    {
+     "team_name": "Las Vegas Raiders",
+     "static": {
+      "team_name": "Las Vegas Raiders",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": null,
+      "mascot": null,
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Las Vegas Raiders",
+      "owner": null,
+      "president": null,
+      "head_coach": null,
+      "general_manager": null,
+      "extraction_date": "2020-09-15"
+     },
+     "championships": {
+      "team_name": "Las Vegas Raiders",
+      "league_championships": null,
+      "conference_championships": null,
+      "division_championships": null
+     }
+    },
+    {
+     "team_name": "Los Angeles Chargers",
+     "static": {
+      "team_name": "Los Angeles Chargers",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": null,
+      "mascot": null,
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Los Angeles Chargers",
+      "owner": null,
+      "president": null,
+      "head_coach": null,
+      "general_manager": null,
+      "extraction_date": "2020-09-15"
+     },
+     "championships": {
+      "team_name": "Los Angeles Chargers",
+      "league_championships": null,
+      "conference_championships": null,
+      "division_championships": null
+     }
+    },
+    {
+     "team_name": "Dallas Cowboys",
+     "static": {
+      "team_name": "Dallas Cowboys",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": null,
+      "mascot": null,
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Dallas Cowboys",
+      "owner": null,
+      "president": null,
+      "head_coach": null,
+      "general_manager": null,
+      "extraction_date": "2020-09-15"
+     },
+     "championships": {
+      "team_name": "Dallas Cowboys",
+      "league_championships": null,
+      "conference_championships": null,
+      "division_championships": null
+     }
+    },
+    {
+     "team_name": "New York Giants",
+     "static": {
+      "team_name": "New York Giants",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": null,
+      "mascot": null,
+      "website": null
+     },
+     "personnel": {
+      "team_name": "New York Giants",
+      "owner": null,
+      "president": null,
+      "head_coach": null,
+      "general_manager": null,
+      "extraction_date": "2020-09-15"
+     },
+     "championships": {
+      "team_name": "New York Giants",
+      "league_championships": null,
+      "conference_championships": null,
+      "division_championships": null
+     }
+    },
+    {
+     "team_name": "Philadelphia Eagles",
+     "static": {
+      "team_name": "Philadelphia Eagles",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": null,
+      "mascot": null,
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Philadelphia Eagles",
+      "owner": null,
+      "president": null,
+      "head_coach": null,
+      "general_manager": null,
+      "extraction_date": "2020-09-15"
+     },
+     "championships": {
+      "team_name": "Philadelphia Eagles",
+      "league_championships": null,
+      "conference_championships": null,
+      "division_championships": null
+     }
+    },
+    {
+     "team_name": "Washington Football Team",
+     "static": {
+      "team_name": "Washington Football Team",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": null,
+      "mascot": null,
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Washington Football Team",
+      "owner": null,
+      "president": null,
+      "head_coach": null,
+      "general_manager": null,
+      "extraction_date": "2020-09-15"
+     },
+     "championships": {
+      "team_name": "Washington Football Team",
+      "league_championships": null,
+      "conference_championships": null,
+      "division_championships": null
+     }
+    },
+    {
+     "team_name": "Chicago Bears",
+     "static": {
+      "team_name": "Chicago Bears",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": null,
+      "mascot": null,
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Chicago Bears",
+      "owner": null,
+      "president": null,
+      "head_coach": null,
+      "general_manager": null,
+      "extraction_date": "2020-09-15"
+     },
+     "championships": {
+      "team_name": "Chicago Bears",
+      "league_championships": null,
+      "conference_championships": null,
+      "division_championships": null
+     }
+    },
+    {
+     "team_name": "Detroit Lions",
+     "static": {
+      "team_name": "Detroit Lions",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": null,
+      "mascot": null,
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Detroit Lions",
+      "owner": null,
+      "president": null,
+      "head_coach": null,
+      "general_manager": null,
+      "extraction_date": "2020-09-15"
+     },
+     "championships": {
+      "team_name": "Detroit Lions",
+      "league_championships": null,
+      "conference_championships": null,
+      "division_championships": null
+     }
+    },
+    {
+     "team_name": "Green Bay Packers",
+     "static": {
+      "team_name": "Green Bay Packers",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": null,
+      "mascot": null,
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Green Bay Packers",
+      "owner": null,
+      "president": null,
+      "head_coach": null,
+      "general_manager": null,
+      "extraction_date": "2020-09-15"
+     },
+     "championships": {
+      "team_name": "Green Bay Packers",
+      "league_championships": null,
+      "conference_championships": null,
+      "division_championships": null
+     }
+    },
+    {
+     "team_name": "Minnesota Vikings",
+     "static": {
+      "team_name": "Minnesota Vikings",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": null,
+      "mascot": null,
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Minnesota Vikings",
+      "owner": null,
+      "president": null,
+      "head_coach": null,
+      "general_manager": null,
+      "extraction_date": "2020-09-15"
+     },
+     "championships": {
+      "team_name": "Minnesota Vikings",
+      "league_championships": null,
+      "conference_championships": null,
+      "division_championships": null
+     }
+    },
+    {
+     "team_name": "Atlanta Falcons",
+     "static": {
+      "team_name": "Atlanta Falcons",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": null,
+      "mascot": null,
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Atlanta Falcons",
+      "owner": null,
+      "president": null,
+      "head_coach": null,
+      "general_manager": null,
+      "extraction_date": "2020-09-15"
+     },
+     "championships": {
+      "team_name": "Atlanta Falcons",
+      "league_championships": null,
+      "conference_championships": null,
+      "division_championships": null
+     }
+    },
+    {
+     "team_name": "Carolina Panthers",
+     "static": {
+      "team_name": "Carolina Panthers",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": null,
+      "mascot": null,
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Carolina Panthers",
+      "owner": null,
+      "president": null,
+      "head_coach": null,
+      "general_manager": null,
+      "extraction_date": "2020-09-15"
+     },
+     "championships": {
+      "team_name": "Carolina Panthers",
+      "league_championships": null,
+      "conference_championships": null,
+      "division_championships": null
+     }
+    },
+    {
+     "team_name": "New Orleans Saints",
+     "static": {
+      "team_name": "New Orleans Saints",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": null,
+      "mascot": null,
+      "website": null
+     },
+     "personnel": {
+      "team_name": "New Orleans Saints",
+      "owner": null,
+      "president": null,
+      "head_coach": null,
+      "general_manager": null,
+      "extraction_date": "2020-09-15"
+     },
+     "championships": {
+      "team_name": "New Orleans Saints",
+      "league_championships": null,
+      "conference_championships": null,
+      "division_championships": null
+     }
+    },
+    {
+     "team_name": "Tampa Bay Buccaneers",
+     "static": {
+      "team_name": "Tampa Bay Buccaneers",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": null,
+      "mascot": null,
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Tampa Bay Buccaneers",
+      "owner": null,
+      "president": null,
+      "head_coach": null,
+      "general_manager": null,
+      "extraction_date": "2020-09-15"
+     },
+     "championships": {
+      "team_name": "Tampa Bay Buccaneers",
+      "league_championships": null,
+      "conference_championships": null,
+      "division_championships": null
+     }
+    },
+    {
+     "team_name": "Arizona Cardinals",
+     "static": {
+      "team_name": "Arizona Cardinals",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": null,
+      "mascot": null,
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Arizona Cardinals",
+      "owner": null,
+      "president": null,
+      "head_coach": null,
+      "general_manager": null,
+      "extraction_date": "2020-09-15"
+     },
+     "championships": {
+      "team_name": "Arizona Cardinals",
+      "league_championships": null,
+      "conference_championships": null,
+      "division_championships": null
+     }
+    },
+    {
+     "team_name": "Los Angeles Rams",
+     "static": {
+      "team_name": "Los Angeles Rams",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": null,
+      "mascot": null,
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Los Angeles Rams",
+      "owner": null,
+      "president": null,
+      "head_coach": null,
+      "general_manager": null,
+      "extraction_date": "2020-09-15"
+     },
+     "championships": {
+      "team_name": "Los Angeles Rams",
+      "league_championships": null,
+      "conference_championships": null,
+      "division_championships": null
+     }
+    },
+    {
+     "team_name": "San Francisco 49ers",
+     "static": {
+      "team_name": "San Francisco 49ers",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": null,
+      "mascot": null,
+      "website": null
+     },
+     "personnel": {
+      "team_name": "San Francisco 49ers",
+      "owner": null,
+      "president": null,
+      "head_coach": null,
+      "general_manager": null,
+      "extraction_date": "2020-09-15"
+     },
+     "championships": {
+      "team_name": "San Francisco 49ers",
+      "league_championships": null,
+      "conference_championships": null,
+      "division_championships": null
+     }
+    },
+    {
+     "team_name": "Seattle Seahawks",
+     "static": {
+      "team_name": "Seattle Seahawks",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": null,
+      "mascot": null,
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Seattle Seahawks",
+      "owner": null,
+      "president": null,
+      "head_coach": null,
+      "general_manager": null,
+      "extraction_date": "2020-09-15"
+     },
+     "championships": {
+      "team_name": "Seattle Seahawks",
+      "league_championships": null,
+      "conference_championships": null,
+      "division_championships": null
+     }
+    }
+   ],
+   "log": [
+    "Error: Could not find the NFL teams table on the page.",
+    "Could not find infobox for Buffalo Bills",
+    "Could not find personnel infobox for Buffalo Bills",
+    "Could not find infobox for Miami Dolphins",
+    "Could not find personnel infobox for Miami Dolphins",
+    "Could not find infobox for New England Patriots",
+    "Could not find personnel infobox for New England Patriots",
+    "Could not find infobox for New York Jets",
+    "Could not find personnel infobox for New York Jets",
+    "Could not find infobox for Baltimore Ravens",
+    "Could not find personnel infobox for Baltimore Ravens",
+    "Could not find infobox for Cincinnati Bengals",
+    "Could not find personnel infobox for Cincinnati Bengals",
+    "Could not find infobox for Cleveland Browns",
+    "Could not find personnel infobox for Cleveland Browns",
+    "Could not find infobox for Pittsburgh Steelers",
+    "Could not find personnel infobox for Pittsburgh Steelers",
+    "Could not find infobox for Houston Texans",
+    "Could not find personnel infobox for Houston Texans",
+    "Could not find infobox for Indianapolis Colts",
+    "Could not find personnel infobox for Indianapolis Colts",
+    "Could not find infobox for Jacksonville Jaguars",
+    "Could not find personnel infobox for Jacksonville Jaguars",
+    "Could not find infobox for Tennessee Titans",
+    "Could not find personnel infobox for Tennessee Titans",
+    "Could not find infobox for Denver Broncos",
+    "Could not find personnel infobox for Denver Broncos",
+    "Could not find infobox for Kansas City Chiefs",
+    "Could not find personnel infobox for Kansas City Chiefs",
+    "Could not find infobox for Las Vegas Raiders",
+    "Could not find personnel infobox for Las Vegas Raiders",
+    "Could not find infobox for Los Angeles Chargers",
+    "Could not find personnel infobox for Los Angeles Chargers",
+    "Could not find infobox for Dallas Cowboys",
+    "Could not find personnel infobox for Dallas Cowboys",
+    "Could not find infobox for New York Giants",
+    "Could not find personnel infobox for New York Giants",
+    "Could not find infobox for Philadelphia Eagles",
+    "Could not find personnel infobox for Philadelphia Eagles",
+    "Could not find infobox for Washington Football Team",
+    "Could not find personnel infobox for Washington Football Team",
+    "Could not find infobox for Chicago Bears",
+    "Could not find personnel infobox for Chicago Bears",
+    "Could not find infobox for Detroit Lions",
+    "Could not find personnel infobox for Detroit Lions",
+    "Could not find infobox for Green Bay Packers",
+    "Could not find personnel infobox for Green Bay Packers",
+    "Could not find infobox for Minnesota Vikings",
+    "Could not find personnel infobox for Minnesota Vikings",
+    "Could not find infobox for Atlanta Falcons",
+    "Could not find personnel infobox for Atlanta Falcons",
+    "Could not find infobox for Carolina Panthers",
+    "Could not find personnel infobox for Carolina Panthers",
+    "Could not find infobox for New Orleans Saints",
+    "Could not find personnel infobox for New Orleans Saints",
+    "Could not find infobox for Tampa Bay Buccaneers",
+    "Could not find personnel infobox for Tampa Bay Buccaneers",
+    "Could not find infobox for Arizona Cardinals",
+    "Could not find personnel infobox for Arizona Cardinals",
+    "Could not find infobox for Los Angeles Rams",
+    "Could not find personnel infobox for Los Angeles Rams",
+    "Could not find infobox for San Francisco 49ers",
+    "Could not find personnel infobox for San Francisco 49ers",
+    "Could not find infobox for Seattle Seahawks",
+    "Could not find personnel infobox for Seattle Seahawks"
+   ]
+  },
+  {
+   "day": "2022-09-01",
+   "teams_table": [],
+   "teams": [
+    {
+     "team_name": "Buffalo Bills",
+     "static": {
+      "team_name": "Buffalo Bills",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": "Royal blue, red, white, navy blue",
+      "mascot": "Billy Buffalo",
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Buffalo Bills",
+      "owner": "Terry Pegula Kim Pegula",
+      "president": null,
+      "head_coach": "Sean McDermott",
+      "general_manager": "Brandon Beane",
+      "extraction_date": "2022-09-01"
+     },
+     "championships": {
+      "team_name": "Buffalo Bills",
+      "league_championships": 0,
+      "conference_championships": 0,
+      "division_championships": 0
+     }
+    },
+    {
+     "team_name": "Miami Dolphins",
+     "static": {
+      "team_name": "Miami Dolphins",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": "Aqua, orange, white, marine blue",
+      "mascot": "T. D.",
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Miami Dolphins",
+      "owner": "Stephen M. Ross",
+      "president": null,
+      "head_coach": "Mike McDaniel",
+      "general_manager": "Chris Grier",
+      "extraction_date": "2022-09-01"
+     },
+     "championships": {
+      "team_name": "Miami Dolphins",
+      "league_championships": 0,
+      "conference_championships": 0,
+      "division_championships": 0
+     }
+    },
+    {
+     "team_name": "New England Patriots",
+     "static": {
+      "team_name": "New England Patriots",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": "Nautical blue, red, new century silver, white",
+      "mascot": "Pat Patriot",
+      "website": null
+     },
+     "personnel": {
+      "team_name": "New England Patriots",
+      "owner": "Robert Kraft",
+      "president": "Jonathan Kraft",
+      "head_coach": "Bill Belichick",
+      "general_manager": "Bill Belichick ( de facto )",
+      "extraction_date": "2022-09-01"
+     },
+     "championships": {
+      "team_name": "New England Patriots",
+      "league_championships": 0,
+      "conference_championships": 0,
+      "division_championships": 0
+     }
+    },
+    {
+     "team_name": "New York Jets",
+     "static": {
+      "team_name": "New York Jets",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": "Gotham green, spotlight white, stealth black",
+      "mascot": null,
+      "website": null
+     },
+     "personnel": {
+      "team_name": "New York Jets",
+      "owner": "Woody and Christopher Johnson",
+      "president": "Hymie Elhai",
+      "head_coach": "Robert Saleh",
+      "general_manager": "Joe Douglas",
+      "extraction_date": "2022-09-01"
+     },
+     "championships": {
+      "team_name": "New York Jets",
+      "league_championships": 0,
+      "conference_championships": 0,
+      "division_championships": 0
+     }
+    },
+    {
+     "team_name": "Baltimore Ravens",
+     "static": {
+      "team_name": "Baltimore Ravens",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": "Purple, black, metallic gold",
+      "mascot": "Edgar, Allan and Poe (costumed mascots) Rise and Conquer (live ravens )",
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Baltimore Ravens",
+      "owner": "Steve Bisciotti",
+      "president": "Sashi Brown",
+      "head_coach": "John Harbaugh",
+      "general_manager": "Eric DeCosta",
+      "extraction_date": "2022-09-01"
+     },
+     "championships": {
+      "team_name": "Baltimore Ravens",
+      "league_championships": 0,
+      "conference_championships": 0,
+      "division_championships": 0
+     }
+    },
+    {
+     "team_name": "Cincinnati Bengals",
+     "static": {
+      "team_name": "Cincinnati Bengals",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": "Black, orange, white",
+      "mascot": "Bengal tiger (Who Dey)",
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Cincinnati Bengals",
+      "owner": "Mike Brown",
+      "president": "Mike Brown",
+      "head_coach": "Zac Taylor",
+      "general_manager": "Mike Brown ( de facto )",
+      "extraction_date": "2022-09-01"
+     },
+     "championships": {
+      "team_name": "Cincinnati Bengals",
+      "league_championships": 0,
+      "conference_championships": 0,
+      "division_championships": 0
+     }
+    },
+    {
+     "team_name": "Cleveland Browns",
+     "static": {
+      "team_name": "Cleveland Browns",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": "Brown, orange, white",
+      "mascot": "Chomps, Swagger, Brownie the Elf",
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Cleveland Browns",
+      "owner": "Jimmy Haslam Dee Haslam",
+      "president": "J.W. Johnson (de facto as part owner/EVP)",
+      "head_coach": "Kevin Stefanski",
+      "general_manager": "Andrew Berry",
+      "extraction_date": "2022-09-01"
+     },
+     "championships": {
+      "team_name": "Cleveland Browns",
+      "league_championships": 0,
+      "conference_championships": 0,
+      "division_championships": 0
+     }
+    },
+    {
+     "team_name": "Pittsburgh Steelers",
+     "static": {
+      "team_name": "Pittsburgh Steelers",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": "Black, gold",
+      "mascot": "Steely McBeam",
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Pittsburgh Steelers",
+      "owner": "Rooney family",
+      "president": "Art Rooney II",
+      "head_coach": "Mike Tomlin",
+      "general_manager": "Omar Khan",
+      "extraction_date": "2022-09-01"
+     },
+     "championships": {
+      "team_name": "Pittsburgh Steelers",
+      "league_championships": 0,
+      "conference_championships": 0,
+      "division_championships": 0
+     }
+    },
+    {
+     "team_name": "Houston Texans",
+     "static": {
+      "team_name": "Houston Texans",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": "Deep steel blue, battle red, liberty white",
+      "mascot": "Toro",
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Houston Texans",
+      "owner": "Janice McNair",
+      "president": "Greg Grissom",
+      "head_coach": "Lovie Smith",
+      "general_manager": "Nick Caserio",
+      "extraction_date": "2022-09-01"
+     },
+     "championships": {
+      "team_name": "Houston Texans",
+      "league_championships": 0,
+      "conference_championships": 0,
+      "division_championships": 0
+     }
+    },
+    {
+     "team_name": "Indianapolis Colts",
+     "static": {
+      "team_name": "Indianapolis Colts",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": "Speed blue, white, facemask gray, anvil black",
+      "mascot": "Blue",
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Indianapolis Colts",
+      "owner": "Jim Irsay",
+      "president": null,
+      "head_coach": "Frank Reich",
+      "general_manager": "Chris Ballard",
+      "extraction_date": "2022-09-01"
+     },
+     "championships": {
+      "team_name": "Indianapolis Colts",
+      "league_championships": 0,
+      "conference_championships": 0,
+      "division_championships": 0
+     }
+    },
+    {
+     "team_name": "Jacksonville Jaguars",
+     "static": {
+      "team_name": "Jacksonville Jaguars",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": "Teal, black, gold",
+      "mascot": "Jaxson de Ville",
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Jacksonville Jaguars",
+      "owner": "Shahid Khan",
+      "president": "Mark Lamping",
+      "head_coach": "Doug Pederson",
+      "general_manager": "Trent Baalke",
+      "extraction_date": "2022-09-01"
+     },
+     "championships": {
+      "team_name": "Jacksonville Jaguars",
+      "league_championships": 0,
+      "conference_championships": 0,
+      "division_championships": 0
+     }
+    },
+    {
+     "team_name": "Tennessee Titans",
+     "static": {
+      "team_name": "Tennessee Titans",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": "Navy, Titans blue, red, silver, white",
+      "mascot": "T-Rac",
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Tennessee Titans",
+      "owner": "Amy Adams Strunk",
+      "president": "Burke Nihill",
+      "head_coach": "Mike Vrabel",
+      "general_manager": "Jon Robinson",
+      "extraction_date": "2022-09-01"
+     },
+     "championships": {
+      "team_name": "Tennessee Titans",
+      "league_championships": 0,
+      "conference_championships": 0,
+      "division_championships": 0
+     }
+    },
+    {
+     "team_name": "Denver Broncos",
+     "static": {
+      "team_name": "Denver Broncos",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": "Orange, navy blue, white",
+      "mascot": "Thunder (live horse) Miles (costume suit)",
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Denver Broncos",
+      "owner": "Rob Walton",
+      "president": "Damani Leech",
+      "head_coach": "Nathaniel Hackett",
+      "general_manager": "George Paton",
+      "extraction_date": "2022-09-01"
+     },
+     "championships": {
+      "team_name": "Denver Broncos",
+      "league_championships": 0,
+      "conference_championships": 0,
+      "division_championships": 0
+     }
+    },
+    {
+     "team_name": "Kansas City Chiefs",
+     "static": {
+      "team_name": "Kansas City Chiefs",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": "Red, gold, white",
+      "mascot": "Warpaint (1963–1988, 2009–2020) K. C. Wolf (1989–present)",
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Kansas City Chiefs",
+      "owner": "Hunt family",
+      "president": "Mark Donovan",
+      "head_coach": "Andy Reid",
+      "general_manager": "Brett Veach",
+      "extraction_date": "2022-09-01"
+     },
+     "championships": {
+      "team_name": "Kansas City Chiefs",
+      "league_championships": 0,
+      "conference_championships": 0,
+      "division_championships": 0
+     }
+    },
+    {
+     "team_name": "Las Vegas Raiders",
+     "static": {
+      "team_name": "Las Vegas Raiders",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": "Silver, black",
+      "mascot": "Raider Rusher",
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Las Vegas Raiders",
+      "owner": "Mark and Carol Davis (majority owner)",
+      "president": "Sandra Douglass Morgan",
+      "head_coach": "Josh McDaniels",
+      "general_manager": "Dave Ziegler",
+      "extraction_date": "2022-09-01"
+     },
+     "championships": {
+      "team_name": "Las Vegas Raiders",
+      "league_championships": 0,
+      "conference_championships": 0,
+      "division_championships": 0
+     }
+    },
+    {
+     "team_name": "Los Angeles Chargers",
+     "static": {
+      "team_name": "Los Angeles Chargers",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": "Powder blue, sunshine gold, white",
+      "mascot": null,
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Los Angeles Chargers",
+      "owner": "Dean Spanos",
+      "president": null,
+      "head_coach": "Brandon Staley",
+      "general_manager": "Tom Telesco",
+      "extraction_date": "2022-09-01"
+     },
+     "championships": {
+      "team_name": "Los Angeles Chargers",
+      "league_championships": 0,
+      "conference_championships": 0,
+      "division_championships": 0
+     }
+    },
+    {
+     "team_name": "Dallas Cowboys",
+     "static": {
+      "team_name": "Dallas Cowboys",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": "Navy blue, metallic silver, royal blue, white",
+      "mascot": "Rowdy",
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Dallas Cowboys",
+      "owner": "Jerry Jones",
+      "president": "Jerry Jones",
+      "head_coach": "Mike McCarthy",
+      "general_manager": "Jerry Jones",
+      "extraction_date": "2022-09-01"
+     },
+     "championships": {
+      "team_name": "Dallas Cowboys",
+      "league_championships": 0,
+      "conference_championships": 0,
+      "division_championships": 0
+     }
+    },
+    {
+     "team_name": "New York Giants",
+     "static": {
+      "team_name": "New York Giants",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": "Blue, red, white",
+      "mascot": null,
+      "website": null
+     },
+     "personnel": {
+      "team_name": "New York Giants",
+      "owner": "John Mara, Steve Tisch",
+      "president": "John Mara",
+      "head_coach": "Brian Daboll",
+      "general_manager": "Joe Schoen",
+      "extraction_date": "2022-09-01"
+     },
+     "championships": {
+      "team_name": "New York Giants",
+      "league_championships": 0,
+      "conference_championships": 0,
+      "division_championships": 0
+     }
+    },
+    {
+     "team_name": "Philadelphia Eagles",
+     "static": {
+      "team_name": "Philadelphia Eagles",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": "Midnight green, silver, black, white",
+      "mascot": "Swoop",
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Philadelphia Eagles",
+      "owner": "Jeffrey Lurie",
+      "president": "Don Smolenski",
+      "head_coach": "Nick Sirianni",
+      "general_manager": "Howie Roseman",
+      "extraction_date": "2022-09-01"
+     },
+     "championships": {
+      "team_name": "Philadelphia Eagles",
+      "league_championships": 0,
+      "conference_championships": 0,
+      "division_championships": 0
+     }
+    },
+    {
+     "team_name": "Washington Commanders",
+     "static": {
+      "team_name": "Washington Commanders",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": "Burgundy, gold, white",
+      "mascot": null,
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Washington Commanders",
+      "owner": "Daniel Snyder",
+      "president": "Jason Wright",
+      "head_coach": "Ron Rivera",
+      "general_manager": "Martin Mayhew",
+      "extraction_date": "2022-09-01"
+     },
+     "championships": {
+      "team_name": "Washington Commanders",
+      "league_championships": 0,
+      "conference_championships": 0,
+      "division_championships": 0
+     }
+    },
+    {
+     "team_name": "Chicago Bears",
+     "static": {
+      "team_name": "Chicago Bears",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": "Navy blue, burnt orange, white",
+      "mascot": "Staley Da Bear",
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Chicago Bears",
+      "owner": "Virginia Halas McCaskey",
+      "president": "Ted Phillips",
+      "head_coach": "Matt Eberflus",
+      "general_manager": "Ryan Poles",
+      "extraction_date": "2022-09-01"
+     },
+     "championships": {
+      "team_name": "Chicago Bears",
+      "league_championships": 0,
+      "conference_championships": 0,
+      "division_championships": 0
+     }
+    },
+    {
+     "team_name": "Detroit Lions",
+     "static": {
+      "team_name": "Detroit Lions",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": "Honolulu blue, silver",
+      "mascot": "Roary the Lion",
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Detroit Lions",
+      "owner": "Sheila Ford Hamp",
+      "president": "Rod Wood",
+      "head_coach": "Dan Campbell",
+      "general_manager": "Brad Holmes",
+      "extraction_date": "2022-09-01"
+     },
+     "championships": {
+      "team_name": "Detroit Lions",
+      "league_championships": 0,
+      "conference_championships": 0,
+      "division_championships": 0
+     }
+    },
+    {
+     "team_name": "Green Bay Packers",
+     "static": {
+      "team_name": "Green Bay Packers",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": "Dark green, gold, white",
+      "mascot": null,
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Green Bay Packers",
+      "owner": "Green Bay Packers, Inc. (537,460 stockholders – governed by a Board of Directors )",
+      "president": "Mark H. Murphy",
+      "head_coach": "Matt LaFleur",
+      "general_manager": "Brian Gutekunst",
+      "extraction_date": "2022-09-01"
+     },
+     "championships": {
+      "team_name": "Green Bay Packers",
+      "league_championships": 0,
+      "conference_championships": 0,
+      "division_championships": 0
+     }
+    },
+    {
+     "team_name": "Minnesota Vikings",
+     "static": {
+      "team_name": "Minnesota Vikings",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": "Purple, gold, white",
+      "mascot": "Viktor the Viking",
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Minnesota Vikings",
+      "owner": "Zygi, Leonard and Mark Wilf",
+      "president": "Mark Wilf",
+      "head_coach": "Kevin O'Connell",
+      "general_manager": "Kwesi Adofo-Mensah",
+      "extraction_date": "2022-09-01"
+     },
+     "championships": {
+      "team_name": "Minnesota Vikings",
+      "league_championships": 0,
+      "conference_championships": 0,
+      "division_championships": 0
+     }
+    },
+    {
+     "team_name": "Atlanta Falcons",
+     "static": {
+      "team_name": "Atlanta Falcons",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": "Black, red, silver, white",
+      "mascot": "Freddie Falcon",
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Atlanta Falcons",
+      "owner": "Arthur Blank",
+      "president": "Rich McKay",
+      "head_coach": "Arthur Smith",
+      "general_manager": "Terry Fontenot",
+      "extraction_date": "2022-09-01"
+     },
+     "championships": {
+      "team_name": "Atlanta Falcons",
+      "league_championships": 0,
+      "conference_championships": 0,
+      "division_championships": 0
+     }
+    },
+    {
+     "team_name": "Carolina Panthers",
+     "static": {
+      "team_name": "Carolina Panthers",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": "Black, Panther blue, silver",
+      "mascot": "Sir Purr",
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Carolina Panthers",
+      "owner": "David Tepper",
+      "president": "Kristi Coleman",
+      "head_coach": "Matt Rhule",
+      "general_manager": "Scott Fitterer",
+      "extraction_date": "2022-09-01"
+     },
+     "championships": {
+      "team_name": "Carolina Panthers",
+      "league_championships": 0,
+      "conference_championships": 0,
+      "division_championships": 0
+     }
+    },
+    {
+     "team_name": "New Orleans Saints",
+     "static": {
+      "team_name": "New Orleans Saints",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": "Old gold, black, white",
+      "mascot": "Gumbo, Sir Saint",
+      "website": null
+     },
+     "personnel": {
+      "team_name": "New Orleans Saints",
+      "owner": "Gayle Benson",
+      "president": "Dennis Lauscha",
+      "head_coach": "Dennis Allen",
+      "general_manager": "Mickey Loomis",
+      "extraction_date": "2022-09-01"
+     },
+     "championships": {
+      "team_name": "New Orleans Saints",
+      "league_championships": 0,
+      "conference_championships": 0,
+      "division_championships": 0
+     }
+    },
+    {
+     "team_name": "Tampa Bay Buccaneers",
+     "static": {
+      "team_name": "Tampa Bay Buccaneers",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": "Buccaneer red, pewter, orange, black",
+      "mascot": "Captain Fear",
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Tampa Bay Buccaneers",
+      "owner": "Glazer family",
+      "president": null,
+      "head_coach": "Todd Bowles",
+      "general_manager": "Jason Licht",
+      "extraction_date": "2022-09-01"
+     },
+     "championships": {
+      "team_name": "Tampa Bay Buccaneers",
+      "league_championships": 0,
+      "conference_championships": 0,
+      "division_championships": 0
+     }
+    },
+    {
+     "team_name": "Arizona Cardinals",
+     "static": {
+      "team_name": "Arizona Cardinals",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": "Cardinal red, white, black",
+      "mascot": "Big Red",
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Arizona Cardinals",
+      "owner": "Michael Bidwill",
+      "president": "Michael Bidwill",
+      "head_coach": "Kliff Kingsbury",
+      "general_manager": "Steve Keim",
+      "extraction_date": "2022-09-01"
+     },
+     "championships": {
+      "team_name": "Arizona Cardinals",
+      "league_championships": 0,
+      "conference_championships": 0,
+      "division_championships": 0
+     }
+    },
+    {
+     "team_name": "Los Angeles Rams",
+     "static": {
+      "team_name": "Los Angeles Rams",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": "Royal blue, sol",
+      "mascot": "Rampage",
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Los Angeles Rams",
+      "owner": "Stan Kroenke",
+      "president": "Kevin Demoff",
+      "head_coach": "Sean McVay",
+      "general_manager": "Les Snead",
+      "extraction_date": "2022-09-01"
+     },
+     "championships": {
+      "team_name": "Los Angeles Rams",
+      "league_championships": 0,
+      "conference_championships": 0,
+      "division_championships": 0
+     }
+    },
+    {
+     "team_name": "San Francisco 49ers",
+     "static": {
+      "team_name": "San Francisco 49ers",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": "Red, gold, white",
+      "mascot": "Sourdough Sam",
+      "website": null
+     },
+     "personnel": {
+      "team_name": "San Francisco 49ers",
+      "owner": "49ers Enterprises",
+      "president": "Al Guido",
+      "head_coach": "Kyle Shanahan",
+      "general_manager": "John Lynch",
+      "extraction_date": "2022-09-01"
+     },
+     "championships": {
+      "team_name": "San Francisco 49ers",
+      "league_championships": 0,
+      "conference_championships": 0,
+      "division_championships": 0
+     }
+    },
+    {
+     "team_name": "Seattle Seahawks",
+     "static": {
+      "team_name": "Seattle Seahawks",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": "College navy, action green, wolf grey",
+      "mascot": "Blitz, Boom, Taima the Hawk (live Augur hawk )",
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Seattle Seahawks",
+      "owner": "The Paul Allen Trust",
+      "president": "Chuck Arnold",
+      "head_coach": "Pete Carroll",
+      "general_manager": "John Schneider",
+      "extraction_date": "2022-09-01"
+     },
+     "championships": {
+      "team_name": "Seattle Seahawks",
+      "league_championships": 0,
+      "conference_championships": 0,
+      "division_championships": 0
+     }
+    }
+   ],
+   "log": [
+    "Error: Could not find the NFL teams table on the page."
+   ]
+  },
+  {
+   "day": "2024-09-01",
+   "teams_table": [],
+   "teams": [
+    {
+     "team_name": "Buffalo Bills",
+     "static": {
+      "team_name": "Buffalo Bills",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": "Royal blue, red, gray, white, navy blue",
+      "mascot": "Billy Buffalo",
+      "website": "https://www.buffalobills.com/"
+     },
+     "personnel": {
+      "team_name": "Buffalo Bills",
+      "owner": "Terry Pegula Kim Pegula",
+      "president": "Terry Pegula",
+      "head_coach": "Sean McDermott",
+      "general_manager": "Brandon Beane",
+      "extraction_date": "2024-09-01"
+     },
+     "championships": {
+      "team_name": "Buffalo Bills",
+      "league_championships": 0,
+      "conference_championships": 0,
+      "division_championships": 0
+     }
+    },
+    {
+     "team_name": "Miami Dolphins",
+     "static": {
+      "team_name": "Miami Dolphins",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": "Aqua, orange, white, marine blue",
+      "mascot": "T. D.",
+      "website": "https://www.miamidolphins.com/"
+     },
+     "personnel": {
+      "team_name": "Miami Dolphins",
+      "owner": "Stephen M. Ross",
+      "president": "Tom Garfinkel",
+      "head_coach": "Mike McDaniel",
+      "general_manager": "Chris Grier",
+      "extraction_date": "2024-09-01"
+     },
+     "championships": {
+      "team_name": "Miami Dolphins",
+      "league_championships": 0,
+      "conference_championships": 0,
+      "division_championships": 0
+     }
+    },
+    {
+     "team_name": "New England Patriots",
+     "static": {
+      "team_name": "New England Patriots",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": "Nautical blue, red, new century silver, white",
+      "mascot": "Pat Patriot",
+      "website": "https://www.patriots.com/"
+     },
+     "personnel": {
+      "team_name": "New England Patriots",
+      "owner": "Robert Kraft",
+      "president": "Jonathan Kraft",
+      "head_coach": "Jerod Mayo",
+      "general_manager": "Eliot Wolf",
+      "extraction_date": "2024-09-01"
+     },
+     "championships": {
+      "team_name": "New England Patriots",
+      "league_championships": 0,
+      "conference_championships": 0,
+      "division_championships": 0
+     }
+    },
+    {
+     "team_name": "New York Jets",
+     "static": {
+      "team_name": "New York Jets",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": "Legacy green, legacy white, legacy black",
+      "mascot": null,
+      "website": "https://www.newyorkjets.com/"
+     },
+     "personnel": {
+      "team_name": "New York Jets",
+      "owner": "Woody and Christopher Johnson",
+      "president": "Hymie Elhai",
+      "head_coach": "Robert Saleh",
+      "general_manager": "Joe Douglas",
+      "extraction_date": "2024-09-01"
+     },
+     "championships": {
+      "team_name": "New York Jets",
+      "league_championships": 0,
+      "conference_championships": 0,
+      "division_championships": 0
+     }
+    },
+    {
+     "team_name": "Baltimore Ravens",
+     "static": {
+      "team_name": "Baltimore Ravens",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": "Purple, black, metallic gold",
+      "mascot": "Poe (costumed mascot) Rise and Conquer (live ravens )",
+      "website": "https://www.baltimoreravens.com/"
+     },
+     "personnel": {
+      "team_name": "Baltimore Ravens",
+      "owner": "Steve Bisciotti",
+      "president": "Sashi Brown",
+      "head_coach": "John Harbaugh",
+      "general_manager": "Eric DeCosta",
+      "extraction_date": "2024-09-01"
+     },
+     "championships": {
+      "team_name": "Baltimore Ravens",
+      "league_championships": 0,
+      "conference_championships": 0,
+      "division_championships": 0
+     }
+    },
+    {
+     "team_name": "Cincinnati Bengals",
+     "static": {
+      "team_name": "Cincinnati Bengals",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": "Black, orange, white",
+      "mascot": "Bengal tiger (Who Dey)",
+      "website": null
+     },
+     "personnel": {
+      "team_name": "Cincinnati Bengals",
+      "owner": "Mike Brown",
+      "president": "Mike Brown",
+      "head_coach": "Zac Taylor",
+      "general_manager": "Duke Tobin",
+      "extraction_date": "2024-09-01"
+     },
+     "championships": {
+      "team_name": "Cincinnati Bengals",
+      "league_championships": 0,
+      "conference_championships": 0,
+      "division_championships": 0
+     }
+    },
+    {
+     "team_name": "Cleveland Browns",
+     "static": {
+      "team_name": "Cleveland Browns",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": "Brown, orange, white",
+      "mascot": "Chomps, SJ, Brownie the Elf",
+      "website": "https://www.clevelandbrowns.com/"
+     },
+     "personnel": {
+      "team_name": "Cleveland Browns",
+      "owner": "Jimmy Haslam Dee Haslam",
+      "president": "David Jenkins",
+      "head_coach": "Kevin Stefanski",
+      "general_manager": "Andrew Berry",
+      "extraction_date": "2024-09-01"
+     },
+     "championships": {
+      "team_name": "Cleveland Browns",
+      "league_championships": 0,
+      "conference_championships": 0,
+      "division_championships": 0
+     }
+    },
+    {
+     "team_name": "Pittsburgh Steelers",
+     "static": {
+      "team_name": "Pittsburgh Steelers",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": "Black, gold",
+      "mascot": "Steely McBeam",
+      "website": "https://www.steelers.com/"
+     },
+     "personnel": {
+      "team_name": "Pittsburgh Steelers",
+      "owner": "Rooney family",
+      "president": "Art Rooney II",
+      "head_coach": "Mike Tomlin",
+      "general_manager": "Omar Khan",
+      "extraction_date": "2024-09-01"
+     },
+     "championships": {
+      "team_name": "Pittsburgh Steelers",
+      "league_championships": 0,
+      "conference_championships": 0,
+      "division_championships": 0
+     }
+    },
+    {
+     "team_name": "Houston Texans",
+     "static": {
+      "team_name": "Houston Texans",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": "Deep steel blue, battle red, liberty white, H-Town blue",
+      "mascot": "Toro",
+      "website": "https://www.houstontexans.com/"
+     },
+     "personnel": {
+      "team_name": "Houston Texans",
+      "owner": "Cal McNair",
+      "president": "Greg Grissom",
+      "head_coach": "DeMeco Ryans",
+      "general_manager": "Nick Caserio",
+      "extraction_date": "2024-09-01"
+     },
+     "championships": {
+      "team_name": "Houston Texans",
+      "league_championships": 0,
+      "conference_championships": 0,
+      "division_championships": 0
+     }
+    },
+    {
+     "team_name": "Indianapolis Colts",
+     "static": {
+      "team_name": "Indianapolis Colts",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": "Speed blue, white, facemask gray, anvil black",
+      "mascot": "Blue",
+      "website": "https://www.colts.com/"
+     },
+     "personnel": {
+      "team_name": "Indianapolis Colts",
+      "owner": "Jim Irsay",
+      "president": null,
+      "head_coach": "Shane Steichen",
+      "general_manager": "Chris Ballard",
+      "extraction_date": "2024-09-01"
+     },
+     "championships": {
+      "team_name": "Indianapolis Colts",
+      "league_championships": 0,
+      "conference_championships": 0,
+      "division_championships": 0
+     }
+    },
+    {
+     "team_name": "Jacksonville Jaguars",
+     "static": {
+      "team_name": "Jacksonville Jaguars",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": "Teal, black, gold",
+      "mascot": "Jaxson de Ville",
+      "website": "https://www.jaguars.com/"
+     },
+     "personnel": {
+      "team_name": "Jacksonville Jaguars",
+      "owner": "Shahid Khan",
+      "president": "Mark Lamping",
+      "head_coach": "Doug Pederson",
+      "general_manager": "Trent Baalke",
+      "extraction_date": "2024-09-01"
+     },
+     "championships": {
+      "team_name": "Jacksonville Jaguars",
+      "league_championships": 0,
+      "conference_championships": 0,
+      "division_championships": 0
+     }
+    },
+    {
+     "team_name": "Tennessee Titans",
+     "static": {
+      "team_name": "Tennessee Titans",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": "Navy, Titans blue, red, silver, white",
+      "mascot": "T-Rac",
+      "website": "https://www.tennesseetitans.com/"
+     },
+     "personnel": {
+      "team_name": "Tennessee Titans",
+      "owner": "Amy Adams Strunk",
+      "president": "Burke Nihill",
+      "head_coach": "Brian Callahan",
+      "general_manager": "Ran Carthon",
+      "extraction_date": "2024-09-01"
+     },
+     "championships": {
+      "team_name": "Tennessee Titans",
+      "league_championships": 0,
+      "conference_championships": 0,
+      "division_championships": 0
+     }
+    },
+    {
+     "team_name": "Denver Broncos",
+     "static": {
+      "team_name": "Denver Broncos",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": "Sunset orange, midnight navy, summit white",
+      "mascot": "Thunder (live horse) Miles (costume suit)",
+      "website": "https://www.denverbroncos.com"
+     },
+     "personnel": {
+      "team_name": "Denver Broncos",
+      "owner": "Rob Walton",
+      "president": "Damani Leech",
+      "head_coach": "Sean Payton",
+      "general_manager": "George Paton",
+      "extraction_date": "2024-09-01"
+     },
+     "championships": {
+      "team_name": "Denver Broncos",
+      "league_championships": 0,
+      "conference_championships": 0,
+      "division_championships": 0
+     }
+    },
+    {
+     "team_name": "Kansas City Chiefs",
+     "static": {
+      "team_name": "Kansas City Chiefs",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": "Red, gold, white",
+      "mascot": "Warpaint (1963–1988, 2009–2020) K. C. Wolf (1989–present)",
+      "website": "https://www.chiefs.com/"
+     },
+     "personnel": {
+      "team_name": "Kansas City Chiefs",
+      "owner": "Hunt family",
+      "president": "Mark Donovan",
+      "head_coach": "Andy Reid",
+      "general_manager": "Brett Veach",
+      "extraction_date": "2024-09-01"
+     },
+     "championships": {
+      "team_name": "Kansas City Chiefs",
+      "league_championships": 0,
+      "conference_championships": 0,
+      "division_championships": 0
+     }
+    },
+    {
+     "team_name": "Las Vegas Raiders",
+     "static": {
+      "team_name": "Las Vegas Raiders",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": "Silver, black",
+      "mascot": "Raider Rusher",
+      "website": "https://www.raiders.com/"
+     },
+     "personnel": {
+      "team_name": "Las Vegas Raiders",
+      "owner": "Mark & Carol Davis",
+      "president": "Sandra Douglass Morgan",
+      "head_coach": "Antonio Pierce",
+      "general_manager": "Tom Telesco",
+      "extraction_date": "2024-09-01"
+     },
+     "championships": {
+      "team_name": "Las Vegas Raiders",
+      "league_championships": 0,
+      "conference_championships": 0,
+      "division_championships": 0
+     }
+    },
+    {
+     "team_name": "Los Angeles Chargers",
+     "static": {
+      "team_name": "Los Angeles Chargers",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": "Powder blue, sunshine gold, white",
+      "mascot": null,
+      "website": "https://www.chargers.com/"
+     },
+     "personnel": {
+      "team_name": "Los Angeles Chargers",
+      "owner": "Dean Spanos",
+      "president": "A. G. Spanos",
+      "head_coach": "Jim Harbaugh",
+      "general_manager": "Joe Hortiz",
+      "extraction_date": "2024-09-01"
+     },
+     "championships": {
+      "team_name": "Los Angeles Chargers",
+      "league_championships": 0,
+      "conference_championships": 0,
+      "division_championships": 0
+     }
+    },
+    {
+     "team_name": "Dallas Cowboys",
+     "static": {
+      "team_name": "Dallas Cowboys",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": "Navy blue, metallic silver, royal blue, silver-green, white",
+      "mascot": "Rowdy",
+      "website": "https://www.dallascowboys.com/"
+     },
+     "personnel": {
+      "team_name": "Dallas Cowboys",
+      "owner": "Jerry Jones",
+      "president": "Jerry Jones",
+      "head_coach": "Mike McCarthy",
+      "general_manager": "Jerry Jones",
+      "extraction_date": "2024-09-01"
+     },
+     "championships": {
+      "team_name": "Dallas Cowboys",
+      "league_championships": 0,
+      "conference_championships": 0,
+      "division_championships": 0
+     }
+    },
+    {
+     "team_name": "New York Giants",
+     "static": {
+      "team_name": "New York Giants",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": "Dark blue, red, white",
+      "mascot": null,
+      "website": "https://www.giants.com/"
+     },
+     "personnel": {
+      "team_name": "New York Giants",
+      "owner": "John Mara, Chris Mara, Steve Tisch",
+      "president": "John Mara",
+      "head_coach": "Brian Daboll",
+      "general_manager": "Joe Schoen",
+      "extraction_date": "2024-09-01"
+     },
+     "championships": {
+      "team_name": "New York Giants",
+      "league_championships": 0,
+      "conference_championships": 0,
+      "division_championships": 0
+     }
+    },
+    {
+     "team_name": "Philadelphia Eagles",
+     "static": {
+      "team_name": "Philadelphia Eagles",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": "Midnight green, silver, black, white",
+      "mascot": "Swoop",
+      "website": "https://www.philadelphiaeagles.com/"
+     },
+     "personnel": {
+      "team_name": "Philadelphia Eagles",
+      "owner": "Jeffrey Lurie",
+      "president": "Don Smolenski",
+      "head_coach": "Nick Sirianni",
+      "general_manager": "Howie Roseman",
+      "extraction_date": "2024-09-01"
+     },
+     "championships": {
+      "team_name": "Philadelphia Eagles",
+      "league_championships": 0,
+      "conference_championships": 0,
+      "division_championships": 0
+     }
+    },
+    {
+     "team_name": "Washington Commanders",
+     "static": {
+      "team_name": "Washington Commanders",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": "Burgundy, gold, white, black",
+      "mascot": "Major Tuddy",
+      "website": "https://www.commanders.com/"
+     },
+     "personnel": {
+      "team_name": "Washington Commanders",
+      "owner": "Josh Harris",
+      "president": null,
+      "head_coach": "Dan Quinn",
+      "general_manager": "Adam Peters",
+      "extraction_date": "2024-09-01"
+     },
+     "championships": {
+      "team_name": "Washington Commanders",
+      "league_championships": 0,
+      "conference_championships": 0,
+      "division_championships": 0
+     }
+    },
+    {
+     "team_name": "Chicago Bears",
+     "static": {
+      "team_name": "Chicago Bears",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": "Navy blue, orange, white",
+      "mascot": "Staley Da Bear",
+      "website": "https://www.chicagobears.com/"
+     },
+     "personnel": {
+      "team_name": "Chicago Bears",
+      "owner": "Virginia Halas McCaskey",
+      "president": "Kevin Warren",
+      "head_coach": "Matt Eberflus",
+      "general_manager": "Ryan Poles",
+      "extraction_date": "2024-09-01"
+     },
+     "championships": {
+      "team_name": "Chicago Bears",
+      "league_championships": 0,
+      "conference_championships": 0,
+      "division_championships": 0
+     }
+    },
+    {
+     "team_name": "Detroit Lions",
+     "static": {
+      "team_name": "Detroit Lions",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": "Honolulu blue, silver, black, white",
+      "mascot": "Roary the Lion",
+      "website": "https://www.detroitlions.com/"
+     },
+     "personnel": {
+      "team_name": "Detroit Lions",
+      "owner": "Sheila Ford Hamp",
+      "president": "Rod Wood",
+      "head_coach": "Dan Campbell",
+      "general_manager": "Brad Holmes",
+      "extraction_date": "2024-09-01"
+     },
+     "championships": {
+      "team_name": "Detroit Lions",
+      "league_championships": 0,
+      "conference_championships": 0,
+      "division_championships": 0
+     }
+    },
+    {
+     "team_name": "Green Bay Packers",
+     "static": {
+      "team_name": "Green Bay Packers",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": "Dark green, gold, white",
+      "mascot": null,
+      "website": "https://www.packers.com/"
+     },
+     "personnel": {
+      "team_name": "Green Bay Packers",
+      "owner": "Green Bay Packers, Inc. (537,460 stockholders – governed by a Board of Directors )",
+      "president": "Mark Murphy",
+      "head_coach": "Matt LaFleur",
+      "general_manager": "Brian Gutekunst",
+      "extraction_date": "2024-09-01"
+     },
+     "championships": {
+      "team_name": "Green Bay Packers",
+      "league_championships": 0,
+      "conference_championships": 0,
+      "division_championships": 0
+     }
+    },
+    {
+     "team_name": "Minnesota Vikings",
+     "static": {
+      "team_name": "Minnesota Vikings",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": "Purple, gold, white",
+      "mascot": "Viktor the Viking",
+      "website": "https://www.vikings.com/"
+     },
+     "personnel": {
+      "team_name": "Minnesota Vikings",
+      "owner": "Zygi, Leonard and Mark Wilf",
+      "president": "Mark Wilf",
+      "head_coach": "Kevin O'Connell",
+      "general_manager": "Kwesi Adofo-Mensah",
+      "extraction_date": "2024-09-01"
+     },
+     "championships": {
+      "team_name": "Minnesota Vikings",
+      "league_championships": 0,
+      "conference_championships": 0,
+      "division_championships": 0
+     }
+    },
+    {
+     "team_name": "Atlanta Falcons",
+     "static": {
+      "team_name": "Atlanta Falcons",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": "Black, red, silver, white",
+      "mascot": "Freddie Falcon",
+      "website": "https://www.atlantafalcons.com/"
+     },
+     "personnel": {
+      "team_name": "Atlanta Falcons",
+      "owner": "Arthur Blank",
+      "president": "Greg Beadles",
+      "head_coach": "Raheem Morris",
+      "general_manager": "Terry Fontenot",
+      "extraction_date": "2024-09-01"
+     },
+     "championships": {
+      "team_name": "Atlanta Falcons",
+      "league_championships": 0,
+      "conference_championships": 0,
+      "division_championships": 0
+     }
+    },
+    {
+     "team_name": "Carolina Panthers",
+     "static": {
+      "team_name": "Carolina Panthers",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": "Black, process blue, silver",
+      "mascot": "Sir Purr",
+      "website": "https://www.panthers.com/"
+     },
+     "personnel": {
+      "team_name": "Carolina Panthers",
+      "owner": "David Tepper",
+      "president": "Kristi Coleman",
+      "head_coach": "Dave Canales",
+      "general_manager": "Dan Morgan",
+      "extraction_date": "2024-09-01"
+     },
+     "championships": {
+      "team_name": "Carolina Panthers",
+      "league_championships": 0,
+      "conference_championships": 0,
+      "division_championships": 0
+     }
+    },
+    {
+     "team_name": "New Orleans Saints",
+     "static": {
+      "team_name": "New Orleans Saints",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": "Old gold, black, white",
+      "mascot": "Gumbo, Sir Saint",
+      "website": "https://www.neworleanssaints.com/"
+     },
+     "personnel": {
+      "team_name": "New Orleans Saints",
+      "owner": "Gayle Benson",
+      "president": "Dennis Lauscha",
+      "head_coach": "Dennis Allen",
+      "general_manager": "Mickey Loomis",
+      "extraction_date": "2024-09-01"
+     },
+     "championships": {
+      "team_name": "New Orleans Saints",
+      "league_championships": 0,
+      "conference_championships": 0,
+      "division_championships": 0
+     }
+    },
+    {
+     "team_name": "Tampa Bay Buccaneers",
+     "static": {
+      "team_name": "Tampa Bay Buccaneers",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": "Buccaneer red, pewter, orange, black",
+      "mascot": "Captain Fear",
+      "website": "https://www.buccaneers.com/"
+     },
+     "personnel": {
+      "team_name": "Tampa Bay Buccaneers",
+      "owner": "Glazer family",
+      "president": "Darcie Glazer Kassewitz",
+      "head_coach": "Todd Bowles",
+      "general_manager": "Jason Licht",
+      "extraction_date": "2024-09-01"
+     },
+     "championships": {
+      "team_name": "Tampa Bay Buccaneers",
+      "league_championships": 0,
+      "conference_championships": 0,
+      "division_championships": 0
+     }
+    },
+    {
+     "team_name": "Arizona Cardinals",
+     "static": {
+      "team_name": "Arizona Cardinals",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": "Cardinal red, white, black, silver",
+      "mascot": "Big Red",
+      "website": "https://www.azcardinals.com/"
+     },
+     "personnel": {
+      "team_name": "Arizona Cardinals",
+      "owner": "Michael Bidwill",
+      "president": "Michael Bidwill",
+      "head_coach": "Jonathan Gannon",
+      "general_manager": "Monti Ossenfort",
+      "extraction_date": "2024-09-01"
+     },
+     "championships": {
+      "team_name": "Arizona Cardinals",
+      "league_championships": 0,
+      "conference_championships": 0,
+      "division_championships": 0
+     }
+    },
+    {
+     "team_name": "Los Angeles Rams",
+     "static": {
+      "team_name": "Los Angeles Rams",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": "Royal blue, sol",
+      "mascot": "Rampage",
+      "website": "https://www.therams.com/"
+     },
+     "personnel": {
+      "team_name": "Los Angeles Rams",
+      "owner": "Stan Kroenke",
+      "president": "Kevin Demoff",
+      "head_coach": "Sean McVay",
+      "general_manager": "Les Snead",
+      "extraction_date": "2024-09-01"
+     },
+     "championships": {
+      "team_name": "Los Angeles Rams",
+      "league_championships": 0,
+      "conference_championships": 0,
+      "division_championships": 0
+     }
+    },
+    {
+     "team_name": "San Francisco 49ers",
+     "static": {
+      "team_name": "San Francisco 49ers",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": "Red, gold, white",
+      "mascot": "Sourdough Sam",
+      "website": "https://www.49ers.com/"
+     },
+     "personnel": {
+      "team_name": "San Francisco 49ers",
+      "owner": "York family (majority)",
+      "president": "Al Guido",
+      "head_coach": "Kyle Shanahan",
+      "general_manager": "John Lynch",
+      "extraction_date": "2024-09-01"
+     },
+     "championships": {
+      "team_name": "San Francisco 49ers",
+      "league_championships": 0,
+      "conference_championships": 0,
+      "division_championships": 0
+     }
+    },
+    {
+     "team_name": "Seattle Seahawks",
+     "static": {
+      "team_name": "Seattle Seahawks",
+      "city": null,
+      "state": null,
+      "stadium": null,
+      "established_year": null,
+      "colors": "College navy, action green, wolf grey",
+      "mascot": "Blitz, Boom, Taima the Hawk (live Augur hawk )",
+      "website": "https://www.seahawks.com/"
+     },
+     "personnel": {
+      "team_name": "Seattle Seahawks",
+      "owner": "The Paul Allen Estate",
+      "president": "Chuck Arnold",
+      "head_coach": "Mike Macdonald",
+      "general_manager": "John Schneider",
+      "extraction_date": "2024-09-01"
+     },
+     "championships": {
+      "team_name": "Seattle Seahawks",
+      "league_championships": 0,
+      "conference_championships": 0,
+      "division_championships": 0
+     }
+    }
+   ],
+   "log": [
+    "Error: Could not find the NFL teams table on the page."
+   ]
+  },
+  {
+   "day": "2026-12-01",
+   "teams_table": [
+    {
+     "conference": "AFC",
+     "division": "East",
+     "team_name": "Buffalo Bills"
+    },
+    {
+     "conference": "AFC",
+     "division": "East",
+     "team_name": "Miami Dolphins"
+    },
+    {
+     "conference": "AFC",
+     "division": "East",
+     "team_name": "New England Patriots"
+    },
+    {
+     "conference": "AFC",
+     "division": "East",
+     "team_name": "New York Jets"
+    },
+    {
+     "conference": "AFC",
+     "division": "North",
+     "team_name": "Baltimore Ravens"
+    },
+    {
+     "conference": "AFC",
+     "division": "North",
+     "team_name": "Cincinnati Bengals"
+    },
+    {
+     "conference": "AFC",
+     "division": "North",
+     "team_name": "Cleveland Browns"
+    },
+    {
+     "conference": "AFC",
+     "division": "North",
+     "team_name": "Pittsburgh Steelers"
+    },
+    {
+     "conference": "AFC",
+     "division": "South",
+     "team_name": "Houston Texans"
+    },
+    {
+     "conference": "AFC",
+     "division": "South",
+     "team_name": "Indianapolis Colts"
+    },
+    {
+     "conference": "AFC",
+     "division": "South",
+     "team_name": "Jacksonville Jaguars"
+    },
+    {
+     "conference": "AFC",
+     "division": "South",
+     "team_name": "Tennessee Titans"
+    },
+    {
+     "conference": "AFC",
+     "division": "West",
+     "team_name": "Denver Broncos"
+    },
+    {
+     "conference": "AFC",
+     "division": "West",
+     "team_name": "Kansas City Chiefs"
+    },
+    {
+     "conference": "AFC",
+     "division": "West",
+     "team_name": "Las Vegas Raiders"
+    },
+    {
+     "conference": "AFC",
+     "division": "West",
+     "team_name": "Los Angeles Chargers"
+    },
+    {
+     "conference": "NFC",
+     "division": "East",
+     "team_name": "Dallas Cowboys"
+    },
+    {
+     "conference": "NFC",
+     "division": "East",
+     "team_name": "New York Giants"
+    },
+    {
+     "conference": "NFC",
+     "division": "East",
+     "team_name": "Philadelphia Eagles"
+    },
+    {
+     "conference": "NFC",
+     "division": "East",
+     "team_name": "Washington Commanders"
+    },
+    {
+     "conference": "NFC",
+     "division": "North",
+     "team_name": "Chicago Bears"
+    },
+    {
+     "conference": "NFC",
+     "division": "North",
+     "team_name": "Detroit Lions"
+    },
+    {
+     "conference": "NFC",
+     "division": "North",
+     "team_name": "Green Bay Packers"
+    },
+    {
+     "conference": "NFC",
+     "division": "North",
+     "team_name": "Minnesota Vikings"
+    },
+    {
+     "conference": "NFC",
+     "division": "South",
+     "team_name": "Atlanta Falcons"
+    },
+    {
+     "conference": "NFC",
+     "division": "South",
+     "team_name": "Carolina Panthers"
+    },
+    {
+     "conference": "NFC",
+     "division": "South",
+     "team_name": "New Orleans Saints"
+    },
+    {
+     "conference": "NFC",
+     "division": "South",
+     "team_name": "Tampa Bay Buccaneers"
+    },
+    {
+     "conference": "NFC",
+     "division": "West",
+     "team_name": "Arizona Cardinals"
+    },
+    {
+     "conference": "NFC",
+     "division": "West",
+     "team_name": "Los Angeles Rams"
+    },
+    {
+     "conference": "NFC",
+     "division": "West",
+     "team_name": "San Francisco 49ers"
+    },
+    {
+     "conference": "NFC",
+     "division": "West",
+     "team_name": "Seattle Seahawks"
+    }
+   ],
+   "teams": [
+    {
+     "team_name": "Buffalo Bills",
+     "static": {
+      "team_name": "Buffalo Bills",
+      "city": "Orchard Park",
+      "state": "New York",
+      "stadium": "Highmark Stadium",
+      "established_year": 1959,
+      "colors": "Royal blue, red, white, navy blue",
+      "mascot": "Billy Buffalo",
+      "website": "http://buffalobills.com"
+     },
+     "personnel": {
+      "team_name": "Buffalo Bills",
+      "owner": "Terry Pegula Arctos Partners LP Estate of Kim Pegula Carter, McGrady, Altidore et al.",
+      "president": "Terry Pegula",
+      "head_coach": "Joe Brady",
+      "general_manager": "Brandon Beane",
+      "extraction_date": "2026-12-01"
+     },
+     "championships": {
+      "team_name": "Buffalo Bills",
+      "league_championships": 2,
+      "conference_championships": 4,
+      "division_championships": 15
+     }
+    },
+    {
+     "team_name": "Miami Dolphins",
+     "static": {
+      "team_name": "Miami Dolphins",
+      "city": "Miami Gardens",
+      "state": "Florida",
+      "stadium": "Hard Rock Stadium",
+      "established_year": 1965,
+      "colors": "Aqua, orange, white, marine blue",
+      "mascot": "T. D.",
+      "website": "http://miamidolphins.com"
+     },
+     "personnel": {
+      "team_name": "Miami Dolphins",
+      "owner": "Stephen Ross",
+      "president": null,
+      "head_coach": "Jeff Hafley",
+      "general_manager": "Jon-Eric Sullivan",
+      "extraction_date": "2026-12-01"
+     },
+     "championships": {
+      "team_name": "Miami Dolphins",
+      "league_championships": 2,
+      "conference_championships": 5,
+      "division_championships": 13
+     }
+    },
+    {
+     "team_name": "New England Patriots",
+     "static": {
+      "team_name": "New England Patriots",
+      "city": "Foxborough",
+      "state": "Massachusetts",
+      "stadium": "Gillette Stadium",
+      "established_year": 1959,
+      "colors": "Nautical blue, red, new century silver, white",
+      "mascot": "Pat Patriot",
+      "website": "http://patriots.com"
+     },
+     "personnel": {
+      "team_name": "New England Patriots",
+      "owner": "Kraft Group Robert Kraft, Chairman",
+      "president": "Jonathan Kraft",
+      "head_coach": "Mike Vrabel",
+      "general_manager": "Eliot Wolf",
+      "extraction_date": "2026-12-01"
+     },
+     "championships": {
+      "team_name": "New England Patriots",
+      "league_championships": 6,
+      "conference_championships": 12,
+      "division_championships": 23
+     }
+    },
+    {
+     "team_name": "New York Jets",
+     "static": {
+      "team_name": "New York Jets",
+      "city": "East Rutherford",
+      "state": "New Jersey",
+      "stadium": "MetLife Stadium",
+      "established_year": 1959,
+      "colors": "Legacy green, legacy white, legacy black",
+      "mascot": null,
+      "website": "http://newyorkjets.com"
+     },
+     "personnel": {
+      "team_name": "New York Jets",
+      "owner": "Woody Johnson and Christopher Johnson",
+      "president": "Hymie Elhai",
+      "head_coach": "Aaron Glenn",
+      "general_manager": "Darren Mougey",
+      "extraction_date": "2026-12-01"
+     },
+     "championships": {
+      "team_name": "New York Jets",
+      "league_championships": 2,
+      "conference_championships": 0,
+      "division_championships": 4
+     }
+    },
+    {
+     "team_name": "Baltimore Ravens",
+     "static": {
+      "team_name": "Baltimore Ravens",
+      "city": "Baltimore",
+      "state": "Maryland",
+      "stadium": "M&T Bank Stadium",
+      "established_year": 1996,
+      "colors": "Purple, black, metallic gold",
+      "mascot": "Edgar, Allan, and Poe (costumed mascots) Rise and Conquer (live ravens )",
+      "website": "http://baltimoreravens.com"
+     },
+     "personnel": {
+      "team_name": "Baltimore Ravens",
+      "owner": "Steve Bisciotti",
+      "president": "Sashi Brown",
+      "head_coach": "Jesse Minter",
+      "general_manager": "Eric DeCosta",
+      "extraction_date": "2026-12-01"
+     },
+     "championships": {
+      "team_name": "Baltimore Ravens",
+      "league_championships": 2,
+      "conference_championships": 2,
+      "division_championships": 8
+     }
+    },
+    {
+     "team_name": "Cincinnati Bengals",
+     "static": {
+      "team_name": "Cincinnati Bengals",
+      "city": "Cincinnati",
+      "state": "Ohio",
+      "stadium": "Paycor Stadium",
+      "established_year": 1967,
+      "colors": "Black, orange, white",
+      "mascot": "Who Dey",
+      "website": "http://bengals.com"
+     },
+     "personnel": {
+      "team_name": "Cincinnati Bengals",
+      "owner": "Mike Brown",
+      "president": null,
+      "head_coach": "Zac Taylor",
+      "general_manager": "Duke Tobin",
+      "extraction_date": "2026-12-01"
+     },
+     "championships": {
+      "team_name": "Cincinnati Bengals",
+      "league_championships": 0,
+      "conference_championships": 3,
+      "division_championships": 11
+     }
+    },
+    {
+     "team_name": "Cleveland Browns",
+     "static": {
+      "team_name": "Cleveland Browns",
+      "city": "Cleveland",
+      "state": "Ohio",
+      "stadium": "Huntington Bank Field",
+      "established_year": 1944,
+      "colors": "Brown, orange, white",
+      "mascot": "Chomps, Brownie the Elf",
+      "website": "http://clevelandbrowns.com"
+     },
+     "personnel": {
+      "team_name": "Cleveland Browns",
+      "owner": "Jimmy Haslam Dee Haslam",
+      "president": "David Jenkins",
+      "head_coach": "Todd Monken",
+      "general_manager": "Andrew Berry",
+      "extraction_date": "2026-12-01"
+     },
+     "championships": {
+      "team_name": "Cleveland Browns",
+      "league_championships": 8,
+      "conference_championships": 11,
+      "division_championships": 12
+     }
+    },
+    {
+     "team_name": "Pittsburgh Steelers",
+     "static": {
+      "team_name": "Pittsburgh Steelers",
+      "city": "Pittsburgh",
+      "state": "Pennsylvania",
+      "stadium": "Acrisure Stadium",
+      "established_year": 1933,
+      "colors": "Black, gold, white",
+      "mascot": "Steely McBeam",
+      "website": "http://steelers.com"
+     },
+     "personnel": {
+      "team_name": "Pittsburgh Steelers",
+      "owner": "Rooney family",
+      "president": "Art Rooney II",
+      "head_coach": "Mike McCarthy",
+      "general_manager": "Omar Khan",
+      "extraction_date": "2026-12-01"
+     },
+     "championships": {
+      "team_name": "Pittsburgh Steelers",
+      "league_championships": 6,
+      "conference_championships": 8,
+      "division_championships": 25
+     }
+    },
+    {
+     "team_name": "Houston Texans",
+     "static": {
+      "team_name": "Houston Texans",
+      "city": "Houston",
+      "state": "Texas",
+      "stadium": "Reliant Stadium",
+      "established_year": 1999,
+      "colors": "Deep steel blue, battle red, liberty white, H-Town blue",
+      "mascot": "Toro",
+      "website": "http://houstontexans.com"
+     },
+     "personnel": {
+      "team_name": "Houston Texans",
+      "owner": "Cal McNair",
+      "president": "Mike Tomon",
+      "head_coach": "DeMeco Ryans",
+      "general_manager": "Nick Caserio",
+      "extraction_date": "2026-12-01"
+     },
+     "championships": {
+      "team_name": "Houston Texans",
+      "league_championships": 0,
+      "conference_championships": 0,
+      "division_championships": 8
+     }
+    },
+    {
+     "team_name": "Indianapolis Colts",
+     "static": {
+      "team_name": "Indianapolis Colts",
+      "city": "Indianapolis",
+      "state": "Indiana",
+      "stadium": "Lucas Oil Stadium",
+      "established_year": 1953,
+      "colors": "Speed blue, white, facemask gray, anvil black",
+      "mascot": "Blue",
+      "website": "http://colts.com"
+     },
+     "personnel": {
+      "team_name": "Indianapolis Colts",
+      "owner": "Carlie Irsay-Gordon",
+      "president": null,
+      "head_coach": "Shane Steichen",
+      "general_manager": "Ed Dodds (interim)",
+      "extraction_date": "2026-12-01"
+     },
+     "championships": {
+      "team_name": "Indianapolis Colts",
+      "league_championships": 4,
+      "conference_championships": 7,
+      "division_championships": 16
+     }
+    },
+    {
+     "team_name": "Jacksonville Jaguars",
+     "static": {
+      "team_name": "Jacksonville Jaguars",
+      "city": "Jacksonville",
+      "state": "Florida",
+      "stadium": "EverBank Stadium",
+      "established_year": 1993,
+      "colors": "Teal, black, gold",
+      "mascot": "Jaxson de Ville",
+      "website": "http://jaguars.com"
+     },
+     "personnel": {
+      "team_name": "Jacksonville Jaguars",
+      "owner": "Shahid Khan",
+      "president": "Mark Lamping",
+      "head_coach": "Liam Coen",
+      "general_manager": "James Gladstone",
+      "extraction_date": "2026-12-01"
+     },
+     "championships": {
+      "team_name": "Jacksonville Jaguars",
+      "league_championships": 0,
+      "conference_championships": 0,
+      "division_championships": 5
+     }
+    },
+    {
+     "team_name": "Tennessee Titans",
+     "static": {
+      "team_name": "Tennessee Titans",
+      "city": "Nashville",
+      "state": "Tennessee",
+      "stadium": "Nissan Stadium",
+      "established_year": 1959,
+      "colors": "Titans blue, red, white, navy blue",
+      "mascot": "T-Rac",
+      "website": "http://tennesseetitans.com"
+     },
+     "personnel": {
+      "team_name": "Tennessee Titans",
+      "owner": "Adams family",
+      "president": "Burke Nihill",
+      "head_coach": "Robert Saleh",
+      "general_manager": "Mike Borgonzi",
+      "extraction_date": "2026-12-01"
+     },
+     "championships": {
+      "team_name": "Tennessee Titans",
+      "league_championships": 2,
+      "conference_championships": 1,
+      "division_championships": 11
+     }
+    },
+    {
+     "team_name": "Denver Broncos",
+     "static": {
+      "team_name": "Denver Broncos",
+      "city": "Denver",
+      "state": "Colorado",
+      "stadium": "Empower Field at Mile High",
+      "established_year": 1959,
+      "colors": "Sunset orange, midnight navy, summit white",
+      "mascot": "Thunder (live horse) Miles (costume suit)",
+      "website": "http://denverbroncos.com"
+     },
+     "personnel": {
+      "team_name": "Denver Broncos",
+      "owner": "Rob Walton",
+      "president": "Damani Leech",
+      "head_coach": "Sean Payton",
+      "general_manager": "George Paton",
+      "extraction_date": "2026-12-01"
+     },
+     "championships": {
+      "team_name": "Denver Broncos",
+      "league_championships": 3,
+      "conference_championships": 8,
+      "division_championships": 16
+     }
+    },
+    {
+     "team_name": "Kansas City Chiefs",
+     "static": {
+      "team_name": "Kansas City Chiefs",
+      "city": "Kansas City",
+      "state": "Missouri",
+      "stadium": "Arrowhead Stadium",
+      "established_year": 1959,
+      "colors": "Red, gold, white",
+      "mascot": "Warpaint (1963–1988, 2009–2020) K. C. Wolf (1989–present)",
+      "website": "http://chiefs.com"
+     },
+     "personnel": {
+      "team_name": "Kansas City Chiefs",
+      "owner": "Hunt family",
+      "president": "Mark Donovan",
+      "head_coach": "Andy Reid",
+      "general_manager": "Brett Veach",
+      "extraction_date": "2026-12-01"
+     },
+     "championships": {
+      "team_name": "Kansas City Chiefs",
+      "league_championships": 5,
+      "conference_championships": 5,
+      "division_championships": 17
+     }
+    },
+    {
+     "team_name": "Las Vegas Raiders",
+     "static": {
+      "team_name": "Las Vegas Raiders",
+      "city": "Paradise",
+      "state": "Nevada",
+      "stadium": "Allegiant Stadium",
+      "established_year": 1960,
+      "colors": "Silver, black",
+      "mascot": "Raider Rusher",
+      "website": "http://raiders.com"
+     },
+     "personnel": {
+      "team_name": "Las Vegas Raiders",
+      "owner": "Mark Davis",
+      "president": "Sandra Douglass Morgan",
+      "head_coach": "Klint Kubiak",
+      "general_manager": "John Spytek",
+      "extraction_date": "2026-12-01"
+     },
+     "championships": {
+      "team_name": "Las Vegas Raiders",
+      "league_championships": 3,
+      "conference_championships": 4,
+      "division_championships": 15
+     }
+    },
+    {
+     "team_name": "Los Angeles Chargers",
+     "static": {
+      "team_name": "Los Angeles Chargers",
+      "city": "Inglewood",
+      "state": "California",
+      "stadium": "SoFi Stadium",
+      "established_year": 1959,
+      "colors": "Powder blue, sunshine gold, white",
+      "mascot": null,
+      "website": "http://chargers.com"
+     },
+     "personnel": {
+      "team_name": "Los Angeles Chargers",
+      "owner": "Dean Spanos",
+      "president": "A. G. Spanos",
+      "head_coach": "Jim Harbaugh",
+      "general_manager": "Joe Hortiz",
+      "extraction_date": "2026-12-01"
+     },
+     "championships": {
+      "team_name": "Los Angeles Chargers",
+      "league_championships": 1,
+      "conference_championships": 1,
+      "division_championships": 15
+     }
+    },
+    {
+     "team_name": "Dallas Cowboys",
+     "static": {
+      "team_name": "Dallas Cowboys",
+      "city": "Arlington",
+      "state": "Texas",
+      "stadium": "AT&T Stadium",
+      "established_year": 1960,
+      "colors": "Navy blue, silver, royal blue, metallic silver blue, white",
+      "mascot": "Rowdy",
+      "website": "http://dallascowboys.com"
+     },
+     "personnel": {
+      "team_name": "Dallas Cowboys",
+      "owner": "Jerry Jones",
+      "president": null,
+      "head_coach": "Brian Schottenheimer",
+      "general_manager": "Jerry Jones",
+      "extraction_date": "2026-12-01"
+     },
+     "championships": {
+      "team_name": "Dallas Cowboys",
+      "league_championships": 5,
+      "conference_championships": 10,
+      "division_championships": 25
+     }
+    },
+    {
+     "team_name": "New York Giants",
+     "static": {
+      "team_name": "New York Giants",
+      "city": "East Rutherford",
+      "state": "New Jersey",
+      "stadium": "MetLife Stadium",
+      "established_year": 1925,
+      "colors": "Dark blue, red, white",
+      "mascot": null,
+      "website": "http://giants.com"
+     },
+     "personnel": {
+      "team_name": "New York Giants",
+      "owner": "John Mara Steve Tisch",
+      "president": "John Mara",
+      "head_coach": "John Harbaugh",
+      "general_manager": "Joe Schoen",
+      "extraction_date": "2026-12-01"
+     },
+     "championships": {
+      "team_name": "New York Giants",
+      "league_championships": 8,
+      "conference_championships": 11,
+      "division_championships": 16
+     }
+    },
+    {
+     "team_name": "Philadelphia Eagles",
+     "static": {
+      "team_name": "Philadelphia Eagles",
+      "city": "Philadelphia",
+      "state": "Pennsylvania",
+      "stadium": "Lincoln Financial Field",
+      "established_year": 1933,
+      "colors": "Midnight green, silver, black, white",
+      "mascot": "Swoop",
+      "website": "http://philadelphiaeagles.com"
+     },
+     "personnel": {
+      "team_name": "Philadelphia Eagles",
+      "owner": "Jeffrey Lurie",
+      "president": "Don Smolenski",
+      "head_coach": "Nick Sirianni",
+      "general_manager": "Howie Roseman",
+      "extraction_date": "2026-12-01"
+     },
+     "championships": {
+      "team_name": "Philadelphia Eagles",
+      "league_championships": 5,
+      "conference_championships": 6,
+      "division_championships": 17
+     }
+    },
+    {
+     "team_name": "Washington Commanders",
+     "static": {
+      "team_name": "Washington Commanders",
+      "city": "Landover",
+      "state": "Maryland",
+      "stadium": "Northwest Stadium",
+      "established_year": 1932,
+      "colors": "Burgundy, gold, white, black",
+      "mascot": "Major Tuddy",
+      "website": "http://Commanders.com"
+     },
+     "personnel": {
+      "team_name": "Washington Commanders",
+      "owner": "Josh Harris",
+      "president": "Mark Clouse",
+      "head_coach": "Dan Quinn",
+      "general_manager": "Adam Peters",
+      "extraction_date": "2026-12-01"
+     },
+     "championships": {
+      "team_name": "Washington Commanders",
+      "league_championships": 5,
+      "conference_championships": 5,
+      "division_championships": 15
+     }
+    },
+    {
+     "team_name": "Chicago Bears",
+     "static": {
+      "team_name": "Chicago Bears",
+      "city": "Chicago",
+      "state": "Illinois",
+      "stadium": "Soldier Field",
+      "established_year": 1920,
+      "colors": "Navy blue, orange, white",
+      "mascot": "Staley Da Bear",
+      "website": "http://chicagobears.com"
+     },
+     "personnel": {
+      "team_name": "Chicago Bears",
+      "owner": "George McCaskey",
+      "president": "Kevin Warren",
+      "head_coach": "Ben Johnson",
+      "general_manager": "Ryan Poles",
+      "extraction_date": "2026-12-01"
+     },
+     "championships": {
+      "team_name": "Chicago Bears",
+      "league_championships": 9,
+      "conference_championships": 4,
+      "division_championships": 20
+     }
+    },
+    {
+     "team_name": "Detroit Lions",
+     "static": {
+      "team_name": "Detroit Lions",
+      "city": "Detroit",
+      "state": "Michigan",
+      "stadium": "Ford Field",
+      "established_year": 1928,
+      "colors": "Honolulu blue, silver, white, black",
+      "mascot": "Roary the Lion",
+      "website": "http://detroitlions.com"
+     },
+     "personnel": {
+      "team_name": "Detroit Lions",
+      "owner": "Sheila Ford Hamp",
+      "president": "Richard Haddad",
+      "head_coach": "Dan Campbell",
+      "general_manager": "Brad Holmes",
+      "extraction_date": "2026-12-01"
+     },
+     "championships": {
+      "team_name": "Detroit Lions",
+      "league_championships": 4,
+      "conference_championships": 4,
+      "division_championships": 6
+     }
+    },
+    {
+     "team_name": "Green Bay Packers",
+     "static": {
+      "team_name": "Green Bay Packers",
+      "city": "Green Bay",
+      "state": "Wisconsin",
+      "stadium": "Lambeau Field",
+      "established_year": 1919,
+      "colors": "Dark green, gold, white",
+      "mascot": null,
+      "website": "http://packers.com"
+     },
+     "personnel": {
+      "team_name": "Green Bay Packers",
+      "owner": "Green Bay Packers, Inc.",
+      "president": "Ed Policy",
+      "head_coach": "Matt LaFleur",
+      "general_manager": "Brian Gutekunst",
+      "extraction_date": "2026-12-01"
+     },
+     "championships": {
+      "team_name": "Green Bay Packers",
+      "league_championships": 13,
+      "conference_championships": 9,
+      "division_championships": 21
+     }
+    },
+    {
+     "team_name": "Minnesota Vikings",
+     "static": {
+      "team_name": "Minnesota Vikings",
+      "city": "Minneapolis",
+      "state": "Minnesota",
+      "stadium": "U.S. Bank Stadium",
+      "established_year": 1960,
+      "colors": "Purple, gold, white",
+      "mascot": "Viktor the Viking",
+      "website": "http://vikings.com"
+     },
+     "personnel": {
+      "team_name": "Minnesota Vikings",
+      "owner": "Zygi Wilf",
+      "president": "Mark Wilf",
+      "head_coach": "Kevin O'Connell",
+      "general_manager": "Nolan Teasley",
+      "extraction_date": "2026-12-01"
+     },
+     "championships": {
+      "team_name": "Minnesota Vikings",
+      "league_championships": 0,
+      "conference_championships": 4,
+      "division_championships": 21
+     }
+    },
+    {
+     "team_name": "Atlanta Falcons",
+     "static": {
+      "team_name": "Atlanta Falcons",
+      "city": "Atlanta",
+      "state": "Georgia",
+      "stadium": "Mercedes-Benz Stadium",
+      "established_year": 1965,
+      "colors": "Red, black, silver, white",
+      "mascot": "Freddie Falcon",
+      "website": "http://atlantafalcons.com"
+     },
+     "personnel": {
+      "team_name": "Atlanta Falcons",
+      "owner": "Arthur Blank",
+      "president": "Greg Beadles",
+      "head_coach": "Kevin Stefanski",
+      "general_manager": "Ian Cunningham",
+      "extraction_date": "2026-12-01"
+     },
+     "championships": {
+      "team_name": "Atlanta Falcons",
+      "league_championships": 0,
+      "conference_championships": 2,
+      "division_championships": 6
+     }
+    },
+    {
+     "team_name": "Carolina Panthers",
+     "static": {
+      "team_name": "Carolina Panthers",
+      "city": "Charlotte",
+      "state": "North Carolina",
+      "stadium": "Bank of America Stadium",
+      "established_year": 1993,
+      "colors": "Black, process blue, silver",
+      "mascot": "Sir Purr",
+      "website": "http://panthers.com"
+     },
+     "personnel": {
+      "team_name": "Carolina Panthers",
+      "owner": "David Tepper",
+      "president": "Kristi Coleman",
+      "head_coach": "Dave Canales",
+      "general_manager": "Dan Morgan",
+      "extraction_date": "2026-12-01"
+     },
+     "championships": {
+      "team_name": "Carolina Panthers",
+      "league_championships": 0,
+      "conference_championships": 2,
+      "division_championships": 7
+     }
+    },
+    {
+     "team_name": "New Orleans Saints",
+     "static": {
+      "team_name": "New Orleans Saints",
+      "city": "New Orleans",
+      "state": "Louisiana",
+      "stadium": "Caesars Superdome",
+      "established_year": 1966,
+      "colors": "Old gold, black, white",
+      "mascot": "Gumbo, Sir Saint",
+      "website": "http://neworleanssaints.com"
+     },
+     "personnel": {
+      "team_name": "New Orleans Saints",
+      "owner": "Gayle Benson",
+      "president": "Dennis Lauscha",
+      "head_coach": "Kellen Moore",
+      "general_manager": "Mickey Loomis",
+      "extraction_date": "2026-12-01"
+     },
+     "championships": {
+      "team_name": "New Orleans Saints",
+      "league_championships": 1,
+      "conference_championships": 1,
+      "division_championships": 9
+     }
+    },
+    {
+     "team_name": "Tampa Bay Buccaneers",
+     "static": {
+      "team_name": "Tampa Bay Buccaneers",
+      "city": "Tampa",
+      "state": "Florida",
+      "stadium": "Raymond James Stadium",
+      "established_year": 1974,
+      "colors": "Buccaneer red, pewter, orange, black",
+      "mascot": "Captain Fear",
+      "website": "http://buccaneers.com"
+     },
+     "personnel": {
+      "team_name": "Tampa Bay Buccaneers",
+      "owner": "Glazer family",
+      "president": "Darcie Glazer Kassewitz",
+      "head_coach": "Todd Bowles",
+      "general_manager": "Jason Licht",
+      "extraction_date": "2026-12-01"
+     },
+     "championships": {
+      "team_name": "Tampa Bay Buccaneers",
+      "league_championships": 2,
+      "conference_championships": 2,
+      "division_championships": 10
+     }
+    },
+    {
+     "team_name": "Arizona Cardinals",
+     "static": {
+      "team_name": "Arizona Cardinals",
+      "city": "Glendale",
+      "state": "Arizona",
+      "stadium": "State Farm Stadium",
+      "established_year": 1898,
+      "colors": "Cardinal red, white, black, grey",
+      "mascot": "Big Red",
+      "website": "http://azcardinals.com"
+     },
+     "personnel": {
+      "team_name": "Arizona Cardinals",
+      "owner": "Michael Bidwill",
+      "president": null,
+      "head_coach": "Mike LaFleur",
+      "general_manager": "Monti Ossenfort",
+      "extraction_date": "2026-12-01"
+     },
+     "championships": {
+      "team_name": "Arizona Cardinals",
+      "league_championships": 2,
+      "conference_championships": 1,
+      "division_championships": 7
+     }
+    },
+    {
+     "team_name": "Los Angeles Rams",
+     "static": {
+      "team_name": "Los Angeles Rams",
+      "city": "Inglewood",
+      "state": "California",
+      "stadium": "SoFi Stadium",
+      "established_year": 1936,
+      "colors": "Rams royal, sol, white, midnight",
+      "mascot": "Rampage",
+      "website": "http://therams.com"
+     },
+     "personnel": {
+      "team_name": "Los Angeles Rams",
+      "owner": "Stan Kroenke",
+      "president": "Kevin Demoff",
+      "head_coach": "Sean McVay",
+      "general_manager": "Les Snead",
+      "extraction_date": "2026-12-01"
+     },
+     "championships": {
+      "team_name": "Los Angeles Rams",
+      "league_championships": 4,
+      "conference_championships": 8,
+      "division_championships": 19
+     }
+    },
+    {
+     "team_name": "San Francisco 49ers",
+     "static": {
+      "team_name": "San Francisco 49ers",
+      "city": "Santa Clara",
+      "state": "California",
+      "stadium": "Levi's Stadium",
+      "established_year": 1944,
+      "colors": "Red, gold",
+      "mascot": "Sourdough Sam",
+      "website": "http://49ers.com"
+     },
+     "personnel": {
+      "team_name": "San Francisco 49ers",
+      "owner": "Jed York (Controlling)",
+      "president": "Al Guido",
+      "head_coach": "Kyle Shanahan",
+      "general_manager": "John Lynch",
+      "extraction_date": "2026-12-01"
+     },
+     "championships": {
+      "team_name": "San Francisco 49ers",
+      "league_championships": 5,
+      "conference_championships": 8,
+      "division_championships": 22
+     }
+    },
+    {
+     "team_name": "Seattle Seahawks",
+     "static": {
+      "team_name": "Seattle Seahawks",
+      "city": "Seattle",
+      "state": "Washington",
+      "stadium": "Lumen Field",
+      "established_year": 1974,
+      "colors": "College navy, action green, wolf grey",
+      "mascot": "Blitz, Boom, Taima the Hawk ( Augur buzzard )",
+      "website": "http://seahawks.com"
+     },
+     "personnel": {
+      "team_name": "Seattle Seahawks",
+      "owner": "Neeru Khosla",
+      "president": "Chuck Arnold",
+      "head_coach": "Mike Macdonald",
+      "general_manager": "John Schneider",
+      "extraction_date": "2026-12-01"
+     },
+     "championships": {
+      "team_name": "Seattle Seahawks",
+      "league_championships": 2,
+      "conference_championships": 4,
+      "division_championships": 12
+     }
+    }
+   ],
+   "log": []
+  }
+ ]
+}

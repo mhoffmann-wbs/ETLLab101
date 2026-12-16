@@ -29,3 +29,6 @@ __pycache__
 # Example notebook (kept out of the repo on purpose)
 notebook_example.ipynb
 .ipynb_checkpoints
+
+# Raw downloads of scripts/snapshot_wiki.py
+.cache
