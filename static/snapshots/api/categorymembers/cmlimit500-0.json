@@ -1,0 +1,352 @@
+{
+ "batchcomplete": true,
+ "query": {
+  "categorymembers": [
+   {
+    "pageid": 2102,
+    "ns": 0,
+    "title": "Arizona Cardinals"
+   },
+   {
+    "pageid": 2103,
+    "ns": 0,
+    "title": "Atlanta Falcons"
+   },
+   {
+    "pageid": 4293,
+    "ns": 0,
+    "title": "Baltimore Ravens"
+   },
+   {
+    "pageid": 4315,
+    "ns": 0,
+    "title": "Buffalo Bills"
+   },
+   {
+    "pageid": 6610,
+    "ns": 0,
+    "title": "Carolina Panthers"
+   },
+   {
+    "pageid": 6611,
+    "ns": 0,
+    "title": "Chicago Bears"
+   },
+   {
+    "pageid": 6612,
+    "ns": 0,
+    "title": "Cincinnati Bengals"
+   },
+   {
+    "pageid": 6576,
+    "ns": 0,
+    "title": "Cleveland Browns"
+   },
+   {
+    "pageid": 8121,
+    "ns": 0,
+    "title": "Dallas Cowboys"
+   },
+   {
+    "pageid": 8122,
+    "ns": 0,
+    "title": "Denver Broncos"
+   },
+   {
+    "pageid": 8577,
+    "ns": 0,
+    "title": "Detroit Lions"
+   },
+   {
+    "pageid": 12663,
+    "ns": 0,
+    "title": "Green Bay Packers"
+   },
+   {
+    "pageid": 13864,
+    "ns": 0,
+    "title": "Houston Texans"
+   },
+   {
+    "pageid": 15049,
+    "ns": 0,
+    "title": "Indianapolis Colts"
+   },
+   {
+    "pageid": 16156,
+    "ns": 0,
+    "title": "Jacksonville Jaguars"
+   },
+   {
+    "pageid": 20297793,
+    "ns": 0,
+    "title": "Kansas City Chiefs"
+   },
+   {
+    "pageid": 22312,
+    "ns": 0,
+    "title": "Las Vegas Raiders"
+   },
+   {
+    "pageid": 27170,
+    "ns": 0,
+    "title": "Los Angeles Chargers"
+   },
+   {
+    "pageid": 23408886,
+    "ns": 0,
+    "title": "Los Angeles Rams"
+   },
+   {
+    "pageid": 19190,
+    "ns": 0,
+    "title": "Miami Dolphins"
+   },
+   {
+    "pageid": 20134,
+    "ns": 0,
+    "title": "Minnesota Vikings"
+   },
+   {
+    "pageid": 21719,
+    "ns": 0,
+    "title": "New England Patriots"
+   },
+   {
+    "pageid": 21720,
+    "ns": 0,
+    "title": "New Orleans Saints"
+   },
+   {
+    "pageid": 21757,
+    "ns": 0,
+    "title": "New York Giants"
+   },
+   {
+    "pageid": 21721,
+    "ns": 0,
+    "title": "New York Jets"
+   },
+   {
+    "pageid": 23339,
+    "ns": 0,
+    "title": "Philadelphia Eagles"
+   },
+   {
+    "pageid": 23338,
+    "ns": 0,
+    "title": "Pittsburgh Steelers"
+   },
+   {
+    "pageid": 27169,
+    "ns": 0,
+    "title": "San Francisco 49ers"
+   },
+   {
+    "pageid": 28390,
+    "ns": 0,
+    "title": "Seattle Seahawks"
+   },
+   {
+    "pageid": 30837,
+    "ns": 0,
+    "title": "Tampa Bay Buccaneers"
+   },
+   {
+    "pageid": 30839,
+    "ns": 0,
+    "title": "Tennessee Titans"
+   },
+   {
+    "pageid": 33673,
+    "ns": 0,
+    "title": "Washington Commanders"
+   },
+   {
+    "pageid": 23116946,
+    "ns": 14,
+    "title": "Category:American Football League teams"
+   },
+   {
+    "pageid": 25857974,
+    "ns": 14,
+    "title": "Category:NFL history by team"
+   },
+   {
+    "pageid": 11021858,
+    "ns": 14,
+    "title": "Category:NFL teams seasons"
+   },
+   {
+    "pageid": 2046458,
+    "ns": 14,
+    "title": "Category:Defunct NFL teams"
+   },
+   {
+    "pageid": 35860232,
+    "ns": 14,
+    "title": "Category:NFL franchise relocations"
+   },
+   {
+    "pageid": 2182136,
+    "ns": 14,
+    "title": "Category:Arizona Cardinals"
+   },
+   {
+    "pageid": 3394143,
+    "ns": 14,
+    "title": "Category:Atlanta Falcons"
+   },
+   {
+    "pageid": 3394145,
+    "ns": 14,
+    "title": "Category:Baltimore Ravens"
+   },
+   {
+    "pageid": 3394148,
+    "ns": 14,
+    "title": "Category:Buffalo Bills"
+   },
+   {
+    "pageid": 3394160,
+    "ns": 14,
+    "title": "Category:Carolina Panthers"
+   },
+   {
+    "pageid": 3394164,
+    "ns": 14,
+    "title": "Category:Chicago Bears"
+   },
+   {
+    "pageid": 3394165,
+    "ns": 14,
+    "title": "Category:Cincinnati Bengals"
+   },
+   {
+    "pageid": 1880763,
+    "ns": 14,
+    "title": "Category:Cleveland Browns"
+   },
+   {
+    "pageid": 3394172,
+    "ns": 14,
+    "title": "Category:Dallas Cowboys"
+   },
+   {
+    "pageid": 3394175,
+    "ns": 14,
+    "title": "Category:Denver Broncos"
+   },
+   {
+    "pageid": 2857792,
+    "ns": 14,
+    "title": "Category:Detroit Lions"
+   },
+   {
+    "pageid": 3394183,
+    "ns": 14,
+    "title": "Category:Green Bay Packers"
+   },
+   {
+    "pageid": 3394188,
+    "ns": 14,
+    "title": "Category:Houston Texans"
+   },
+   {
+    "pageid": 3394191,
+    "ns": 14,
+    "title": "Category:Indianapolis Colts"
+   },
+   {
+    "pageid": 3394195,
+    "ns": 14,
+    "title": "Category:Jacksonville Jaguars"
+   },
+   {
+    "pageid": 3394142,
+    "ns": 14,
+    "title": "Category:Kansas City Chiefs"
+   },
+   {
+    "pageid": 53635343,
+    "ns": 14,
+    "title": "Category:Las Vegas Raiders"
+   },
+   {
+    "pageid": 3394087,
+    "ns": 14,
+    "title": "Category:Los Angeles Chargers"
+   },
+   {
+    "pageid": 15576534,
+    "ns": 14,
+    "title": "Category:Los Angeles Rams"
+   },
+   {
+    "pageid": 3394140,
+    "ns": 14,
+    "title": "Category:Miami Dolphins"
+   },
+   {
+    "pageid": 3394139,
+    "ns": 14,
+    "title": "Category:Minnesota Vikings"
+   },
+   {
+    "pageid": 3394135,
+    "ns": 14,
+    "title": "Category:New England Patriots"
+   },
+   {
+    "pageid": 3394126,
+    "ns": 14,
+    "title": "Category:New Orleans Saints"
+   },
+   {
+    "pageid": 3394123,
+    "ns": 14,
+    "title": "Category:New York Giants"
+   },
+   {
+    "pageid": 3394112,
+    "ns": 14,
+    "title": "Category:New York Jets"
+   },
+   {
+    "pageid": 3394098,
+    "ns": 14,
+    "title": "Category:Philadelphia Eagles"
+   },
+   {
+    "pageid": 3394094,
+    "ns": 14,
+    "title": "Category:Pittsburgh Steelers"
+   },
+   {
+    "pageid": 3394080,
+    "ns": 14,
+    "title": "Category:San Francisco 49ers"
+   },
+   {
+    "pageid": 3394076,
+    "ns": 14,
+    "title": "Category:Seattle Seahawks"
+   },
+   {
+    "pageid": 3394073,
+    "ns": 14,
+    "title": "Category:Tampa Bay Buccaneers"
+   },
+   {
+    "pageid": 3394065,
+    "ns": 14,
+    "title": "Category:Tennessee Titans"
+   },
+   {
+    "pageid": 69969490,
+    "ns": 14,
+    "title": "Category:Washington Commanders"
+   }
+  ]
+ }
+}

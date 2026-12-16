@@ -1,0 +1,61 @@
+{
+ "batchcomplete": true,
+ "continue": {
+  "cmcontinue": "subcat|443256045a464c3e04363a2a44504e011301dcc3dcc2dc09|3394123",
+  "continue": "-||"
+ },
+ "query": {
+  "categorymembers": [
+   {
+    "pageid": 3394191,
+    "ns": 14,
+    "title": "Category:Indianapolis Colts"
+   },
+   {
+    "pageid": 3394195,
+    "ns": 14,
+    "title": "Category:Jacksonville Jaguars"
+   },
+   {
+    "pageid": 3394142,
+    "ns": 14,
+    "title": "Category:Kansas City Chiefs"
+   },
+   {
+    "pageid": 53635343,
+    "ns": 14,
+    "title": "Category:Las Vegas Raiders"
+   },
+   {
+    "pageid": 3394087,
+    "ns": 14,
+    "title": "Category:Los Angeles Chargers"
+   },
+   {
+    "pageid": 15576534,
+    "ns": 14,
+    "title": "Category:Los Angeles Rams"
+   },
+   {
+    "pageid": 3394140,
+    "ns": 14,
+    "title": "Category:Miami Dolphins"
+   },
+   {
+    "pageid": 3394139,
+    "ns": 14,
+    "title": "Category:Minnesota Vikings"
+   },
+   {
+    "pageid": 3394135,
+    "ns": 14,
+    "title": "Category:New England Patriots"
+   },
+   {
+    "pageid": 3394126,
+    "ns": 14,
+    "title": "Category:New Orleans Saints"
+   }
+  ]
+ }
+}

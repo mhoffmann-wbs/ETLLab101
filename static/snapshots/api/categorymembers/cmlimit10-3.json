@@ -1,0 +1,61 @@
+{
+ "batchcomplete": true,
+ "continue": {
+  "cmcontinue": "subcat|2c5234342a4046042c3a40404e011101dcbfdc08|3394148",
+  "continue": "-||"
+ },
+ "query": {
+  "categorymembers": [
+   {
+    "pageid": 30839,
+    "ns": 0,
+    "title": "Tennessee Titans"
+   },
+   {
+    "pageid": 33673,
+    "ns": 0,
+    "title": "Washington Commanders"
+   },
+   {
+    "pageid": 23116946,
+    "ns": 14,
+    "title": "Category:American Football League teams"
+   },
+   {
+    "pageid": 25857974,
+    "ns": 14,
+    "title": "Category:NFL history by team"
+   },
+   {
+    "pageid": 11021858,
+    "ns": 14,
+    "title": "Category:NFL teams seasons"
+   },
+   {
+    "pageid": 2046458,
+    "ns": 14,
+    "title": "Category:Defunct NFL teams"
+   },
+   {
+    "pageid": 35860232,
+    "ns": 14,
+    "title": "Category:NFL franchise relocations"
+   },
+   {
+    "pageid": 2182136,
+    "ns": 14,
+    "title": "Category:Arizona Cardinals"
+   },
+   {
+    "pageid": 3394143,
+    "ns": 14,
+    "title": "Category:Atlanta Falcons"
+   },
+   {
+    "pageid": 3394145,
+    "ns": 14,
+    "title": "Category:Baltimore Ravens"
+   }
+  ]
+ }
+}

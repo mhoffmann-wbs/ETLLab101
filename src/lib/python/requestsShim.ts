@@ -11,7 +11,7 @@ import json as _json
 
 __version__ = '2.32.3'
 _DEFAULT_UA = 'python-requests/' + __version__
-_state = {'base': '', 'day': None, 'index': None, 'read': None}
+_state = {'base': '', 'day': None, 'index': None, 'api': None, 'read': None}
 _REASONS = {200: 'OK', 403: 'Forbidden', 404: 'Not Found', 429: 'Too Many Requests',
             500: 'Internal Server Error', 503: 'Service Unavailable'}
 
@@ -81,11 +81,97 @@ def request(method, url, params=None, headers=None, timeout=None, **kwargs):
     sent = {k.lower(): v for k, v in (headers or {}).items()}
     if sent.get('user-agent', _DEFAULT_UA).startswith('python-requests'):
         return Response(url, 403, 'Please set a user-agent and respect our robot policy.')
+    if '/w/api.php' in url:
+        return Response(url, 200, _json.dumps(_api(_api_params(url, params))))
     entry = _snapshot(url)
     if entry is None:
         return Response(url, 404, 'Not Found')
     status, text = _state['read'](_state['base'] + entry['file'])
     return Response(url, status, text)
+
+
+# The saved MediaWiki API: the same answers as src/lib/etl/sources/wikiApi.ts (wikiApi.test.ts checks it).
+_SUPPORTED = (' The saved API answers action=query with prop=revisions (titles, rvprop with content, '
+              'rvslots=main) or list=categorymembers (cmtitle=Category:NFL teams, cmlimit 10 or 500), '
+              'format=json, formatversion=2.')
+
+
+def _load_json(file):
+    status, text = _state['read'](_state['base'] + file)
+    if status != 200:
+        raise ConnectionError(f'Could not load {file} ({status})')
+    return _json.loads(text)
+
+
+def _api_index():
+    if _state.get('api') is None:
+        _state['api'] = _load_json('api/index.json')
+    return _state['api']
+
+
+def _unsupported(info):
+    return {'error': {'code': 'etllab101-unsupported', 'info': info + _SUPPORTED}}
+
+
+def _api_params(url, params):
+    from urllib.parse import parse_qsl
+    out = dict(parse_qsl(url.split('?', 1)[1])) if '?' in url else {}
+    for k, v in (params or {}).items():
+        out[k] = '|'.join(map(str, v)) if isinstance(v, (list, tuple)) else str(v)
+    return out
+
+
+def _api_revisions(index, p):
+    if 'content' not in p.get('rvprop', '').split('|') or p.get('rvslots') != 'main':
+        return _unsupported('This request needs rvprop=…|content and rvslots=main.')
+    titles = [t for t in p.get('titles', '').split('|') if t]
+    if not titles:
+        return _unsupported('No titles given.')
+    if len(titles) > 50:
+        return _unsupported('At most 50 titles per request.')
+    days = sorted(index['revisions'])
+    files = index['revisions'].get(_state['day']) or index['revisions'][days[-1]]
+    normalized, pages = [], []
+    for raw in titles:
+        title = raw.replace('_', ' ')
+        if title != raw:
+            normalized.append({'fromencoded': False, 'from': raw, 'to': title})
+        file = files.get(title)
+        if file is None:
+            pages.append({'ns': 0, 'title': title, 'missing': True})
+            continue
+        page = _load_json(file)
+        page['title'] = title   # today's title in the saved object; on that day it was this one
+        pages.append(page)
+    pages.sort(key=lambda page: page.get('pageid', float('inf')))
+    query = {'normalized': normalized, 'pages': pages} if normalized else {'pages': pages}
+    return {'batchcomplete': True, 'query': query}
+
+
+def _api_categorymembers(index, p):
+    members = index['categorymembers']
+    if p.get('cmtitle', '').replace('_', ' ') != members['cmtitle']:
+        return _unsupported(f"Only {members['cmtitle']} is saved.")
+    chain = members['chains'].get(p.get('cmlimit', '10'))
+    if chain is None:
+        return _unsupported('cmlimit must be 10 or 500.')
+    page = next((c for c in chain if c['cmcontinue'] == p.get('cmcontinue')), None)
+    if page is None:
+        return _unsupported('Unknown cmcontinue value: pass the one from the previous answer.')
+    return _load_json(page['file'])
+
+
+def _api(p):
+    if p.get('format') != 'json' or p.get('formatversion') != '2':
+        return _unsupported('Use format=json and formatversion=2.')
+    if p.get('action') != 'query':
+        return _unsupported('Only action=query is saved.')
+    index = _api_index()
+    if p.get('prop') == 'revisions' and 'list' not in p:
+        return _api_revisions(index, p)
+    if p.get('list') == 'categorymembers' and 'prop' not in p:
+        return _api_categorymembers(index, p)
+    return _unsupported('Only prop=revisions or list=categorymembers is saved.')
 
 
 def get(url, params=None, **kwargs):

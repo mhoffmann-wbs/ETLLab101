@@ -1,0 +1,61 @@
+{
+ "batchcomplete": true,
+ "continue": {
+  "cmcontinue": "page|50324444324e4e323204503a502a444e011401dcbddc09|30839",
+  "continue": "-||"
+ },
+ "query": {
+  "categorymembers": [
+   {
+    "pageid": 20134,
+    "ns": 0,
+    "title": "Minnesota Vikings"
+   },
+   {
+    "pageid": 21719,
+    "ns": 0,
+    "title": "New England Patriots"
+   },
+   {
+    "pageid": 21720,
+    "ns": 0,
+    "title": "New Orleans Saints"
+   },
+   {
+    "pageid": 21757,
+    "ns": 0,
+    "title": "New York Giants"
+   },
+   {
+    "pageid": 21721,
+    "ns": 0,
+    "title": "New York Jets"
+   },
+   {
+    "pageid": 23339,
+    "ns": 0,
+    "title": "Philadelphia Eagles"
+   },
+   {
+    "pageid": 23338,
+    "ns": 0,
+    "title": "Pittsburgh Steelers"
+   },
+   {
+    "pageid": 27169,
+    "ns": 0,
+    "title": "San Francisco 49ers"
+   },
+   {
+    "pageid": 28390,
+    "ns": 0,
+    "title": "Seattle Seahawks"
+   },
+   {
+    "pageid": 30837,
+    "ns": 0,
+    "title": "Tampa Bay Buccaneers"
+   }
+  ]
+ }
+}

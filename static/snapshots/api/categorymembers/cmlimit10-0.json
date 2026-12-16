@@ -1,0 +1,61 @@
+{
+ "batchcomplete": true,
+ "continue": {
+  "cmcontinue": "page|3032504c463a5004403a46444e011101dcbfdc08|8577",
+  "continue": "-||"
+ },
+ "query": {
+  "categorymembers": [
+   {
+    "pageid": 2102,
+    "ns": 0,
+    "title": "Arizona Cardinals"
+   },
+   {
+    "pageid": 2103,
+    "ns": 0,
+    "title": "Atlanta Falcons"
+   },
+   {
+    "pageid": 4293,
+    "ns": 0,
+    "title": "Baltimore Ravens"
+   },
+   {
+    "pageid": 4315,
+    "ns": 0,
+    "title": "Buffalo Bills"
+   },
+   {
+    "pageid": 6610,
+    "ns": 0,
+    "title": "Carolina Panthers"
+   },
+   {
+    "pageid": 6611,
+    "ns": 0,
+    "title": "Chicago Bears"
+   },
+   {
+    "pageid": 6612,
+    "ns": 0,
+    "title": "Cincinnati Bengals"
+   },
+   {
+    "pageid": 6576,
+    "ns": 0,
+    "title": "Cleveland Browns"
+   },
+   {
+    "pageid": 8121,
+    "ns": 0,
+    "title": "Dallas Cowboys"
+   },
+   {
+    "pageid": 8122,
+    "ns": 0,
+    "title": "Denver Broncos"
+   }
+  ]
+ }
+}

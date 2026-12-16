@@ -1,0 +1,19 @@
+{
+ "pageid": 33673,
+ "ns": 0,
+ "title": "Washington Commanders",
+ "revisions": [
+  {
+   "revid": 1108142262,
+   "parentid": 1108136342,
+   "timestamp": "2022-09-02T19:44:30Z",
+   "slots": {
+    "main": {
+     "contentmodel": "wikitext",
+     "contentformat": "text/x-wiki",
+     "content": "{{Infobox NFL team\n| name = Washington Commanders\n| current = 2022 Washington Commanders season\n| logo = Washington Commanders logo.svg\n| wordmark = WashingtonCommanders wordmark.svg\n| founded = {{Start date and age|1932|7|9}}\n| first_season = [[1932 Boston Braves (NFL) season|1932]]\n| city = [[FedExField]] ([[Landover, Maryland]])\n| misc = '''Headquartered''' in [[Ashburn, Virginia]]<!--({{coord|39.027|-77.444}})-->\n| uniform = [[File:Washington commanders uniforms.png|250px]]\n| colors = Burgundy, gold, white<!-- Please DO NOT add black or remove white from the list of team colors. They are official, per https://media.washington.1rmg.com/wp-content/uploads/2022/02/03143736/WASHINGTON_LOGO-GUIDE.pdf --><br />{{color box|#5A1414}} {{color box|#FFB612}} {{color box|#FFFFFF}}\n| coach = [[Ron Rivera]]\n| president = [[Jason Wright]]\n| general manager = [[Martin Mayhew]]\n| owner = [[Daniel Snyder]]\n| ceo = [[Tanya Snyder]]\n| nicknames =\n* The Burgundy and Gold\n* The 'Skins (as the Redskins)\n* [[The Hogs (American football)|The Hogs]] (1980s offensive line)\n| song = \"[[Hail to the Commanders]]\"\n| hist_yr = 2022\n| hist_misc = \n* Boston Braves ({{nfly|1932}})\n* Boston Redskins ({{nfly|1933|1936}})\n* Washington Redskins ({{nfly|1937|2019}})\n* Washington Football Team ({{nfly|2020|2021}})\n| NFL_start_yr = 1932\n| division_hist = \n* Eastern Division (1933–1949)\n* American Conference (1950–1952)\n* Eastern Conference (1953–1969)\n** Capitol Division (1967–1969)\n* '''[[National Football Conference]] (1970–present)'''\n** '''[[NFC East]] (1970–present)'''\n| no_league_champs = 5\n| no_sb_champs = 3\n| no_conf_champs = 5\n| no_div_champs = 15\n| league_champs = *'''[[List of NFL champions (1920–1969)|NFL championships]] (pre-1970 [[AFL–NFL merger]]) (2)'''<br />[[1937 NFL Championship Game|1937]], [[1942 NFL Championship Game|1942]]\n| sb_champs = {{nfly|1982}}&nbsp;([[Super Bowl XVII|XVII]]), {{nfly|1987}}&nbsp;([[Super Bowl XXII|XXII]]), {{nfly|1991}}&nbsp;([[Super Bowl XXVI|XXVI]])\n| conf_champs = \n* '''NFC:''' {{nfly|1972}}, {{nfly|1982}}, {{nfly|1983}}, {{nfly|1987}}, {{nfly|1991}}\n| div_champs = \n* '''NFL Eastern:''' {{nfly|1936}}, {{nfly|1937}}, {{nfly|1940}}, {{nfly|1942}}, {{nfly|1943}}, {{nfly|1945}}\n* '''NFC East:''' {{nfly|1972}}, {{nfly|1983}}, {{nfly|1984}}, {{nfly|1987}}, {{nfly|1991}}, {{nfly|1999}}, {{nfly|2012}}, {{nfly|2015}}, {{nfly|2020}}\n| playoff_appearances = \n* '''NFL:''' [[1936 NFL Championship Game|1936]], [[1937 NFL Championship Game|1937]], [[1940 NFL Championship Game|1940]], [[1942 NFL Championship Game|1942]], [[1943 NFL Championship Game|1943]], [[1945 NFL Championship Game|1945]], [[1971–72 NFL playoffs|1971]], [[1972–73 NFL playoffs|1972]], [[1973–74 NFL playoffs|1973]], [[1974–75 NFL playoffs|1974]], [[1976–77 NFL playoffs|1976]], [[1982–83 NFL playoffs|1982]], [[1983–84 NFL playoffs|1983]], [[1984–85 NFL playoffs|1984]], [[1986–87 NFL playoffs|1986]], [[1987–88 NFL playoffs|1987]], [[1990–91 NFL playoffs|1990]], [[1991–92 NFL playoffs|1991]], [[1992–93 NFL playoffs|1992]], [[1999–2000 NFL playoffs|1999]], [[2005–06 NFL playoffs|2005]], [[2007–08 NFL playoffs|2007]], [[2012–13 NFL playoffs|2012]], [[2015–16 NFL playoffs|2015]], [[2020–21 NFL playoffs|2020]]\n| no_playoff_appearances = 25\n| stadium_years = \n* [[Braves Field]] (1932)\n* [[Fenway Park]] (1933–1936)\n* [[Griffith Stadium]] (1937–1960)\n* [[Robert F. Kennedy Memorial Stadium]] (1961–1996)\n* '''[[FedExField]] (1997–present)'''\n}}"
+    }
+   }
+  }
+ ]
+}

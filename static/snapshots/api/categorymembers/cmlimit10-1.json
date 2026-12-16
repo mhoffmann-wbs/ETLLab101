@@ -1,0 +1,61 @@
+{
+ "batchcomplete": true,
+ "continue": {
+  "cmcontinue": "page|423a4444324e46502a04543a3e3a44364e011501dcbddc0a|20134",
+  "continue": "-||"
+ },
+ "query": {
+  "categorymembers": [
+   {
+    "pageid": 8577,
+    "ns": 0,
+    "title": "Detroit Lions"
+   },
+   {
+    "pageid": 12663,
+    "ns": 0,
+    "title": "Green Bay Packers"
+   },
+   {
+    "pageid": 13864,
+    "ns": 0,
+    "title": "Houston Texans"
+   },
+   {
+    "pageid": 15049,
+    "ns": 0,
+    "title": "Indianapolis Colts"
+   },
+   {
+    "pageid": 16156,
+    "ns": 0,
+    "title": "Jacksonville Jaguars"
+   },
+   {
+    "pageid": 20297793,
+    "ns": 0,
+    "title": "Kansas City Chiefs"
+   },
+   {
+    "pageid": 22312,
+    "ns": 0,
+    "title": "Las Vegas Raiders"
+   },
+   {
+    "pageid": 27170,
+    "ns": 0,
+    "title": "Los Angeles Chargers"
+   },
+   {
+    "pageid": 23408886,
+    "ns": 0,
+    "title": "Los Angeles Rams"
+   },
+   {
+    "pageid": 19190,
+    "ns": 0,
+    "title": "Miami Dolphins"
+   }
+  ]
+ }
+}

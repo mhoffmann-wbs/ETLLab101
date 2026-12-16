@@ -18,7 +18,7 @@ working example that the user moves elsewhere. Its fixed extraction functions ar
 `scripts/etl_reference.py`, the ground truth for the TS engine. Wikipedia content is used from saved snapshots (CC
 BY-SA, credited in the layout footer and in a comment in each file). The snapshots come from the Wayback Machine, not
 the Wikipedia API: the API renders old revisions with today's templates, which hides real label and markup drift.
-Snapshots are real data: don't edit them by hand. Synthetic failures (403, timeouts) belong in the `World`. The app is deployed as a static site to GitHub Pages.
+The API responses for chapter 2 (`scripts/snapshot_api.py`) are the stored wikitext of the exact revisions the HTML snapshots show, which the API returns unchanged. Snapshots are real data: don't edit them by hand. Synthetic failures (403, timeouts) belong in the `World`. The app is deployed as a static site to GitHub Pages.
 
 - `PLAN.md` holds the agreed decisions, the target architecture, the chapter list and the phased roadmap. **Check it
   for the current phase before starting work, and tick off items when they're done.** For any shared piece (shell,
@@ -48,6 +48,7 @@ Python (snapshots and fixtures only, never needed to build the app):
 python3 -m venv .venv && .venv/bin/pip install -r scripts/requirements.txt   # once
 .venv/bin/python scripts/snapshot_wiki.py [day …]   # historical pages → static/snapshots/ (raw cache in .cache/)
 .venv/bin/python scripts/gen_fixtures.py            # reference extractors on every snapshot → src/lib/etl/__fixtures__/python.json
+.venv/bin/python scripts/snapshot_api.py            # API wikitext per snapshot revision + Category:NFL teams → static/snapshots/…/api/
 ```
 
 CI (`.github/workflows/deploy.yml`, identical to the siblings') runs check, lint, test and build. On `main` it then
@@ -104,7 +105,10 @@ deploys `build/` to Pages.
   `snapshotPage(day, url)` (both files have it) inside `$effect`. The Explorer UI only
   renders traces and never re-implements stage logic.
 - **Python `requests` shim** (`python/requestsShim.ts`): in Pyodide, `requests` serves the snapshots of
-  `<PythonPanel day=…>` (default: latest), with 403 for the default User-Agent, like the real site. Tests run a snippet
+  `<PythonPanel day=…>` (default: latest), with 403 for the default User-Agent, like the real site. API URLs (`/w/api.php`) are answered from the saved API responses (`prop=revisions`
+  by title, that day's revision; `list=categorymembers` with `continue`); `etl/sources/wikiApi.ts` is the TS twin
+  for lessons (`wikiApi(day, params)` in `browser.ts` and `testing.ts`), and `wikiApi.test.ts` checks both answer the
+  same. Tests run a snippet
   the same way in `.venv` with `runSnippet(code, day)` from `python/testing.ts` (guard with `hasVenvPython()`), so a
   module test can pin what its Python panel prints.
 - **Theme**: CSS tokens in `src/app.css` (light/dark). Never use raw hex in components; text uses text tokens

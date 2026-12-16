@@ -8,6 +8,7 @@ import { createNodeEngine } from '#lib/sql/engines/node.ts';
 import type { Runnable } from '#lib/sql/types.ts';
 import type { RunContext } from './pipeline.ts';
 import { createWorld, type SnapshotIndex, type WorldEvent } from './sources/world.ts';
+import { apiResponse, type ApiIndex } from './sources/wikiApi.ts';
 
 export const snapshotIndex: SnapshotIndex = JSON.parse(
 	readFileSync('static/snapshots/index.json', 'utf8')
@@ -62,4 +63,15 @@ export async function nodeContext(
 		db: { exec: (sql) => engine.exec(sql), reset: () => engine.reset(datasetScript(dialect)) },
 		close: () => engine.close()
 	};
+}
+
+export const apiIndex: ApiIndex = JSON.parse(
+	readFileSync('static/snapshots/api/index.json', 'utf8')
+);
+
+/** The Node twin of browser.ts' wikiApi: the saved API answer, files read from disk. */
+export function wikiApi(day: string, params: Record<string, string>) {
+	const loadJson = (file: string) =>
+		Promise.resolve(JSON.parse(readFileSync(`static/snapshots/${file}`, 'utf8')) as unknown);
+	return apiResponse(apiIndex, loadJson, day, params);
 }

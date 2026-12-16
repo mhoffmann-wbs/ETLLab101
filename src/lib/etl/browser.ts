@@ -6,6 +6,7 @@ import { resetDatabase, runSql } from '#lib/sql/engines/client.ts';
 import type { DbName, Dialect } from '#lib/sql/types.ts';
 import type { RunContext } from './pipeline.ts';
 import { createWorld, type SnapshotIndex, type World, type WorldEvent } from './sources/world.ts';
+import { apiResponse, type ApiIndex } from './sources/wikiApi.ts';
 import type { Db } from './types.ts';
 
 function snapshotUrl(file: string): string {
@@ -61,4 +62,17 @@ export async function browserContext(
 		db: browserDb(dialect, db),
 		dialect
 	};
+}
+
+let apiIndex: Promise<ApiIndex> | null = null;
+
+/** The saved Wikipedia API answer for these parameters on a snapshot day (see sources/wikiApi.ts). */
+export async function wikiApi(
+	day: string,
+	params: Record<string, string>
+): Promise<Record<string, unknown>> {
+	apiIndex ??= loadText('api/index.json').then((text) => JSON.parse(text) as ApiIndex);
+	apiIndex.catch(() => (apiIndex = null));
+	const loadJson = async (file: string) => JSON.parse(await loadText(file)) as unknown;
+	return apiResponse(await apiIndex, loadJson, day, params);
 }

@@ -1,0 +1,61 @@
+{
+ "batchcomplete": true,
+ "continue": {
+  "cmcontinue": "subcat|3a44303a2a442a4846403a4e042e4640504e011601dcbadc08|3394191",
+  "continue": "-||"
+ },
+ "query": {
+  "categorymembers": [
+   {
+    "pageid": 3394148,
+    "ns": 14,
+    "title": "Category:Buffalo Bills"
+   },
+   {
+    "pageid": 3394160,
+    "ns": 14,
+    "title": "Category:Carolina Panthers"
+   },
+   {
+    "pageid": 3394164,
+    "ns": 14,
+    "title": "Category:Chicago Bears"
+   },
+   {
+    "pageid": 3394165,
+    "ns": 14,
+    "title": "Category:Cincinnati Bengals"
+   },
+   {
+    "pageid": 1880763,
+    "ns": 14,
+    "title": "Category:Cleveland Browns"
+   },
+   {
+    "pageid": 3394172,
+    "ns": 14,
+    "title": "Category:Dallas Cowboys"
+   },
+   {
+    "pageid": 3394175,
+    "ns": 14,
+    "title": "Category:Denver Broncos"
+   },
+   {
+    "pageid": 2857792,
+    "ns": 14,
+    "title": "Category:Detroit Lions"
+   },
+   {
+    "pageid": 3394183,
+    "ns": 14,
+    "title": "Category:Green Bay Packers"
+   },
+   {
+    "pageid": 3394188,
+    "ns": 14,
+    "title": "Category:Houston Texans"
+   }
+  ]
+ }
+}
