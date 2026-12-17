@@ -5,7 +5,7 @@ import { runTimeline, type DayResult } from '#lib/etl/pipeline.ts';
 import { nodeContext, snapshotIndex } from '#lib/etl/testing.ts';
 import type { PipelineConfig, StageId, TableName } from '#lib/etl/types.ts';
 import { stageOf } from './summary.ts';
-import { DAYS, getPreset, PRESETS } from './presets.ts';
+import { DAYS, DROP_AFTER, getPreset, PRESETS } from './presets.ts';
 
 const counts = (r: DayResult) =>
 	Object.fromEntries(Object.entries(r.tables).map(([t, s]) => [t, s.rows.length]));
@@ -35,6 +35,26 @@ describe.each(['postgres', 'sqlite'] as const)('presets on %s', (dialect) => {
 
 	async function timeline(config: PipelineConfig) {
 		return runTimeline(config, [...DAYS], await ready);
+	}
+
+	/** The preset's own World (its events), on a fresh engine of this dialect. */
+	async function timelineIn(id: string, change: (c: PipelineConfig) => void = () => {}) {
+		const preset = getPreset(id)!;
+		const config = cloneConfig(preset.config);
+		change(config);
+		const ctx = await nodeContext(dialect, preset.events);
+		try {
+			return await runTimeline(config, [...DAYS], ctx);
+		} finally {
+			await ctx.close();
+		}
+	}
+
+	/** One team's value in a table on that day (the first row, in id order). */
+	function teamValues(r: DayResult, table: TableName, team: string, name: string) {
+		const id = column(r, 'teams', 'team_id')[column(r, 'teams', 'team_name').indexOf(team)];
+		const ids = column(r, table, 'team_id');
+		return column(r, table, name).filter((_, i) => ids[i] === id);
 	}
 
 	it('today: only 2026 loads; before, Extract stops at "table not found" and nothing crashes', async () => {
@@ -104,5 +124,160 @@ describe.each(['postgres', 'sqlite'] as const)('presets on %s', (dialect) => {
 		const fixed = (await timeline(config))[4];
 		expect(stage(fixed, 'validate').log).toHaveLength(0);
 		expect(counts(fixed).championships).toBe(32);
+	}, 60_000);
+
+	it('markup drift: no infobox on 2019 and 2020, NULLs loaded with 32 coach warnings; by text fixes it', async () => {
+		const runs = await timeline(getPreset('markup-drift')!.config);
+		for (const r of runs.map((r) => r).slice(0, 2)) {
+			expect(codes(r, 'extract').filter((c) => c === 'infobox-not-found')).toHaveLength(32);
+			expect(counts(r).teams).toBe(32);
+			expect(counts(r).championships).toBe(0);
+			expect(codes(r, 'validate').filter((c) => c === 'rule-has_head_coach')).toHaveLength(32);
+			expect(stage(r, 'load').status).toBe('ok');
+			for (const name of ['stadium'])
+				expect(column(r, 'teams', name).every((v) => v === null)).toBe(true);
+			for (const name of ['owner', 'head_coach']) {
+				expect(column(r, 'personnel', name).every((v) => v === null)).toBe(true);
+			}
+		}
+		expect(codes(runs[2], 'extract')).not.toContain('infobox-not-found');
+
+		const config = cloneConfig(getPreset('markup-drift')!.config);
+		config.extract.infoboxFinder = 'text';
+		const fixed = await timeline(config);
+		for (const r of fixed) expect(codes(r, 'extract')).not.toContain('infobox-not-found');
+		expect(column(fixed[0], 'personnel', 'head_coach').filter((v) => v === null)).toHaveLength(0);
+		expect(counts(fixed[0]).championships).toBeGreaterThan(0);
+	}, 60_000);
+
+	it('label drift: colors and owner NULL until 2024 without a warning; 32 new personnel rows on 2026', async () => {
+		const runs = await timeline(getPreset('label-drift')!.config);
+		for (const r of runs.slice(0, 4)) {
+			expect(column(r, 'teams', 'colors').every((v) => v === null)).toBe(true);
+			expect(column(r, 'personnel', 'owner').every((v) => v === null)).toBe(true);
+			const ruleCodes = codes(r, 'validate');
+			expect(ruleCodes.some((c) => /owner|colors/.test(c))).toBe(false);
+			expect(stage(r, 'extract').status).toBe('ok');
+			const teams = stage(r, 'extract').detail as { teams: { unknownLabels: string[] }[] };
+			const unknown = new Set(teams.teams.flatMap((t) => t.unknownLabels));
+			expect(unknown.has('Team colors') && unknown.has('Owner(s)')).toBe(true);
+		}
+		expect(column(runs[4], 'teams', 'colors').some((v) => v === null)).toBe(false);
+		expect(counts(runs[4]).personnel - counts(runs[3]).personnel).toBe(32);
+
+		const config = cloneConfig(getPreset('label-drift')!.config);
+		config.extract.labels = structuredClone(getPreset('rename')!.config.extract.labels);
+		const fixed = await timeline(config);
+		expect(column(fixed[0], 'teams', 'colors').some((v) => v === null)).toBe(false);
+		expect(column(fixed[0], 'personnel', 'owner').some((v) => v === null)).toBe(false);
+	}, 60_000);
+
+	it('the silent zero: 0 league titles for all 32 teams until 2024, no warning; NULL → quarantined; "(6)" fixes', async () => {
+		const runs = await timeline(getPreset('silent-zero')!.config);
+		for (const r of runs.slice(0, 4)) {
+			const league = column(r, 'championships', 'league_championships');
+			expect(league).toHaveLength(32);
+			expect(league.every((v) => v === 0)).toBe(true);
+			expect(codes(r, 'validate')).not.toContain('rule-championship_range');
+		}
+		expect(
+			teamValues(runs[4], 'championships', 'New England Patriots', 'league_championships')
+		).toEqual([6]);
+
+		const nulls = await timeline(
+			(() => {
+				const c = cloneConfig(getPreset('silent-zero')!.config);
+				c.extract.missingAsZero = false;
+				return c;
+			})()
+		);
+		for (const r of nulls.slice(0, 4)) {
+			expect(codes(r, 'validate')).toContain('rule-championship_range');
+			expect(counts(r).championships).toBe(0);
+		}
+		expect(counts(nulls[4]).championships).toBeGreaterThan(0);
+
+		const config = cloneConfig(getPreset('silent-zero')!.config);
+		config.extract.championshipPattern = 'colon-or-parens';
+		const fixed = await timeline(config);
+		expect(
+			teamValues(fixed[0], 'championships', 'New England Patriots', 'league_championships')
+		).toEqual([6]);
+	}, 60_000);
+
+	it('the rename: keyed by name, teams grows 32 → 34 → 35 and keeps the three old names; by franchise 32', async () => {
+		const runs = await timeline(getPreset('rename')!.config);
+		expect(runs.map((r) => counts(r).teams)).toEqual([32, 34, 35, 35, 35]);
+		const names = column(runs[4], 'teams', 'team_name');
+		for (const old of ['Oakland Raiders', 'Washington Redskins', 'Washington Football Team']) {
+			expect(names).toContain(old);
+		}
+
+		const config = cloneConfig(getPreset('rename')!.config);
+		config.load.keyBy = 'franchise';
+		expect((await timeline(config)).map((r) => counts(r).teams)).toEqual([32, 32, 32, 32, 32]);
+	}, 60_000);
+
+	it('coach carousel: latest keeps 32 rows and only Vrabel; changes 121 with three Patriots coaches; append 160', async () => {
+		const coaches = (r: DayResult) =>
+			teamValues(r, 'personnel', 'New England Patriots', 'head_coach');
+		const runs = await timeline(getPreset('coach-carousel')!.config);
+		for (const r of runs) expect(counts(r).personnel).toBe(32);
+		expect(coaches(runs[4])).toEqual(['Mike Vrabel']);
+		expect(coaches(runs[2])).toEqual(['Bill Belichick']);
+		expect(coaches(runs[3])).toEqual(['Jerod Mayo']);
+
+		const config = cloneConfig(getPreset('coach-carousel')!.config);
+		config.load.personnel = 'changes';
+		const changes = (await timeline(config))[4];
+		expect(counts(changes).personnel).toBe(121);
+		expect(coaches(changes)).toEqual(['Bill Belichick', 'Jerod Mayo', 'Mike Vrabel']);
+		config.load.personnel = 'append';
+		expect(counts((await timeline(config))[4]).personnel).toBe(160);
+	}, 60_000);
+
+	it('run it twice: append fails and rolls back from day 2, frozen at 2019; upsert loads; replace renumbers', async () => {
+		const runs = await timeline(getPreset('run-twice')!.config);
+		expect(stage(runs[0], 'load').status).toBe('ok');
+		for (const r of runs.slice(1)) {
+			expect(stage(r, 'load').status).toBe('error');
+			expect(codes(r, 'load')).toEqual(['statement-failed', 'rolled-back']);
+			expect(r.tables).toEqual(runs[0].tables);
+		}
+		expect(teamValues(runs[4], 'personnel', 'New England Patriots', 'head_coach')).toEqual([
+			'Bill Belichick'
+		]);
+
+		const config = cloneConfig(getPreset('run-twice')!.config);
+		config.load.strategy = 'upsert';
+		for (const r of await timeline(config)) expect(stage(r, 'load').status).toBe('ok');
+		config.load.strategy = 'replace';
+		const ids = column((await timeline(config))[4], 'teams', 'team_id').map(Number);
+		expect([Math.min(...ids), Math.max(...ids)]).toEqual([129, 160]);
+	}, 60_000);
+
+	it('partial failure: the drop after 82 of 124 leaves 2026 teams, AFC-only personnel, 2024 championships', async () => {
+		const runs = await timelineIn('partial-failure');
+		const [day2024, last] = [runs[3], runs[4]];
+		const load = stageOf(last, 'load')!;
+		expect(load.detail!.statements.filter((s) => s.table)).toHaveLength(124);
+		expect(load.detail!.statements.filter((s) => s.ran && s.ok)).toHaveLength(DROP_AFTER);
+		expect(codes(last, 'load')).toEqual(['db-dropped', 'partial-load']);
+		const ran = load.detail!.statements.filter((s) => s.ran);
+		const personnelTeams = ran.filter((s) => s.table === 'personnel').map((s) => s.team!);
+		expect(personnelTeams).toHaveLength(16);
+		const conference = (team: string) => teamValues(last, 'conferences', team, 'conference')[0];
+		expect(personnelTeams.every((t) => conference(t) === 'AFC')).toBe(true);
+		expect(ran.some((s) => s.table === 'championships')).toBe(false);
+		expect(last.tables.championships).toEqual(day2024.tables.championships);
+		expect(column(last, 'teams', 'city').every((v) => v !== null)).toBe(true);
+		expect(teamValues(last, 'personnel', 'New England Patriots', 'head_coach').at(-1)).toBe(
+			'Mike Vrabel'
+		);
+
+		const tx = await timelineIn('partial-failure', (c) => (c.load.transaction = true));
+		expect(codes(tx[4], 'load')).toEqual(['db-dropped', 'rolled-back']);
+		expect(tx[4].tables).toEqual(tx[3].tables);
+		expect(column(tx[4], 'teams', 'city').every((v) => v === null)).toBe(true);
 	}, 60_000);
 });

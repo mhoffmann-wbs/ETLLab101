@@ -3,7 +3,7 @@
 	import SqlPanel from '#lib/editor/SqlPanel.svelte';
 	import Canvas from '#lib/explorer/Canvas.svelte';
 	import Inspector from '#lib/explorer/Inspector.svelte';
-	import { PRESETS } from '#lib/explorer/presets.ts';
+	import { presetGroups, PRESETS } from '#lib/explorer/presets.ts';
 	import { ExplorerSession } from '#lib/explorer/session.svelte.ts';
 	import { text } from '#lib/explorer/text.ts';
 	import Timeline from '#lib/explorer/Timeline.svelte';
@@ -48,13 +48,19 @@ ORDER BY t.team_name;`;
 
 	<section class="card scenario" aria-label={L.scenario}>
 		<div class="pick">
-			<SegmentedControl
-				label={L.scenario}
-				options={PRESETS.map((p) => ({ value: p.id, label: p.title[lang] }))}
-				bind:value={
-					() => session.preset.id, (id) => session.applyPreset(PRESETS.find((p) => p.id === id)!)
-				}
-			/>
+			<h2 class="pick-title">{L.scenario}</h2>
+			{#each presetGroups as group (group)}
+				<SegmentedControl
+					label={L.nodes[group].label}
+					options={PRESETS.filter((p) => p.group === group).map((p) => ({
+						value: p.id,
+						label: p.title[lang]
+					}))}
+					bind:value={
+						() => session.preset.id, (id) => session.applyPreset(PRESETS.find((p) => p.id === id)!)
+					}
+				/>
+			{/each}
 			{#if session.edited}<span class="edited">{L.edited}</span>{/if}
 		</div>
 		<div class="story">
@@ -129,7 +135,15 @@ ORDER BY t.team_name;`;
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		gap: 0.5rem 1rem;
+		gap: 0.5rem 1.25rem;
+	}
+	.pick-title {
+		flex-basis: 100%;
+		margin: 0;
+		font-size: 0.75rem;
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+		color: var(--ink-2);
 	}
 	.edited {
 		font-size: 0.8rem;

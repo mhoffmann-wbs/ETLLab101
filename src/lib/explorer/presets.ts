@@ -1,7 +1,7 @@
 // Scenarios for the Explorer: a pipeline config, the World it runs in, the piece to look at first and
 // what to notice. Every claim in `notice` is checked on both SQL engines in presets.test.ts.
 
-import { cloneConfig, NOTEBOOK } from '#lib/etl/config.ts';
+import { cloneConfig, LABELS_TODAY, NOTEBOOK, ROBUST } from '#lib/etl/config.ts';
 import type { WorldEvent } from '#lib/etl/sources/world.ts';
 import type { PipelineConfig } from '#lib/etl/types.ts';
 import type { Lang } from '#lib/i18n/langs.ts';
@@ -10,8 +10,13 @@ import type { NodeId } from './layout.ts';
 /** The snapshot days, in order (presets.test.ts checks them against static/snapshots/index.json). */
 export const DAYS = ['2019-09-01', '2020-09-15', '2022-09-01', '2024-09-01', '2026-12-01'] as const;
 
+/** The stage where a preset's lesson sits: the picker groups the presets by it. */
+export type PresetGroup = 'fetch' | 'extract' | 'load';
+export const presetGroups: PresetGroup[] = ['fetch', 'extract', 'load'];
+
 export interface Preset {
 	id: string;
+	group: PresetGroup;
 	config: PipelineConfig;
 	events: WorldEvent[];
 	/** The node the inspector opens on. */
@@ -21,15 +26,25 @@ export interface Preset {
 	tryThis: Record<Lang, string>;
 }
 
-function variant(change: (c: PipelineConfig) => void): PipelineConfig {
-	const config = cloneConfig(NOTEBOOK);
+function variant(
+	change: (c: PipelineConfig) => void,
+	base: PipelineConfig = NOTEBOOK
+): PipelineConfig {
+	const config = cloneConfig(base);
 	change(config);
 	return config;
 }
 
+/** The pipeline that loads every day (ROBUST) with one thing changed: one lesson per preset. */
+const robust = (change: (c: PipelineConfig) => void) => variant(change, ROBUST);
+
+/** Where the partial-failure preset's connection drops on the last day (of 124 load statements). */
+export const DROP_AFTER = 82;
+
 export const PRESETS: Preset[] = [
 	{
 		id: 'today',
+		group: 'extract',
 		config: cloneConfig(NOTEBOOK),
 		events: [],
 		focus: 'extract',
@@ -45,6 +60,7 @@ export const PRESETS: Preset[] = [
 	},
 	{
 		id: 'wall-403',
+		group: 'fetch',
 		config: variant((c) => (c.http.userAgent = false)),
 		events: [],
 		focus: 'fetch',
@@ -60,6 +76,7 @@ export const PRESETS: Preset[] = [
 	},
 	{
 		id: 'glued-62001',
+		group: 'extract',
 		config: variant((c) => (c.extract.textMode = 'glued')),
 		events: [],
 		focus: 'validate',
@@ -71,6 +88,121 @@ export const PRESETS: Preset[] = [
 		tryThis: {
 			en: 'In Validate, set the championship range rule to quarantine: those 10 rows stay out of championships (22 instead of 32). Then fix the cause in Extract with spaced text.',
 			de: 'Stell in Validate die Regel für den Meisterschaftsbereich auf Quarantäne: Diese 10 Zeilen bleiben aus championships draußen (22 statt 32). Behebe dann in Extract die Ursache mit Text mit Leerzeichen.'
+		}
+	},
+	{
+		id: 'markup-drift',
+		group: 'extract',
+		config: robust((c) => (c.extract.infoboxFinder = 'class')),
+		events: [],
+		focus: 'extract',
+		title: { en: 'Markup drift', de: 'Markup-Drift' },
+		notice: {
+			en: 'This pipeline finds the teams table by its header names, so every day loads 32 teams. It finds each team’s infobox by the CSS class infobox-header, which the pages of 2019 and 2020 don’t use yet. On those two days Extract finds no infobox for any team: every stadium, owner and head coach is NULL, and championships stays empty. Validate warns about 32 missing head coaches, and the rows are loaded anyway.',
+			de: 'Diese Pipeline findet die Teamtabelle über die Spaltennamen, also lädt jeder Tag 32 Teams. Die Infobox jedes Teams findet sie über die CSS-Klasse infobox-header, die die Seiten von 2019 und 2020 noch nicht verwenden. An diesen beiden Tagen findet Extract für kein Team eine Infobox: Jedes Stadion, jeder Eigentümer und jeder Head Coach ist NULL, und championships bleibt leer. Validate warnt vor 32 fehlenden Head Coaches, und die Zeilen werden trotzdem geladen.'
+		},
+		tryThis: {
+			en: 'Open Extract and find the infobox by its text instead of its class. Run all days again: 2019 and 2020 now have owners, coaches and championships.',
+			de: 'Öffne Extract und finde die Infobox über ihren Text statt über ihre Klasse. Lass alle Tage noch einmal laufen: 2019 und 2020 haben jetzt Eigentümer, Coaches und Meisterschaften.'
+		}
+	},
+	{
+		id: 'label-drift',
+		group: 'extract',
+		config: robust((c) => (c.extract.labels = structuredClone(LABELS_TODAY))),
+		events: [],
+		focus: 'extract',
+		title: { en: 'Label drift', de: 'Label-Drift' },
+		notice: {
+			en: 'The extractor knows only the labels today’s pages use. Until 2024 the infobox said “Team colors” and “Owner(s)”, so colors and owner stay NULL for all 32 teams on the first four days. No step fails and no rule warns: Extract only lists the two labels as unknown. On 2026-12-01 every owner suddenly has a value, and personnel gets a new row for all 32 teams.',
+			de: 'Der Extraktor kennt nur die Labels der heutigen Seiten. Bis 2024 stand in der Infobox „Team colors“ und „Owner(s)“, also bleiben colors und owner an den ersten vier Tagen für alle 32 Teams NULL. Kein Schritt scheitert und keine Regel warnt: Extract führt die beiden Labels nur als unbekannt auf. Am 2026-12-01 hat plötzlich jeder Eigentümer einen Wert, und personnel bekommt für alle 32 Teams eine neue Zeile.'
+		},
+		tryThis: {
+			en: 'In Extract, accept every label used since 2019 instead of today’s only. Run all days: colors and owner are filled from the first day on.',
+			de: 'Lass in Extract alle Labels seit 2019 zu statt nur die heutigen. Lass alle Tage laufen: colors und owner sind ab dem ersten Tag gefüllt.'
+		}
+	},
+	{
+		id: 'silent-zero',
+		group: 'extract',
+		config: robust((c) => {
+			c.extract.championshipPattern = 'colon';
+			c.extract.missingAsZero = true;
+		}),
+		events: [],
+		focus: 'championships',
+		title: { en: 'The silent zero', de: 'Die stille Null' },
+		notice: {
+			en: 'Until 2024 the infobox writes “League championships (6)”, and this extractor only reads “League championships: 6”. A count it cannot read becomes 0, so on the first four days all 32 teams have 0 league championships. Zero is a valid count: no rule warns, and the tables look fine.',
+			de: 'Bis 2024 steht in der Infobox „League championships (6)“, und dieser Extraktor liest nur „League championships: 6“. Eine Zahl, die er nicht lesen kann, wird zu 0, also haben an den ersten vier Tagen alle 32 Teams 0 Meisterschaften. Null ist eine gültige Zahl: Keine Regel warnt, und die Tabellen sehen gut aus.'
+		},
+		tryThis: {
+			en: 'In Extract, let a missing count stay NULL instead of 0: now the range rule catches every row, and quarantine keeps championships empty until 2026. Then accept the “(6)” form too.',
+			de: 'Lass in Extract eine fehlende Zahl NULL bleiben statt 0: Jetzt fängt die Bereichsregel jede Zeile ab, und die Quarantäne hält championships bis 2026 leer. Lass dann auch die Form „(6)“ zu.'
+		}
+	},
+	{
+		id: 'rename',
+		group: 'load',
+		config: robust((c) => (c.load.keyBy = 'name')),
+		events: [],
+		focus: 'teams',
+		title: { en: 'The rename', de: 'Die Umbenennung' },
+		notice: {
+			en: 'The load identifies a team by its name. When the Oakland Raiders become the Las Vegas Raiders (2020) and Washington changes its name twice (2020 and 2022), the load sees new teams: teams grows from 32 to 35 rows, and the three old names keep their last data forever.',
+			de: 'Das Laden erkennt ein Team an seinem Namen. Wenn aus den Oakland Raiders die Las Vegas Raiders werden (2020) und Washington zweimal den Namen wechselt (2020 und 2022), sieht das Laden neue Teams: teams wächst von 32 auf 35 Zeilen, und die drei alten Namen behalten für immer ihre letzten Daten.'
+		},
+		tryThis: {
+			en: 'In Load, identify teams by franchise: a rename updates the name of the row that is already there, and teams stays at 32.',
+			de: 'Erkenne Teams in Load am Franchise: Eine Umbenennung ändert den Namen der Zeile, die schon da ist, und teams bleibt bei 32.'
+		}
+	},
+	{
+		id: 'coach-carousel',
+		group: 'load',
+		config: robust((c) => (c.load.personnel = 'latest')),
+		events: [],
+		focus: 'personnel',
+		title: { en: 'Coach carousel', de: 'Trainerkarussell' },
+		notice: {
+			en: 'Personnel keeps only the latest row per team, so it always has 32 rows. On 2026-12-01 the Patriots’ head coach is Mike Vrabel, and nothing says that it was Bill Belichick until 2022 and Jerod Mayo in 2024: each run overwrote the history.',
+			de: 'Personnel behält pro Team nur die neueste Zeile, hat also immer 32 Zeilen. Am 2026-12-01 ist Mike Vrabel Head Coach der Patriots, und nichts verrät, dass es bis 2022 Bill Belichick war und 2024 Jerod Mayo: Jeder Lauf hat die Geschichte überschrieben.'
+		},
+		tryThis: {
+			en: 'In Load, write a personnel row only when something changed: 121 rows on the last day, three of them for the Patriots (Belichick, Mayo, Vrabel). A row on every run gives 160 rows, mostly repeats.',
+			de: 'Schreib in Load nur dann eine Personnel-Zeile, wenn sich etwas geändert hat: 121 Zeilen am letzten Tag, drei davon für die Patriots (Belichick, Mayo, Vrabel). Eine Zeile bei jedem Lauf ergibt 160 Zeilen, meist Wiederholungen.'
+		}
+	},
+	{
+		id: 'run-twice',
+		group: 'load',
+		config: robust((c) => (c.load.strategy = 'append')),
+		events: [],
+		focus: 'load',
+		title: { en: 'Run it twice', de: 'Zweimal laufen lassen' },
+		notice: {
+			en: 'The load only inserts. The first run fills the empty tables. From the second run on, the first insert hits a team name that is already there (it must be unique), and the transaction rolls the whole day back. Load fails every day, and the tables stay frozen at 2019-09-01: in 2026 the Patriots’ coach is still Bill Belichick.',
+			de: 'Das Laden fügt nur ein. Der erste Lauf füllt die leeren Tabellen. Ab dem zweiten Lauf trifft das erste INSERT auf einen Teamnamen, den es schon gibt (er muss eindeutig sein), und die Transaktion rollt den ganzen Tag zurück. Load scheitert jeden Tag, und die Tabellen bleiben auf dem Stand vom 2019-09-01: 2026 ist Bill Belichick noch immer Coach der Patriots.'
+		},
+		tryThis: {
+			en: 'In Load, switch to upsert: a team that is already there gets updated, so running again is safe. Replace works too, but every run deletes the rows and gives each team a new team_id (129 to 160 on the last day).',
+			de: 'Stell Load auf Upsert: Ein Team, das schon da ist, wird aktualisiert, also schadet ein weiterer Lauf nicht. Replace geht auch, aber jeder Lauf löscht die Zeilen und gibt jedem Team eine neue team_id (129 bis 160 am letzten Tag).'
+		}
+	},
+	{
+		id: 'partial-failure',
+		group: 'load',
+		config: robust((c) => (c.load.transaction = false)),
+		events: [{ kind: 'db-drop', day: DAYS[4], afterStatements: DROP_AFTER }],
+		focus: 'load',
+		title: { en: 'Partial failure', de: 'Halb geladen' },
+		notice: {
+			en: 'On 2026-12-01 the database connection drops after 82 of 124 statements, and the load runs without a transaction. Teams and conferences are written, personnel only for the 16 AFC teams, championships not at all: the tables now mix 2026 and 2024, and nothing in them shows where the line is.',
+			de: 'Am 2026-12-01 bricht die Datenbankverbindung nach 82 von 124 Anweisungen ab, und das Laden läuft ohne Transaktion. Teams und Conferences sind geschrieben, personnel nur für die 16 AFC-Teams, championships gar nicht: Die Tabellen mischen jetzt 2026 und 2024, und nichts darin zeigt, wo die Grenze verläuft.'
+		},
+		tryThis: {
+			en: 'In Load, wrap the load in a transaction: the drop rolls the whole day back, and every table still shows 2024 in one piece. The 2026 data is still missing, but a rerun can load all of it.',
+			de: 'Pack das Laden in Load in eine Transaktion: Der Abbruch rollt den ganzen Tag zurück, und jede Tabelle zeigt weiterhin 2024 aus einem Guss. Die Daten von 2026 fehlen noch, aber ein neuer Lauf kann sie vollständig laden.'
 		}
 	}
 ];
