@@ -21,8 +21,13 @@ export const LINKS: Record<NodeId, string[]> = {
 		'cleaning/renames',
 		'shaping'
 	],
-	validate: ['quality'],
-	quarantine: ['quality'],
+	validate: [
+		'quality/rules',
+		'quality/quarantine',
+		'quality/schema-drift',
+		'quality/reconciliation'
+	],
+	quarantine: ['quality/quarantine', 'quality/rules'],
 	load: [
 		'load/load-order',
 		'load/upsert',
@@ -30,7 +35,7 @@ export const LINKS: Record<NodeId, string[]> = {
 		'load/transactions',
 		'pipelines/idempotency'
 	],
-	teams: TABLES,
+	teams: [...TABLES, 'quality/reconciliation'],
 	conferences: TABLES,
 	personnel: [...TABLES, 'load/history'],
 	championships: TABLES

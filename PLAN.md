@@ -222,7 +222,17 @@ head coaches change every day (Patriots: Belichick → Mayo → Vrabel). One cap
 
 ### Phase 8 – Chapters 6–7 & polish
 
-- [ ] Quality and operations modules
+- [x] Chapter 6 complete (2026-12-17), every fact pinned (both engines where SQL runs, pandas via `runSnippet`):
+      `rules` (six runs of the reference with one setting changed, five checks on the rows before the load: count,
+      not null, allowed values, range, aggregate; row checks pass on 0 rows, only the aggregate sees the silent
+      zero; the stadium warning on all 32 teams until 2024), `quarantine` (the glued run of 2026 over empty tables
+      or 2024: warn loads 62001, quarantine leaves 22 rows or keeps 2024 values with the Seahawks out of date, stop
+      loses the day; dead-letter list and a replay), `schema-drift` (fingerprint of the source: caption, headers,
+      infobox class, labels, over the four steps; NULL profile of the reference's output with a threshold),
+      `reconciliation` (reference / keyed by name / names not cleaned over five days: pages, teams and
+      championships against the source, extra and missing keys, SQL anti-join on the lessons db, pandas outer merge
+      with `indicator`). Explorer links: validate and quarantine → the four modules, teams → reconciliation
+- [ ] Chapter 7 (operations modules)
 - [ ] Each chapter's own `ChapterArt` (replace the `BORROWED` map)
 - [ ] Full a11y audit (light/dark, EN/DE, W=500), deploy
 
@@ -232,6 +242,16 @@ head coaches change every day (Patriots: Belichick → Mayo → Vrabel). One cap
   (every fix at once, with its own story); synthetic 429/timeout presets (retries and backoff, the hang
   without a timeout); a 404 preset (table found by header names, columns read by position: 2019–2022 fetch team
   pages that do not exist); B in A/B compare with its own settings instead of a setup.
+
+- `quality/rules`: the aggregate check as an engine rule (the Explorer's silent-zero preset would then warn; its
+  story and pins change); a "no count goes down since the last run" rule; checks written as SQL that return the
+  failing rows (dbt-style tests).
+- `quality/quarantine`: the dead-letter list as a table in the database; quarantining a `teams` row (its children
+  follow) with a real failing rule.
+- `quality/schema-drift`: per field, which label filled it on each day (Team colors → Colors); a drift alarm that
+  stops the run in the Explorer.
+- `quality/reconciliation`: a day where the count balances by chance (one missing, one extra) and only the keys
+  tell; reconciling `personnel` rows written against the changes the run detected.
 
 - `extract-web/table-grid`: the 2019/2020 layout (no Conference column, the conference as a `colspan=8` row) as a
   second example; a colspan example; `pd.read_html` on the same table in the Python panel.
