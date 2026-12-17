@@ -5,7 +5,8 @@ import { runTimeline, type DayResult } from '#lib/etl/pipeline.ts';
 import { nodeContext, snapshotIndex } from '#lib/etl/testing.ts';
 import type { PipelineConfig, StageId, TableName } from '#lib/etl/types.ts';
 import { stageOf } from './summary.ts';
-import { DAYS, DROP_AFTER, getPreset, PRESETS } from './presets.ts';
+import { tableChanges } from './changes.ts';
+import { DAYS, DROP_AFTER, getPreset, PRESETS, REFERENCE, SETUPS } from './presets.ts';
 
 const counts = (r: DayResult) =>
 	Object.fromEntries(Object.entries(r.tables).map(([t, s]) => [t, s.rows.length]));
@@ -18,6 +19,12 @@ function column(r: DayResult, table: TableName, name: string) {
 	const i = t.columns.indexOf(name);
 	return t.rows.map((row) => row[i]);
 }
+
+it('the reference is a preset of its own and the first setup, listed once', () => {
+	expect(getPreset('reference')!.config).toEqual(REFERENCE);
+	expect(SETUPS[0].id).toBe('reference');
+	expect(SETUPS.map((s) => s.id).sort()).toEqual(PRESETS.map((p) => p.id).sort());
+});
 
 it('the days are the snapshot days, and every preset is complete', () => {
 	expect([...DAYS]).toEqual(snapshotIndex.days.map((d) => d.day));
@@ -279,5 +286,50 @@ describe.each(['postgres', 'sqlite'] as const)('presets on %s', (dialect) => {
 		expect(codes(tx[4], 'load')).toEqual(['db-dropped', 'rolled-back']);
 		expect(tx[4].tables).toEqual(tx[3].tables);
 		expect(column(tx[4], 'teams', 'city').every((v) => v === null)).toBe(true);
+	}, 60_000);
+
+	it('reference: 32 teams with 33 requests every day; warnings only until 2024; outlined changes', async () => {
+		const runs = await timelineIn('reference');
+		for (const r of runs) {
+			expect(counts(r).teams).toBe(32);
+			expect(stageOf(r, 'fetch')!.detail!.sent).toBe(33);
+			expect(stage(r, 'load').status).toBe('ok');
+			expect(stageOf(r, 'validate')!.detail!.quarantined).toHaveLength(0);
+		}
+		expect(runs.map((r) => counts(r).personnel)).toEqual([32, 49, 75, 96, 121]);
+		for (const r of runs.slice(0, 4)) {
+			const rules = stageOf(r, 'validate')!.detail!.violations.map((v) => v.rule);
+			expect(new Set(rules)).toEqual(new Set(['has_stadium', 'has_established_year']));
+			expect(rules).toHaveLength(64);
+		}
+		expect(stage(runs[4], 'validate').status).toBe('ok');
+		expect(teamValues(runs[4], 'personnel', 'New England Patriots', 'head_coach')).toEqual([
+			'Bill Belichick',
+			'Jerod Mayo',
+			'Mike Vrabel'
+		]);
+
+		// 2020-09-15 against 2019-09-01, as the outline on the teams and personnel tables shows it
+		const [before, after] = [runs[0].tables, runs[1].tables];
+		const teams = tableChanges('teams', after.teams, before.teams);
+		const byColumn: Record<string, number> = {};
+		for (const row of teams.rows)
+			for (const i of row.old.keys()) {
+				const name = after.teams.columns[i];
+				byColumn[name] = (byColumn[name] ?? 0) + 1;
+			}
+		expect(byColumn).toEqual({ team_name: 2, colors: 15, mascot: 3 });
+		expect([teams.added, teams.removed]).toEqual([0, 0]);
+		const name = after.teams.columns.indexOf('team_name');
+		expect(
+			teams.rows
+				.filter((r) => r.old.has(name))
+				.map((r) => [r.old.get(name), after.teams.rows[r.index][name]])
+		).toEqual([
+			['Oakland Raiders', 'Las Vegas Raiders'],
+			['Washington Redskins', 'Washington Football Team']
+		]);
+		const personnel = tableChanges('personnel', after.personnel, before.personnel);
+		expect([personnel.cells, personnel.added, personnel.removed]).toEqual([0, 17, 0]);
 	}, 60_000);
 });

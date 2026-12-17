@@ -11,8 +11,8 @@ import type { NodeId } from './layout.ts';
 export const DAYS = ['2019-09-01', '2020-09-15', '2022-09-01', '2024-09-01', '2026-12-01'] as const;
 
 /** The stage where a preset's lesson sits: the picker groups the presets by it. */
-export type PresetGroup = 'fetch' | 'extract' | 'load';
-export const presetGroups: PresetGroup[] = ['fetch', 'extract', 'load'];
+export type PresetGroup = 'fetch' | 'extract' | 'load' | 'reference';
+export const presetGroups: PresetGroup[] = ['fetch', 'extract', 'load', 'reference'];
 
 export interface Preset {
 	id: string;
@@ -211,6 +211,22 @@ export const PRESETS: Preset[] = [
 			en: 'In Load, wrap the load in a transaction: the drop rolls the whole day back, and every table still shows 2024 in one piece. The 2026 data is still missing, but a rerun can load all of it.',
 			de: 'Pack das Laden in Load in eine Transaktion: Der Abbruch rollt den ganzen Tag zurück, und jede Tabelle zeigt weiterhin 2024 aus einem Guss. Die Daten von 2026 fehlen noch, aber ein neuer Lauf kann sie vollständig laden.'
 		}
+	},
+	{
+		id: 'reference',
+		group: 'reference',
+		config: REFERENCE,
+		events: [],
+		focus: 'teams',
+		title: { en: 'Reference', de: 'Referenz' },
+		notice: {
+			en: 'Every fix from the other scenarios at once: a User-Agent, the teams table found by its header names, the infobox found by its text, every label since 2019, spaced text, both forms of the championship counts, teams identified by franchise, upserts, a personnel row only when something changed, and the whole load in one transaction. Every day loads 32 teams with 33 requests, and teams stays at 32 through both renames. Validate still warns on the first four days: until 2024 no infobox had a stadium or a “Founded” row. The scoreboard measures every other scenario against this one.',
+			de: 'Alle Korrekturen aus den anderen Szenarien zugleich: ein User-Agent, die Teamtabelle über die Spaltennamen gefunden, die Infobox über ihren Text, alle Labels seit 2019, Text mit Leerzeichen, beide Formen der Meisterschaftszahlen, Teams am Franchise erkannt, Upserts, eine Personnel-Zeile nur bei einer Änderung und das ganze Laden in einer Transaktion. Jeder Tag lädt 32 Teams mit 33 Anfragen, und teams bleibt über beide Umbenennungen bei 32. Validate warnt an den ersten vier Tagen trotzdem: Bis 2024 hatte keine Infobox eine Zeile für das Stadion oder „Founded“. Die Rangliste misst jedes andere Szenario an diesem.'
+		},
+		tryThis: {
+			en: 'Run the days one by one and open teams: the outlined cells changed since the day before. On 2020-09-15 that is 2 team names (the Raiders and Washington keep their team_id), 15 colors and 3 mascots. Then open personnel: it only gets new rows, 17 that day, 121 in all by 2026.',
+			de: 'Lass die Tage einzeln laufen und öffne teams: Die umrandeten Zellen haben sich seit dem Vortag geändert. Am 2020-09-15 sind das 2 Teamnamen (die Raiders und Washington behalten ihre team_id), 15 Farben und 3 Maskottchen. Öffne dann personnel: Es bekommt nur neue Zeilen, 17 an diesem Tag, 121 insgesamt bis 2026.'
+		}
 	}
 ];
 
@@ -226,7 +242,6 @@ export interface Setup {
 	events: WorldEvent[];
 }
 
-export const SETUPS: Setup[] = [
-	{ id: 'reference', title: { en: 'Reference', de: 'Referenz' }, config: REFERENCE, events: [] },
-	...PRESETS.map(({ id, title, config, events }) => ({ id, title, config, events }))
-];
+export const SETUPS: Setup[] = [...PRESETS]
+	.sort((a, b) => Number(b.id === 'reference') - Number(a.id === 'reference'))
+	.map(({ id, title, config, events }) => ({ id, title, config, events }));

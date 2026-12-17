@@ -59,7 +59,7 @@ ORDER BY t.team_name;`;
 			<h2 class="pick-title">{L.scenario}</h2>
 			{#each presetGroups as group (group)}
 				<SegmentedControl
-					label={L.nodes[group].label}
+					label={group === 'reference' ? L.referenceGroup : L.nodes[group].label}
 					options={PRESETS.filter((p) => p.group === group).map((p) => ({
 						value: p.id,
 						label: p.title[lang]

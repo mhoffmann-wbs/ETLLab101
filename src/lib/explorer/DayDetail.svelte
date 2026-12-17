@@ -5,6 +5,7 @@
 	import { ruleIds, type LogEntry, type TableName, type TeamExtract } from '#lib/etl/types.ts';
 	import type { Lang } from '#lib/i18n/langs.ts';
 	import type { Cell, ColumnKind, Dialect, StatementResult } from '#lib/sql/types.ts';
+	import { tableChanges } from './changes.ts';
 	import type { NodeId } from './layout.ts';
 	import { signed, stageOf } from './summary.ts';
 	import { describeLog, fill, pageName, type Text } from './text.ts';
@@ -49,8 +50,29 @@
 		node === 'source' || node === 'quarantine' ? [] : (stage?.log ?? [])
 	);
 
+	const isTable = (n: NodeId): n is TableName =>
+		n === 'teams' || n === 'conferences' || n === 'personnel' || n === 'championships';
+
+	let onlyChanged = $state(false);
+
+	/** What the day changed in the table shown, against the day before (none on the first day). */
+	const changes = $derived(
+		isTable(node) && previous
+			? tableChanges(node, result.tables[node], previous.tables[node])
+			: null
+	);
+	const visible = $derived(
+		changes ? changes.rows.filter((r) => !onlyChanged || r.status !== 'same') : null
+	);
+	const markLabels = $derived({
+		newRow: L.tableDetail.newRow,
+		was: (value: string) => fill(L.tableDetail.was, { value })
+	});
+
 	function asResult(table: TableName, r: DayResult): StatementResult {
-		const { columns, rows } = r.tables[table];
+		const { columns } = r.tables[table];
+		const all = r.tables[table].rows;
+		const rows = visible ? visible.map((v) => all[v.index]) : all;
 		const kind = (i: number): ColumnKind =>
 			rows.some((row) => typeof row[i] === 'number') ? 'number' : 'text';
 		return {
@@ -60,8 +82,6 @@
 			rowsAffected: null
 		};
 	}
-	const isTable = (n: NodeId): n is TableName =>
-		n === 'teams' || n === 'conferences' || n === 'personnel' || n === 'championships';
 	/** The fields the extractor reads from a team page. */
 	function fieldsRead(t: TeamExtract) {
 		const { city, state, stadium, established_year, colors, mascot, website } = t.static;
@@ -118,7 +138,40 @@
 				: fill(L.tableDetail.after, { n: num(n), day: result.trace.day })}
 			({signed(lang, n - before)})
 		</p>
-		{#if n > 0}<ResultGrid result={asResult(node, result)} caption={node} limit={100} />{/if}
+		{#if changes && previous}
+			{@const day = previous.trace.day}
+			<p>
+				{changes.cells + changes.added + changes.removed === 0
+					? fill(L.tableDetail.noChanges, { day })
+					: fill(L.tableDetail.changes, {
+							day,
+							cells: num(changes.cells),
+							added: num(changes.added),
+							removed: num(changes.removed)
+						})}
+			</p>
+			{#if n > 0}
+				<div class="marks">
+					<ul class="key">
+						<li>
+							<span class="swatch changed" aria-hidden="true"></span>{L.tableDetail.changedCell}
+						</li>
+						<li><span class="swatch new" aria-hidden="true"></span>{L.tableDetail.newRow}</li>
+					</ul>
+					<label class="only">
+						<input type="checkbox" bind:checked={onlyChanged} />
+						{L.tableDetail.onlyChanged}
+					</label>
+				</div>
+			{/if}
+		{/if}
+		{#if n > 0}<ResultGrid
+				result={asResult(node, result)}
+				caption={node}
+				limit={100}
+				marks={visible ?? undefined}
+				{markLabels}
+			/>{/if}
 	{:else if stage?.status === 'skipped' && !stage.detail && node !== 'load'}
 		<p class="muted">{L.inspector.skipped}</p>
 	{:else if node === 'source'}
@@ -369,6 +422,46 @@
 	}
 	.sql .bad {
 		color: var(--critical);
+	}
+	.marks {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.3rem 1.2rem;
+		align-items: center;
+		font-size: 0.85rem;
+	}
+	.key {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.3rem 1rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.key li {
+		display: flex;
+		gap: 0.35rem;
+		align-items: center;
+	}
+	.swatch {
+		display: inline-block;
+		width: 1.1rem;
+		height: 0.9rem;
+		border-radius: 2px;
+		box-sizing: border-box;
+	}
+	.swatch.changed {
+		border: 2px solid var(--accent);
+		background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+	}
+	.swatch.new {
+		border: 1px solid var(--border);
+		box-shadow: inset 4px 0 0 var(--accent);
+	}
+	.only {
+		display: flex;
+		gap: 0.4rem;
+		align-items: center;
 	}
 	.sql .skipped {
 		color: var(--ink-2);

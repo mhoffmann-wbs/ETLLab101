@@ -1,13 +1,39 @@
-<!-- One result set as a table: NULL shown as a marker, numbers right-aligned, long results capped. -->
+<!--
+	One result set as a table: NULL shown as a marker, numbers right-aligned, long results capped.
+	Optional `marks` (one per row) outline changed cells and flag new rows, with the old value as text.
+-->
+<script lang="ts" module>
+	import type { Cell } from '#lib/sql/types.ts';
+
+	export interface RowMark {
+		status: 'same' | 'changed' | 'new';
+		/** Column index → the value before, for every changed cell. */
+		old: Map<number, Cell>;
+	}
+	export interface MarkLabels {
+		newRow: string;
+		/** "was {value}" */
+		was: (value: string) => string;
+	}
+</script>
+
 <script lang="ts">
 	import { currentLang, t } from '#lib/i18n/index.ts';
-	import type { Cell, StatementResult } from '#lib/sql/types.ts';
+	import type { StatementResult } from '#lib/sql/types.ts';
 
 	let {
 		result,
 		caption,
-		limit = 200
-	}: { result: StatementResult; caption: string; limit?: number } = $props();
+		limit = 200,
+		marks,
+		markLabels
+	}: {
+		result: StatementResult;
+		caption: string;
+		limit?: number;
+		marks?: RowMark[];
+		markLabels?: MarkLabels;
+	} = $props();
 	const lang = $derived(currentLang());
 	const shown = $derived(result.rows.slice(0, limit));
 
@@ -31,13 +57,26 @@
 		</thead>
 		<tbody>
 			{#each shown as row, r (r)}
-				<tr>
+				{@const mark = marks?.[r]}
+				<tr class:new={mark?.status === 'new'}>
 					{#each row as cell, i (i)}
-						{#if cell === null}
-							<td class="null">NULL</td>
-						{:else}
-							<td class:num={result.columns[i].kind === 'number'}>{display(cell)}</td>
-						{/if}
+						{@const was = mark?.old.has(i) ? display(mark.old.get(i) ?? 'NULL') : null}
+						<td
+							class:null={cell === null}
+							class:num={cell !== null && result.columns[i].kind === 'number'}
+							class:changed={was !== null}
+							title={was !== null && markLabels ? markLabels.was(was) : undefined}
+						>
+							{cell === null ? 'NULL' : display(cell)}{#if was !== null && markLabels}<span
+									class="visually-hidden"
+								>
+									({markLabels.was(was)})
+								</span>{/if}{#if i === 0 && mark?.status === 'new' && markLabels}<span
+									class="visually-hidden"
+								>
+									({markLabels.newRow})
+								</span>{/if}
+						</td>
 					{/each}
 				</tr>
 			{/each}
@@ -88,6 +127,16 @@
 	.null {
 		color: var(--muted);
 		font-style: italic;
+	}
+	/* a changed value: an outline, not only a colour */
+	td.changed {
+		outline: 2px solid var(--accent);
+		outline-offset: -2px;
+		background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+	}
+	/* a new row: a bar on its left edge */
+	tr.new td:first-child {
+		box-shadow: inset 4px 0 0 var(--accent);
 	}
 	.meta {
 		margin: 0.35rem 0 0;

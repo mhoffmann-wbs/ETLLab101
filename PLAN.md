@@ -258,8 +258,12 @@ head coaches change every day (Patriots: Belichick → Mayo → Vrabel). One cap
       each takes its statement down: 22/8/0/0 rows get in. New dialect notes `multiRowInsert`, `valuesTable` (an
       all-NULL column is text in PostgreSQL) and `checkConstraint`, pinned on both engines. The Python panel shows
       pandas `to_sql` with `executemany` vs `method='multi'`, which runs in one transaction (one bad row: 0 rows)
-- [ ] Explorer: a "Reference" preset (every fix at once, with its own story) and an outline on the target-table
-      cells that changed since the day before
+- [x] Explorer (2026-12-17): a "Reference" preset (group "Everything fixed", listed last so "today" stays the
+      default; SETUPS keep it first and list it once) with its own story: 32 teams with 33 requests every day,
+      personnel 32 → 121, warnings only until 2024. Table cells that changed since the day before are outlined, new
+      rows get a bar, and an "only rows that changed" filter (`changes.ts`, rows matched by primary key, so a rename
+      is a changed name and replace or "latest" shows 32 new and 32 gone). On 2020-09-15: 2 names, 15 colors, 3
+      mascots, 17 new personnel rows, pinned on both engines
 - [ ] Explorer: synthetic presets for 429/timeout (retries and backoff, the hang without a timeout) and 404 (2019–2022
       fetch team pages that do not exist)
 - [ ] Engine options (design pass first: they change the Trace/config contract and the schema): SCD2 with
@@ -268,10 +272,9 @@ head coaches change every day (Patriots: Belichick → Mayo → Vrabel). One cap
 
 ## Additional examples (backlog)
 
-- Explorer: outline the cells of a target table that changed since the day before; a "Reference" preset
-  (every fix at once, with its own story); synthetic 429/timeout presets (retries and backoff, the hang
-  without a timeout); a 404 preset (table found by header names, columns read by position: 2019–2022 fetch team
-  pages that do not exist); B in A/B compare with its own settings instead of a setup.
+- Explorer: synthetic 429/timeout presets (retries and backoff, the hang without a timeout); a 404 preset (table
+  found by header names, columns read by position: 2019–2022 fetch team pages that do not exist); B in A/B compare
+  with its own settings instead of a setup.
 
 - `quality/rules`: the aggregate check as an engine rule (the Explorer's silent-zero preset would then warn; its
   story and pins change); a "no count goes down since the last run" rule; checks written as SQL that return the

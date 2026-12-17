@@ -18,6 +18,7 @@ const en = {
 	intro:
 		'Build the NFL pipeline from its pieces, run it day after day over saved Wikipedia pages from 2019 to 2026, and see what each piece changes in the four tables at the end. Click any piece to change it and to see what it did on the day you picked.',
 	scenario: 'Scenario',
+	referenceGroup: 'Everything fixed',
 	notice: 'What to notice',
 	tryThis: 'Try this',
 	edited: 'changed by you',
@@ -293,7 +294,13 @@ const en = {
 	},
 	tableDetail: {
 		after: '{n} rows after {day}.',
-		empty: 'Empty after {day}.'
+		empty: 'Empty after {day}.',
+		changes: 'Since {day}: {cells} values changed, {added} new rows, {removed} rows gone.',
+		noChanges: 'Nothing changed since {day}.',
+		changedCell: 'changed since the day before',
+		newRow: 'new row',
+		was: 'was {value}',
+		onlyChanged: 'Only rows that changed'
 	},
 	sql: {
 		title: 'Query the tables',
@@ -396,6 +403,7 @@ const de: Text = {
 	intro:
 		'Bau die NFL-Pipeline aus ihren Teilen zusammen, lass sie Tag für Tag über gespeicherte Wikipedia-Seiten von 2019 bis 2026 laufen und sieh, was jedes Teil in den vier Tabellen am Ende verändert. Klicke auf ein Teil, um es zu ändern und zu sehen, was es am gewählten Tag getan hat.',
 	scenario: 'Szenario',
+	referenceGroup: 'Alles behoben',
 	notice: 'Worauf du achten kannst',
 	tryThis: 'Probier das',
 	edited: 'von dir geändert',
@@ -674,7 +682,13 @@ const de: Text = {
 	},
 	tableDetail: {
 		after: '{n} Zeilen nach dem {day}.',
-		empty: 'Leer nach dem {day}.'
+		empty: 'Leer nach dem {day}.',
+		changes: 'Seit dem {day}: {cells} Werte geändert, {added} neue Zeilen, {removed} Zeilen weg.',
+		noChanges: 'Seit dem {day} hat sich nichts geändert.',
+		changedCell: 'seit dem Vortag geändert',
+		newRow: 'neue Zeile',
+		was: 'vorher {value}',
+		onlyChanged: 'Nur Zeilen mit Änderungen'
 	},
 	sql: {
 		title: 'Die Tabellen abfragen',
