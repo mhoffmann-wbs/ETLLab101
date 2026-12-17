@@ -264,17 +264,22 @@ head coaches change every day (Patriots: Belichick → Mayo → Vrabel). One cap
       rows get a bar, and an "only rows that changed" filter (`changes.ts`, rows matched by primary key, so a rename
       is a changed name and replace or "latest" shows 32 new and 32 gone). On 2020-09-15: 2 names, 15 colors, 3
       mascots, 17 new personnel rows, pinned on both engines
-- [ ] Explorer: synthetic presets for 429/timeout (retries and backoff, the hang without a timeout) and 404 (2019–2022
-      fetch team pages that do not exist)
+- [x] Explorer presets for 429, timeout and 404 (2026-12-17), each `REFERENCE` with one thing changed, pinned on
+      both engines. "Too many requests" (no retries; synthetic 429 on the first attempt for the four `New_` pages on
+      2026-12-01): the upsert writes NULL colors/website over 2024 and an empty personnel row for each, championships
+      keeps its numbers (quarantined); one retry gives 37 requests and full tables. "The hang" (no timeout; the Bears
+      page never answers on 2022-09-01): the run gives up after 22 requests and 10 min, the day is lost, personnel
+      ends at 103 instead of 121; 15 s timeout costs ~16 s. "Columns by position" (group Extract): until 2022 the
+      third column is the city, 34 requests answer 404, team count 34 stops the load, empty tables until 2024. The
+      404s are the World's (only saved pages exist; live Wikipedia would send the town's page), and the story says so
 - [ ] Engine options (design pass first: they change the Trace/config contract and the schema): SCD2 with
       `valid_from`/`valid_to`, a franchise key by `pageid`, bulk inserts in the load
 - [ ] Second examples for the modules, from the backlog below, one module at a time
 
 ## Additional examples (backlog)
 
-- Explorer: synthetic 429/timeout presets (retries and backoff, the hang without a timeout); a 404 preset (table
-  found by header names, columns read by position: 2019–2022 fetch team pages that do not exist); B in A/B compare
-  with its own settings instead of a setup.
+- Explorer: B in A/B compare with its own settings instead of a setup; a rate limit that counts requests (a burst
+  limit the polite pause avoids).
 
 - `quality/rules`: the aggregate check as an engine rule (the Explorer's silent-zero preset would then warn; its
   story and pins change); a "no count goes down since the last run" rule; checks written as SQL that return the

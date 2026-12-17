@@ -1,5 +1,6 @@
-// The sources as they were on each snapshot day. Real: the saved pages, 404 for pages that did not
-// exist, and 403 for requests without a User-Agent (Wikipedia blocks python-requests' default).
+// The sources as they were on each snapshot day. Real: the saved pages, and 403 for requests without
+// a User-Agent (Wikipedia blocks python-requests' default). Any page that was not saved answers 404,
+// whether or not it existed on Wikipedia that day (only the pages the pipeline needs were saved).
 // Synthetic, and marked as such: the events below (429, 5xx, timeouts, a dropped DB connection).
 
 export interface PageEntry {

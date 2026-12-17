@@ -288,6 +288,102 @@ describe.each(['postgres', 'sqlite'] as const)('presets on %s', (dialect) => {
 		expect(column(tx[4], 'teams', 'city').every((v) => v === null)).toBe(true);
 	}, 60_000);
 
+	const NEW_ = ['New England Patriots', 'New York Jets', 'New York Giants', 'New Orleans Saints'];
+
+	it('too many requests: no retry, so four 429s become NULLs over 2024; championships keeps its numbers', async () => {
+		const runs = await timelineIn('busy-429');
+		const [day2024, last] = [runs[3], runs[4]];
+		for (const r of runs.slice(0, 4)) expect(stage(r, 'fetch').status).toBe('ok');
+		const fetch = stageOf(last, 'fetch')!;
+		expect(fetch.status).toBe('warn');
+		expect(fetch.detail!.sent).toBe(33);
+		const failed = fetch.detail!.requests.filter((q) => !q.ok);
+		expect(failed.map((q) => q.url.split('/').at(-1)!.replaceAll('_', ' ')).sort()).toEqual(
+			[...NEW_].sort()
+		);
+		for (const q of failed) {
+			expect(q.attempts).toEqual([expect.objectContaining({ status: 429, synthetic: true })]);
+		}
+		expect(stage(last, 'validate').status).toBe('warn');
+		expect(stage(last, 'load').status).toBe('ok');
+		for (const team of NEW_) {
+			for (const name of ['colors', 'website']) {
+				expect(teamValues(day2024, 'teams', team, name)[0]).not.toBeNull();
+				expect(teamValues(last, 'teams', team, name)).toEqual([null]);
+			}
+			for (const name of ['owner', 'head_coach']) {
+				expect(teamValues(last, 'personnel', team, name).at(-1)).toBeNull();
+			}
+			expect(teamValues(last, 'championships', team, 'league_championships')).toEqual(
+				teamValues(day2024, 'championships', team, 'league_championships')
+			);
+		}
+		expect(stageOf(last, 'validate')!.detail!.quarantined).toEqual(
+			NEW_.map((team) => ({ table: 'championships', team }))
+		);
+		expect(column(last, 'teams', 'colors').filter((v) => v === null)).toHaveLength(4);
+
+		const tried = await timelineIn('busy-429', (c) => (c.http.retries = 1));
+		const f = stageOf(tried[4], 'fetch')!;
+		expect(f.detail!.sent).toBe(37);
+		expect(codes(tried[4], 'fetch')).toEqual(Array(4).fill('fetch-retried'));
+		expect(stage(tried[4], 'validate').status).toBe('ok');
+		expect(column(tried[4], 'teams', 'colors').every((v) => v !== null)).toBe(true);
+	}, 60_000);
+
+	it('the hang: no timeout, the run gives up after 22 requests and 10 minutes; 103 personnel rows', async () => {
+		const runs = await timelineIn('hang');
+		const day = runs[2];
+		const fetch = stageOf(day, 'fetch')!;
+		expect(fetch.status).toBe('error');
+		expect(codes(day, 'fetch')).toEqual(['fetch-hang']);
+		expect(fetch.detail!.sent).toBe(22);
+		expect(fetch.detail!.requests.at(-1)!.url).toContain('Chicago_Bears');
+		expect(fetch.detail!.ms).toBeGreaterThanOrEqual(10 * 60_000);
+		for (const id of ['extract', 'transform', 'validate', 'load', 'report'] as const) {
+			expect(stage(day, id).status).toBe('skipped');
+		}
+		expect(day.tables).toEqual(runs[1].tables);
+		expect(runs.map((r) => counts(r).personnel)).toEqual([32, 49, 49, 78, 103]);
+
+		const tried = await timelineIn('hang', (c) => (c.http.timeoutMs = 15_000));
+		const f = stageOf(tried[2], 'fetch')!;
+		expect(codes(tried[2], 'fetch')).toEqual(['fetch-retried']);
+		expect(f.detail!.sent).toBe(34);
+		const extra = f.detail!.ms - stageOf(runs[1], 'fetch')!.detail!.ms;
+		expect(extra / 1000).toBeGreaterThan(15);
+		expect(extra / 1000).toBeLessThan(17);
+		expect(tried.map((r) => counts(r).personnel)).toEqual([32, 49, 75, 96, 121]);
+	}, 60_000);
+
+	it('columns by position: until 2022 the city is read as the team, 404s, 34 teams stop the load', async () => {
+		const runs = await timelineIn('columns-by-position');
+		for (const r of runs.slice(0, 3)) {
+			const fetch = stageOf(r, 'fetch')!;
+			const pages = fetch.detail!.requests.slice(1);
+			expect(pages.every((q) => !q.ok && q.attempts.length === 1)).toBe(true);
+			expect(pages.every((q) => q.attempts[0].status === 404 && !q.attempts[0].synthetic)).toBe(
+				true
+			);
+			expect(stage(r, 'load').status).toBe('skipped');
+			expect(counts(r)).toEqual(empty);
+		}
+		const first = stageOf(runs[0], 'fetch')!.detail!.requests.map((q) => q.url);
+		expect(first).toHaveLength(35);
+		expect(first).toContain('https://en.wikipedia.org/wiki/Orchard_Park,_New_York');
+		const count = stageOf(runs[0], 'validate')!.detail!.violations.find(
+			(v) => v.rule === 'team_count'
+		);
+		expect(count).toMatchObject({ action: 'stop', value: 34 });
+		for (const r of runs.slice(3)) expect(counts(r).teams).toBe(32);
+
+		const tried = await timelineIn('columns-by-position', (c) => (c.extract.columnMap = 'headers'));
+		for (const r of tried) {
+			expect(stageOf(r, 'fetch')!.detail!.sent).toBe(33);
+			expect(counts(r).teams).toBe(32);
+		}
+	}, 60_000);
+
 	it('reference: 32 teams with 33 requests every day; warnings only until 2024; outlined changes', async () => {
 		const runs = await timelineIn('reference');
 		for (const r of runs) {

@@ -48,6 +48,16 @@ const robust = (change: (c: PipelineConfig) => void) => variant(change, REFERENC
 /** Where the partial-failure preset's connection drops on the last day (of 130 load statements). */
 export const DROP_AFTER = 82;
 
+/** The busy server of "Too many requests": a 429 on the first attempt for the four pages with "New_". */
+export const BUSY_429: WorldEvent[] = [
+	{ kind: 'status', day: DAYS[4], match: 'New_', status: 429, failures: 1 }
+];
+
+/** "The hang": the first request for the Bears page on 2022-09-01 never gets an answer. */
+export const HANG: WorldEvent[] = [
+	{ kind: 'timeout', day: DAYS[2], match: 'Chicago_Bears', failures: 1 }
+];
+
 export const PRESETS: Preset[] = [
 	{
 		id: 'today',
@@ -79,6 +89,54 @@ export const PRESETS: Preset[] = [
 		tryThis: {
 			en: 'Open Fetch and raise the retries first: the count stays at one request, because a 403 is never retried. Then switch the User-Agent on and run all days again.',
 			de: 'Öffne Fetch und erhöhe zuerst die Wiederholungen: Es bleibt bei einer Anfrage, denn ein 403 wird nie wiederholt. Schalte dann den User-Agent ein und lass alle Tage noch einmal laufen.'
+		}
+	},
+	{
+		id: 'busy-429',
+		group: 'fetch',
+		config: robust((c) => (c.http.retries = 0)),
+		events: BUSY_429,
+		focus: 'fetch',
+		title: { en: 'Too many requests', de: 'Zu viele Anfragen' },
+		notice: {
+			en: 'On 2026-12-01 the server is busy (synthetic): the first request for four team pages (the Patriots, Jets, Giants and Saints) gets 429 Too Many Requests, which means “slow down and try again”. This pipeline never retries, so the four pages count as failed, and their teams are extracted with every field empty. Validate only warns, and the upsert writes NULL over the values of 2024: the four teams lose their colors and website, and personnel gets a row without owner or head coach for each. Only championships keeps its numbers, because the range rule quarantines a missing count.',
+			de: 'Am 2026-12-01 ist der Server überlastet (synthetisch): Die erste Anfrage für vier Teamseiten (Patriots, Jets, Giants und Saints) bekommt 429 Too Many Requests, also „mach langsamer und versuch es noch einmal“. Diese Pipeline wiederholt nie, also gelten die vier Seiten als gescheitert, und ihre Teams werden mit lauter leeren Feldern extrahiert. Validate warnt nur, und der Upsert schreibt NULL über die Werte von 2024: Die vier Teams verlieren Farben und Website, und personnel bekommt für jedes eine Zeile ohne Eigentümer und Head Coach. Nur championships behält seine Zahlen, weil die Bereichsregel eine fehlende Zahl in Quarantäne schickt.'
+		},
+		tryThis: {
+			en: 'Open Fetch and allow one retry. Run all days again: each of the four pages comes through on the second attempt (37 requests instead of 33), and the tables keep every value.',
+			de: 'Öffne Fetch und erlaube eine Wiederholung. Lass alle Tage noch einmal laufen: Jede der vier Seiten kommt beim zweiten Versuch durch (37 Anfragen statt 33), und die Tabellen behalten jeden Wert.'
+		}
+	},
+	{
+		id: 'hang',
+		group: 'fetch',
+		config: robust((c) => (c.http.timeoutMs = null)),
+		events: HANG,
+		focus: 'fetch',
+		title: { en: 'The hang', de: 'Der Hänger' },
+		notice: {
+			en: 'On 2022-09-01 the server never answers the first request for the Chicago Bears page (synthetic). This pipeline has no timeout, so it waits: after 22 requests the run sits for 10 minutes and then gives up. Nothing after Fetch runs, and the tables stay as they were on 2020-09-15. The next runs load normally again, but the people who were only there in 2022 never reach personnel: 103 rows at the end instead of 121.',
+			de: 'Am 2022-09-01 beantwortet der Server die erste Anfrage für die Seite der Chicago Bears nie (synthetisch). Diese Pipeline hat keinen Timeout, also wartet sie: Nach 22 Anfragen hängt der Lauf 10 Minuten und gibt dann auf. Nach Fetch läuft nichts mehr, und die Tabellen bleiben auf dem Stand vom 2020-09-15. Die nächsten Läufe laden wieder normal, aber die Leute, die nur 2022 da waren, kommen nie in personnel an: am Ende 103 Zeilen statt 121.'
+		},
+		tryThis: {
+			en: 'Open Fetch and set a timeout of 15 s. Run all days again: the Bears page times out once and comes through on the retry. The day costs about 16 s more, and personnel ends with 121 rows.',
+			de: 'Öffne Fetch und setz einen Timeout von 15 s. Lass alle Tage noch einmal laufen: Die Seite der Bears läuft einmal in den Timeout und kommt bei der Wiederholung durch. Der Tag dauert etwa 16 s länger, und personnel endet mit 121 Zeilen.'
+		}
+	},
+	{
+		id: 'columns-by-position',
+		group: 'extract',
+		config: robust((c) => (c.extract.columnMap = 'position')),
+		events: [],
+		focus: 'fetch',
+		title: { en: 'Columns by position', de: 'Spalten nach Position' },
+		notice: {
+			en: 'This pipeline finds the teams table by its header names, but reads the team from the third column. Until 2022 the table has no Conference column, so the third column holds the city: the pipeline asks for pages like Orchard_Park,_New_York, 34 of them on 2019-09-01. Here each one comes back 404 Not Found, because this world only holds the saved team pages; the live site would send the town’s page, with no team in it. Either way every field is empty, Validate counts 34 teams instead of 32 and stops the load, and the tables stay empty until 2024.',
+			de: 'Diese Pipeline findet die Teamtabelle über die Spaltennamen, liest das Team aber aus der dritten Spalte. Bis 2022 hat die Tabelle keine Spalte Conference, also steht in der dritten Spalte die Stadt: Die Pipeline fragt nach Seiten wie Orchard_Park,_New_York, am 2019-09-01 nach 34 davon. Hier kommt jede mit 404 Not Found zurück, weil diese Welt nur die gespeicherten Teamseiten kennt; die echte Seite würde die Seite des Orts schicken, in der kein Team steht. So oder so ist jedes Feld leer, Validate zählt 34 Teams statt 32 und stoppt das Laden, und die Tabellen bleiben bis 2024 leer.'
+		},
+		tryThis: {
+			en: 'Open Extract and read the columns by their header names. Run all days again: every day asks for the 32 team pages and loads 32 teams.',
+			de: 'Öffne Extract und lies die Spalten über ihre Namen. Lass alle Tage noch einmal laufen: Jeder Tag fragt nach den 32 Teamseiten und lädt 32 Teams.'
 		}
 	},
 	{
