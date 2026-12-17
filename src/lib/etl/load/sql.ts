@@ -2,10 +2,11 @@
 // reads on its own in the trace. Rows of child tables find their team_id with INSERT … SELECT, so a
 // team that is missing simply inserts nothing (like the notebook's inner merge). With
 // `rowsPerStatement: 32` each table is one statement: its rows as a list after VALUES, the child
-// tables selecting from that list joined to teams.
+// tables selecting from that list joined to teams. A team is found by its name, or with
+// `keyBy: 'pageid'` by its Wikipedia page id, which a rename does not change.
 
 import type { Dialect } from '#lib/sql/types.ts';
-import type { LoadConfig, TableName, Tables } from '../types.ts';
+import type { LoadConfig, StaticInfo, TableName, Tables } from '../types.ts';
 
 /** Every name a franchise has had in the snapshots, the current one last. */
 export const FRANCHISES: string[][] = [
@@ -22,6 +23,12 @@ export interface PlannedStatement {
 }
 
 type Value = string | number | null;
+
+/** How a statement finds a team: the column of teams, and that column's value for a team name. */
+interface Key {
+	column: 'team_name' | 'page_id';
+	of: (team: string) => Value;
+}
 
 export function literal(value: Value, dialect: Dialect): string {
 	if (value === null) return 'NULL';
@@ -55,7 +62,7 @@ function onConflict(key: string, columns: readonly string[], dialect: Dialect): 
 }
 
 /**
- * INSERT INTO table (team_id, cols…) for one team, its team_id looked up by name. With `upsert`,
+ * INSERT INTO table (team_id, cols…) for one team, its team_id looked up by key. With `upsert`,
  * existing rows (same team_id) are updated. MySQL can't alias VALUES in INSERT … SELECT, so it
  * selects from a derived table named `new`.
  */
@@ -64,11 +71,12 @@ function childInsert(
 	team: string,
 	values: Record<string, Value>,
 	upsert: boolean,
-	dialect: Dialect
+	dialect: Dialect,
+	key: Key
 ): string {
 	const columns = Object.keys(values);
 	const literals = columns.map((c) => literal(values[c], dialect));
-	const where = `WHERE team_name = ${literal(team, dialect)}`;
+	const where = `WHERE ${key.column} = ${literal(key.of(team), dialect)}`;
 	const head = `INSERT INTO ${table} (team_id, ${columns.join(', ')})`;
 	if (!upsert) return `${head}\nSELECT team_id, ${literals.join(', ')} FROM teams ${where};`;
 	if (dialect === 'mysql') {
@@ -111,8 +119,7 @@ export function valuesFrom(
 }
 
 /**
- * One INSERT … SELECT for a child table's rows, each `[team_name, ...values]`, joined to teams by
- * name. Integer columns get a CAST: PostgreSQL types a VALUES column of only NULLs as text. With
+ * One INSERT … SELECT for a child table's rows, each `[key, ...values]`, joined to teams by key. Integer columns get a CAST: PostgreSQL types a VALUES column of only NULLs as text. With
  * upsert, `WHERE true` keeps SQLite from reading ON CONFLICT as part of the join.
  */
 function childBulk(
@@ -121,13 +128,14 @@ function childBulk(
 	rows: Value[][],
 	upsert: boolean,
 	dialect: Dialect,
+	key: Key,
 	ints = false
 ): string {
 	const { from, col } = valuesFrom(rows, dialect);
 	const int = dialect === 'mysql' ? 'SIGNED' : 'INT';
 	const picks = columns.map((_, i) => (ints ? `CAST(${col(i + 1)} AS ${int})` : col(i + 1)));
 	const head = `INSERT INTO ${table} (team_id, ${columns.join(', ')})`;
-	const join = `FROM ${from}\nJOIN teams t ON t.team_name = ${col(0)}`;
+	const join = `FROM ${from}\nJOIN teams t ON t.${key.column} = ${col(0)}`;
 	if (!upsert) return `${head}\nSELECT t.team_id, ${picks.join(', ')}\n${join};`;
 	if (dialect === 'mysql') {
 		const select = picks.map((p, i) => `${p} AS ${columns[i]}`).join(', ');
@@ -136,12 +144,41 @@ function childBulk(
 	return `${head}\nSELECT t.team_id, ${picks.join(', ')}\n${join}\nWHERE true\n${onConflict('team_id', columns, dialect)};`;
 }
 
+/** The columns a teams INSERT writes, and those an upsert updates (the key's column excluded). */
+function teamColumns(key: Key): {
+	columns: (keyof StaticInfo)[];
+	updated: (keyof StaticInfo)[];
+} {
+	return key.column === 'page_id'
+		? {
+				columns: ['page_id', 'team_name', ...TEAM_COLUMNS],
+				updated: ['team_name', ...TEAM_COLUMNS]
+			}
+		: { columns: ['team_name', ...TEAM_COLUMNS], updated: [...TEAM_COLUMNS] };
+}
+
+/**
+ * With `keyBy: 'pageid'`, only the teams that have a page id, and their child rows: a row without
+ * its key cannot be matched to a team.
+ */
+function withPageIds(tables: Tables): Tables {
+	const ids = new Set(tables.teams.filter((t) => t.page_id != null).map((t) => t.team_name));
+	const has = (team: string | null) => team !== null && ids.has(team);
+	return {
+		teams: tables.teams.filter((r) => has(r.team_name)),
+		conferences: tables.conferences.filter((r) => has(r.team_name)),
+		personnel: tables.personnel.filter((r) => has(r.team_name)),
+		championships: tables.championships.filter((r) => has(r.team_name))
+	};
+}
+
 /** The INSERTs of the load with every table in one statement (renames and DELETEs come before). */
 function planBulk(
 	tables: Tables,
 	config: LoadConfig,
 	dialect: Dialect,
-	day: string
+	day: string,
+	key: Key
 ): PlannedStatement[] {
 	const out: PlannedStatement[] = [];
 	const upsert = config.strategy === 'upsert';
@@ -149,13 +186,13 @@ function planBulk(
 		out.push({ table, team: null, teams, sql });
 
 	if (tables.teams.length) {
-		const columns = ['team_name', ...TEAM_COLUMNS];
+		const { columns, updated } = teamColumns(key);
 		const values = tables.teams
-			.map((r) => `(${columns.map((c) => literal(r[c as keyof typeof r], dialect)).join(', ')})`)
+			.map((r) => `(${columns.map((c) => literal(r[c] ?? null, dialect)).join(', ')})`)
 			.join(',\n  ');
 		let sql = `INSERT INTO teams (${columns.join(', ')})\nVALUES\n  ${values}`;
 		if (upsert) sql += dialect === 'mysql' ? ' AS new\n' : '\n';
-		if (upsert) sql += onConflict('team_name', TEAM_COLUMNS, dialect);
+		if (upsert) sql += onConflict(key.column, updated, dialect);
 		bulk(
 			'teams',
 			tables.teams.map((r) => r.team_name),
@@ -171,9 +208,10 @@ function planBulk(
 			childBulk(
 				'conferences',
 				['conference', 'division'],
-				conferences.map((r) => [r.team_name, r.conference, r.division]),
+				conferences.map((r) => [key.of(r.team_name!), r.conference, r.division]),
 				upsert,
-				dialect
+				dialect,
+				key
 			)
 		);
 	}
@@ -185,15 +223,15 @@ function planBulk(
 			bulk(
 				'personnel',
 				teams,
-				`DELETE FROM personnel WHERE team_id IN (\n  SELECT team_id FROM teams WHERE team_name IN (${teams.map((n) => literal(n, dialect)).join(', ')})\n);`
+				`DELETE FROM personnel WHERE team_id IN (\n  SELECT team_id FROM teams WHERE ${key.column} IN (${teams.map((n) => literal(key.of(n), dialect)).join(', ')})\n);`
 			);
 		}
 		const { from, col } = valuesFrom(
-			personnel.map((r) => [r.team_name, ...PEOPLE.map((c) => r[c])]),
+			personnel.map((r) => [key.of(r.team_name), ...PEOPLE.map((c) => r[c])]),
 			dialect
 		);
 		const people = PEOPLE.map((_, i) => col(i + 1));
-		let sql = `INSERT INTO personnel (team_id, ${PEOPLE.join(', ')}, extraction_date)\nSELECT t.team_id, ${people.join(', ')}, ${dateLiteral(day, dialect)}\nFROM ${from}\nJOIN teams t ON t.team_name = ${col(0)}`;
+		let sql = `INSERT INTO personnel (team_id, ${PEOPLE.join(', ')}, extraction_date)\nSELECT t.team_id, ${people.join(', ')}, ${dateLiteral(day, dialect)}\nFROM ${from}\nJOIN teams t ON t.${key.column} = ${col(0)}`;
 		if (config.personnel === 'changes') sql += `\nWHERE ${latestDiffers(people, dialect)}`;
 		bulk('personnel', teams, `${sql};`);
 	}
@@ -211,9 +249,10 @@ function planBulk(
 			childBulk(
 				'championships',
 				[...titles],
-				championships.map((r) => [r.team_name, ...titles.map((c) => r[c])]),
+				championships.map((r) => [key.of(r.team_name), ...titles.map((c) => r[c])]),
 				upsert,
 				dialect,
+				key,
 				true
 			)
 		);
@@ -222,15 +261,21 @@ function planBulk(
 }
 
 export function planLoad(
-	tables: Tables,
+	all: Tables,
 	config: LoadConfig,
 	dialect: Dialect,
 	day: string
 ): PlannedStatement[] {
 	const out: PlannedStatement[] = [];
 	const upsert = config.strategy === 'upsert';
-	const teamId = (team: string) =>
-		`(SELECT team_id FROM teams WHERE team_name = ${literal(team, dialect)})`;
+	const byPage = config.keyBy === 'pageid';
+	const tables = byPage ? withPageIds(all) : all;
+	const pageIds = new Map(tables.teams.map((t) => [t.team_name, t.page_id ?? null]));
+	const key: Key = byPage
+		? { column: 'page_id', of: (team) => pageIds.get(team) ?? null }
+		: { column: 'team_name', of: (team) => team };
+	const where = (team: string) => `${key.column} = ${literal(key.of(team), dialect)}`;
+	const teamId = (team: string) => `(SELECT team_id FROM teams WHERE ${where(team)})`;
 
 	if (config.strategy === 'replace') {
 		for (const table of ['championships', 'personnel', 'conferences', 'teams'] as const) {
@@ -251,14 +296,14 @@ export function planLoad(
 		}
 	}
 
-	if (config.rowsPerStatement > 1) return [...out, ...planBulk(tables, config, dialect, day)];
+	if (config.rowsPerStatement > 1) return [...out, ...planBulk(tables, config, dialect, day, key)];
 
+	const { columns, updated } = teamColumns(key);
 	for (const row of tables.teams) {
-		const columns = ['team_name', ...TEAM_COLUMNS];
-		const values = columns.map((c) => literal(row[c as keyof typeof row], dialect)).join(', ');
+		const values = columns.map((c) => literal(row[c] ?? null, dialect)).join(', ');
 		let sql = `INSERT INTO teams (${columns.join(', ')})\nVALUES (${values})`;
 		if (upsert) sql += dialect === 'mysql' ? ' AS new\n' : '\n';
-		if (upsert) sql += onConflict('team_name', TEAM_COLUMNS, dialect);
+		if (upsert) sql += onConflict(key.column, updated, dialect);
 		out.push({ table: 'teams', team: row.team_name, sql: `${sql};` });
 	}
 
@@ -268,7 +313,7 @@ export function planLoad(
 		out.push({
 			table: 'conferences',
 			team: row.team_name,
-			sql: childInsert('conferences', row.team_name, values, upsert, dialect)
+			sql: childInsert('conferences', row.team_name, values, upsert, dialect, key)
 		});
 	}
 
@@ -277,7 +322,7 @@ export function planLoad(
 		const people = [row.owner, row.president, row.head_coach, row.general_manager];
 		const columns = ['owner', 'president', 'head_coach', 'general_manager'];
 		const head = `INSERT INTO personnel (team_id, ${columns.join(', ')}, extraction_date)`;
-		const select = `SELECT t.team_id, ${people.map((v) => literal(v, dialect)).join(', ')}, ${dateLiteral(day, dialect)}\nFROM teams t WHERE t.team_name = ${literal(team, dialect)}`;
+		const select = `SELECT t.team_id, ${people.map((v) => literal(v, dialect)).join(', ')}, ${dateLiteral(day, dialect)}\nFROM teams t WHERE t.${where(team)}`;
 		if (config.personnel === 'latest') {
 			out.push({
 				table: 'personnel',
@@ -305,7 +350,7 @@ export function planLoad(
 		out.push({
 			table: 'championships',
 			team: row.team_name,
-			sql: childInsert('championships', row.team_name, values, upsert, dialect)
+			sql: childInsert('championships', row.team_name, values, upsert, dialect, key)
 		});
 	}
 	return out;

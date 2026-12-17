@@ -104,11 +104,12 @@ export const ROBUST: PipelineConfig = {
 
 /**
  * The columns a config needs beyond the notebook's schema; a database a pipeline runs on is reset
- * with them. No option needs one yet, so every config gets the notebook's schema.
+ * with them. Only the options that need one appear, so most configs give `{}`.
  */
-// eslint-disable-next-line @typescript-eslint/no-unused-vars -- read once an option needs a column
 export function schemaOptions(config: PipelineConfig): SchemaOptions {
-	return {};
+	const options: SchemaOptions = {};
+	if (config.load.keyBy === 'pageid') options.pageId = true;
+	return options;
 }
 
 /** A deep copy, so callers can change a config without touching the shared presets. */

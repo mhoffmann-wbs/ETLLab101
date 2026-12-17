@@ -159,6 +159,7 @@ const en = {
 	},
 	fetchDetail: {
 		summary: 'Requests sent: {sent}, for {pages} page(s), {s} s in all.',
+		api: 'Wikipedia API ({n} titles)',
 		page: 'Page',
 		attempts: 'Attempts',
 		time: 'Time',
@@ -349,6 +350,7 @@ const en = {
 		keyBy: 'Key a team by',
 		name: 'name',
 		franchise: 'franchise',
+		pageid: 'page id',
 		transaction: 'Transaction',
 		rowsPerStatement: 'Rows per INSERT',
 		oneRow: '1',
@@ -380,6 +382,9 @@ const en = {
 		'columns-not-found': 'Teams table found, but not its Conference, Division and Team columns.',
 		'no-rows': 'The teams table has no rows.',
 		'infobox-not-found': '{team}: no infobox found, every field stays NULL.',
+		'no-page-id':
+			'{team}: the API knows no page by this title, so the team has no page id and its rows stay out of the load.',
+		'no-page-ids': 'No page ids: the API request got no answer, so no team can be loaded.',
 		'rule-team_count': '{value} teams instead of 32 ({action}).',
 		'rule-conference_values': '{team}: conference “{value}” ({action}).',
 		'rule-division_values': '{team}: division “{value}” ({action}).',
@@ -548,6 +553,7 @@ const de: Text = {
 	},
 	fetchDetail: {
 		summary: 'Gesendete Anfragen: {sent}, für {pages} Seite(n), zusammen {s} s.',
+		api: 'Wikipedia-API ({n} Titel)',
 		page: 'Seite',
 		attempts: 'Versuche',
 		time: 'Zeit',
@@ -741,6 +747,7 @@ const de: Text = {
 		keyBy: 'Team erkennen über',
 		name: 'Name',
 		franchise: 'Franchise',
+		pageid: 'Page-ID',
 		transaction: 'Transaktion',
 		rowsPerStatement: 'Zeilen pro INSERT',
 		oneRow: '1',
@@ -774,6 +781,10 @@ const de: Text = {
 			'Teamtabelle gefunden, aber nicht ihre Spalten Conference, Division und Team.',
 		'no-rows': 'Die Teamtabelle hat keine Zeilen.',
 		'infobox-not-found': '{team}: keine Infobox gefunden, jedes Feld bleibt NULL.',
+		'no-page-id':
+			'{team}: Die API kennt keine Seite mit diesem Titel, also hat das Team keine Page-ID, und seine Zeilen bleiben aus dem Laden draußen.',
+		'no-page-ids':
+			'Keine Page-IDs: Die API-Anfrage bekam keine Antwort, also kann kein Team geladen werden.',
 		'rule-team_count': '{value} Teams statt 32 ({action}).',
 		'rule-conference_values': '{team}: Conference „{value}“ ({action}).',
 		'rule-division_values': '{team}: Division „{value}“ ({action}).',
@@ -806,8 +817,15 @@ export function fill(s: string, vars: Record<string, string | number | null | un
 	);
 }
 
-/** "https://en.wikipedia.org/wiki/New_England_Patriots" → "New England Patriots". */
-export function pageName(url: string): string {
+/**
+ * "https://en.wikipedia.org/wiki/New_England_Patriots" → "New England Patriots"; an API request →
+ * "Wikipedia API (32 titles)".
+ */
+export function pageName(url: string, L: Text): string {
+	if (url.includes('/w/api.php?')) {
+		const titles = new URLSearchParams(url.split('?')[1]).get('titles');
+		return fill(L.fetchDetail.api, { n: titles ? titles.split('|').length : 0 });
+	}
 	return decodeURIComponent(url.split('/wiki/')[1] ?? url).replace(/_/g, ' ');
 }
 
@@ -818,7 +836,7 @@ export function describeLog(entry: LogEntry, L: Text): string {
 	const action = typeof p.action === 'string' ? L.actions[p.action as RuleAction] : undefined;
 	return fill(template, {
 		...p,
-		page: typeof p.url === 'string' ? pageName(p.url) : undefined,
+		page: typeof p.url === 'string' ? pageName(p.url, L) : undefined,
 		action
 	});
 }

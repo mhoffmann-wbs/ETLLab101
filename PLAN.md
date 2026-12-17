@@ -292,7 +292,10 @@ JOIN teams … WHERE true ON CONFLICT` (children; SQLite needs the `WHERE`), per
         the inspector and captions name the table then. New dialect notes only where a claim is new, pinned on
         both engines. Lesson for the Explorer: ~6 statements instead of 130; with the connection drop and no
         transaction, a whole table is lost or kept, never half of one
-  - [ ] **Franchise key by page id**: `keyBy: 'name' | 'franchise' | 'pageid'`. `franchise` keeps the hand-kept
+  - [x] **Franchise key by page id** (2026-12-17; the same tables as the franchise list on every day, row by row
+        and in bulk, both engines; the page id travels as `StaticInfo.page_id` rather than `TeamExtract.pageid`;
+        unknown titles warn `no-page-id`, no answer `no-page-ids`; the World answers `/w/api.php` from the saved
+        API; the rename preset's "try this" mentions it, pinned; no new preset, nothing goes wrong with it off): `keyBy: 'name' | 'franchise' | 'pageid'`. `franchise` keeps the hand-kept
         `FRANCHISES` list; `pageid` asks the source instead: after the teams table, one API request
         (`prop=revisions`, up to 50 titles, the request the saved API answers; the World routes `/w/api.php`
         to `wikiApi`) gives each title its `pageid`, which stays the same through a rename (Raiders 22312,

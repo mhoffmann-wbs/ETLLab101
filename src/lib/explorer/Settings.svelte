@@ -191,7 +191,8 @@
 				label={S.keyBy}
 				options={[
 					{ value: 'name', label: S.name },
-					{ value: 'franchise', label: S.franchise }
+					{ value: 'franchise', label: S.franchise },
+					{ value: 'pageid', label: S.pageid }
 				]}
 				bind:value={l.keyBy}
 			/>

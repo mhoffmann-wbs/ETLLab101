@@ -57,7 +57,7 @@ export async function nodeContext(
 ): Promise<RunContext & { close: () => Promise<void> }> {
 	const engine = await createNodeEngine(dialect);
 	return {
-		world: createWorld(snapshotIndex, loadFile, events),
+		world: createWorld(snapshotIndex, loadFile, events, wikiApi),
 		parse: parseHtml,
 		dialect,
 		db: {

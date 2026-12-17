@@ -7,6 +7,7 @@ import { extractTeamPage, teamUrl } from './extract/team.ts';
 import { extractTeamsTable } from './extract/teamsTable.ts';
 import type { ParseHtml } from './html/dom.ts';
 import { planLoad } from './load/sql.ts';
+import { API_URL } from './sources/wikiApi.ts';
 import type { World } from './sources/world.ts';
 import { transform } from './transform/index.ts';
 import type {
@@ -136,6 +137,47 @@ function fetchLog(requests: HttpRequest[]): LogEntry[] {
 		}
 	}
 	return log;
+}
+
+/** At most this many titles per API request (the API's limit). */
+const API_TITLES = 50;
+
+/**
+ * Each title's Wikipedia page id, from the API (one request per 50 titles). The saved API answers
+ * `prop=revisions` with content, so that is what is asked for; only `pageid` is used. A title the
+ * API does not know is `missing` and gets no id. Without an answer: null, and the log says so once.
+ */
+async function fetchPageIds(
+	fetcher: Fetcher,
+	titles: string[],
+	log: LogEntry[]
+): Promise<Map<string, number> | null> {
+	const ids = new Map<string, number>();
+	for (let i = 0; i < titles.length && !fetcher.hung; i += API_TITLES) {
+		const params = new URLSearchParams({
+			action: 'query',
+			prop: 'revisions',
+			titles: titles.slice(i, i + API_TITLES).join('|'),
+			rvprop: 'ids|content',
+			rvslots: 'main',
+			format: 'json',
+			formatversion: '2'
+		});
+		const text = await fetcher.get(`${API_URL}?${params}`);
+		const answer = text === null ? null : (JSON.parse(text) as ApiAnswer);
+		if (!answer?.query) {
+			log.push({ level: 'error', code: 'no-page-ids' });
+			return null;
+		}
+		for (const page of answer.query.pages) {
+			if (typeof page.pageid === 'number') ids.set(page.title, page.pageid);
+		}
+	}
+	return ids;
+}
+
+interface ApiAnswer {
+	query?: { pages: { title: string; pageid?: number }[] };
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -312,6 +354,10 @@ export async function runPipeline(
 	const names = [
 		...new Set(extract.teamsTable.map((r) => r.team_name).filter((n): n is string => !!n?.trim()))
 	];
+	const pageIds =
+		config.load.keyBy === 'pageid' && names.length
+			? await fetchPageIds(fetcher, names, extractLog)
+			: null;
 	for (const team_name of names) {
 		if (fetcher.hung) break;
 		const url = teamUrl(team_name);
@@ -337,6 +383,12 @@ export async function runPipeline(
 			championships: c.page.championships,
 			unknownLabels: a.page.unknownLabels
 		};
+		if (config.load.keyBy === 'pageid') {
+			team.static.page_id = pageIds?.get(team_name) ?? null;
+			if (team.static.page_id === null && pageIds) {
+				extractLog.push({ level: 'warn', code: 'no-page-id', params: { team: team_name } });
+			}
+		}
 		extract.teams.push(team);
 		extractLog.push(...a.page.log);
 	}

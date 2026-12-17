@@ -86,8 +86,11 @@ export interface LoadConfig {
 	strategy: 'replace' | 'append' | 'upsert';
 	/** personnel: a row every run, a row only when something changed (notebook), or only the latest. */
 	personnel: 'append' | 'changes' | 'latest';
-	/** Identify a team by its name, or by its franchise (renames update the name). */
-	keyBy: 'name' | 'franchise';
+	/**
+	 * Identify a team by its name, by its franchise (a hand-kept list of renames updates the name), or
+	 * by its Wikipedia page id (one API request per run; a rename keeps the id).
+	 */
+	keyBy: 'name' | 'franchise' | 'pageid';
 	/** Wrap the whole load in BEGIN … COMMIT, rolled back on the first error. */
 	transaction: boolean;
 	/** One INSERT per row, or one per table (the rows as a list after VALUES). */
@@ -121,6 +124,8 @@ export interface StaticInfo {
 	colors: string | null;
 	mascot: string | null;
 	website: string | null;
+	/** Only with `keyBy: 'pageid'`: the page id the API gave for the team's title (null: none). */
+	page_id?: number | null;
 }
 
 export interface PersonnelInfo {

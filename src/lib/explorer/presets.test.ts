@@ -216,7 +216,7 @@ describe.each(['postgres', 'sqlite'] as const)('presets on %s', (dialect) => {
 		).toEqual([6]);
 	}, 60_000);
 
-	it('the rename: keyed by name, teams grows 32 → 34 → 35 and keeps the three old names; by franchise 32', async () => {
+	it('the rename: keyed by name, teams grows 32 → 34 → 35 and keeps the three old names; by franchise or page id 32', async () => {
 		const runs = await timeline(getPreset('rename')!.config);
 		expect(runs.map((r) => counts(r).teams)).toEqual([32, 34, 35, 35, 35]);
 		const names = column(runs[4], 'teams', 'team_name');
@@ -226,7 +226,16 @@ describe.each(['postgres', 'sqlite'] as const)('presets on %s', (dialect) => {
 
 		const config = cloneConfig(getPreset('rename')!.config);
 		config.load.keyBy = 'franchise';
-		expect((await timeline(config)).map((r) => counts(r).teams)).toEqual([32, 32, 32, 32, 32]);
+		const franchise = await timeline(config);
+		expect(franchise.map((r) => counts(r).teams)).toEqual([32, 32, 32, 32, 32]);
+		expect(franchise.map((r) => stageOf(r, 'fetch')!.detail!.sent)).toEqual([33, 33, 33, 33, 33]);
+
+		const byPage = await timelineIn('rename', (c) => (c.load.keyBy = 'pageid'));
+		expect(byPage.map((r) => counts(r).teams)).toEqual([32, 32, 32, 32, 32]);
+		expect(byPage.map((r) => stageOf(r, 'fetch')!.detail!.sent)).toEqual([34, 34, 34, 34, 34]);
+		expect(column(byPage[4], 'teams', 'team_name')).toEqual(
+			column(franchise[4], 'teams', 'team_name')
+		);
 	}, 60_000);
 
 	it('coach carousel: latest keeps 32 rows and only Vrabel; changes 121 with three Patriots coaches; append 160', async () => {

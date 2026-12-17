@@ -7,7 +7,7 @@ import type { Engine, Runnable } from '#lib/sql/types.ts';
 import { cloneConfig, NOTEBOOK, ROBUST } from './config.ts';
 import { runPipeline, runTimeline, tableCounts, type RunContext } from './pipeline.ts';
 import { createWorld, type WorldEvent } from './sources/world.ts';
-import { loadFile, parseHtml, snapshotIndex } from './testing.ts';
+import { loadFile, parseHtml, snapshotIndex, wikiApi } from './testing.ts';
 import type { LoadDetail, PipelineConfig, StageId, Trace } from './types.ts';
 
 const DAYS = snapshotIndex.days.map((d) => d.day);
@@ -35,7 +35,7 @@ function context(
 ): RunContext {
 	const engine = engines[dialect]!;
 	return {
-		world: createWorld(snapshotIndex, loadFile, events),
+		world: createWorld(snapshotIndex, loadFile, events, wikiApi),
 		parse: parseHtml,
 		dialect: shown,
 		db: {
@@ -261,6 +261,95 @@ describe.each(['postgres', 'sqlite'] as const)('%s', (dialect) => {
 				personnel: 31,
 				championships: 31
 			});
+		});
+	});
+
+	describe('teams keyed by page id', () => {
+		const REF = config(ROBUST, (c) => (c.extract.missingAsZero = true));
+		const byPage = (base: PipelineConfig = REF) => config(base, (c) => (c.load.keyBy = 'pageid'));
+		const withoutPageId = (t: { columns: string[]; rows: unknown[][] }) => {
+			const i = t.columns.indexOf('page_id');
+			return {
+				columns: t.columns.filter((_, j) => j !== i),
+				rows: t.rows.map((r) => r.filter((_, j) => j !== i))
+			};
+		};
+
+		it('the same tables as the hand-kept franchise list, with one API request more', async () => {
+			const franchise = await runTimeline(REF, DAYS, context(dialect));
+			for (const rows of [1, 32] as const) {
+				const runs = await runTimeline(
+					config(byPage(), (c) => (c.load.rowsPerStatement = rows)),
+					DAYS,
+					context(dialect)
+				);
+				for (let d = 0; d < DAYS.length; d++) {
+					const [a, b] = [franchise[d], runs[d]];
+					expect(withoutPageId(b.tables.teams), DAYS[d]).toEqual(a.tables.teams);
+					for (const t of ['conferences', 'personnel', 'championships'] as const) {
+						expect(b.tables[t], `${DAYS[d]} ${t}`).toEqual(a.tables[t]);
+					}
+					const fetch = stage(b.trace, 'fetch').detail!;
+					expect(fetch.sent).toBe(34);
+					const api = fetch.requests[1];
+					expect(api.url).toMatch(/^https:\/\/en\.wikipedia\.org\/w\/api\.php\?action=query/);
+					expect(new URL(api.url).searchParams.get('titles')!.split('|')).toHaveLength(32);
+					const load = stage(b.trace, 'load').detail as LoadDetail;
+					expect(load.statements.some((s) => s.sql.startsWith('UPDATE'))).toBe(false);
+				}
+				const teams = runs[4].tables.teams;
+				const id = (name: string) =>
+					teams.rows.find((r) => r[teams.columns.indexOf('team_name')] === name)![
+						teams.columns.indexOf('page_id')
+					];
+				expect(id('Las Vegas Raiders')).toBe(22312);
+				expect(id('Washington Commanders')).toBe(33673);
+				expect(id('Buffalo Bills')).toBe(4315);
+			}
+		}, 60_000);
+
+		it('a title the API does not know gets no page id, and its rows stay out of the load', async () => {
+			// Columns by position on 2019: the cities are read as team names.
+			const ctx = context(dialect);
+			await ctx.db.reset({ pageId: true });
+			const trace = await runPipeline(
+				config(byPage(), (c) => {
+					c.extract.columnMap = 'position';
+					c.validate.enabled = false;
+				}),
+				DAYS[0],
+				ctx
+			);
+			const missing = stage(trace, 'extract').log.filter((l) => l.code === 'no-page-id');
+			expect(missing).toHaveLength(34);
+			expect(missing).toContainEqual({
+				level: 'warn',
+				code: 'no-page-id',
+				params: { team: 'Orchard Park, New York' }
+			});
+			// Only BEGIN and COMMIT: no statement for any table.
+			expect(stage(trace, 'load').detail!.statements.filter((s) => s.table)).toHaveLength(0);
+			expect(await tableCounts(ctx.db)).toEqual({
+				teams: 0,
+				conferences: 0,
+				personnel: 0,
+				championships: 0
+			});
+		});
+
+		it('no answer from the API: one error, and no team is loaded', async () => {
+			const busy: WorldEvent[] = [{ kind: 'status', day: LAST, match: '/w/api.php', status: 503 }];
+			const ctx = context(dialect, busy);
+			await ctx.db.reset({ pageId: true });
+			const trace = await runPipeline(
+				config(byPage(), (c) => (c.http.retries = 0)),
+				LAST,
+				ctx
+			);
+			expect(stage(trace, 'extract').log.filter((l) => l.code.startsWith('no-page'))).toEqual([
+				{ level: 'error', code: 'no-page-ids' }
+			]);
+			expect(await tableCounts(ctx.db)).toMatchObject({ teams: 0 });
 		});
 	});
 

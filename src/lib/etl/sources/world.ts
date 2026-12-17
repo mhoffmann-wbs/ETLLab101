@@ -1,6 +1,9 @@
 // The sources as they were on each snapshot day. Real: the saved pages, and 403 for requests without
 // a User-Agent (Wikipedia blocks python-requests' default). Any page that was not saved answers 404,
 // whether or not it existed on Wikipedia that day (only the pages the pipeline needs were saved).
+// API URLs (/w/api.php) are answered from the saved API responses (sources/wikiApi.ts).
+
+import { API_URL, apiParams } from './wikiApi.ts';
 // Synthetic, and marked as such: the events below (429, 5xx, timeouts, a dropped DB connection).
 
 export interface PageEntry {
@@ -60,6 +63,9 @@ export const HANG_MS = 10 * 60_000;
 /** Loads a snapshot file (its path relative to static/snapshots/). */
 export type LoadFile = (file: string) => Promise<string>;
 
+/** The saved API's answer for these parameters on a day (`wikiApi` in browser.ts and testing.ts). */
+export type Api = (day: string, params: Record<string, string>) => Promise<Record<string, unknown>>;
+
 export interface World {
 	index: SnapshotIndex;
 	days: string[];
@@ -83,7 +89,8 @@ function matches(match: string, url: string): boolean {
 export function createWorld(
 	index: SnapshotIndex,
 	load: LoadFile,
-	events: WorldEvent[] = []
+	events: WorldEvent[] = [],
+	api?: Api
 ): World {
 	const files = new Map<string, Promise<string>>();
 	const read = (file: string) => {
@@ -113,6 +120,9 @@ export function createWorld(
 						: { status: null, error: 'timeout', ms: timeoutMs, synthetic: true };
 				}
 				return { status: event.status, ms, synthetic: true, retryAfterMs: event.retryAfterMs };
+			}
+			if (api && url.startsWith(`${API_URL}?`)) {
+				return { status: 200, html: JSON.stringify(await api(day, apiParams(url))), ms };
 			}
 			const entry = index.days.find((d) => d.day === day)?.pages[url];
 			if (!entry) return { status: 404, ms };

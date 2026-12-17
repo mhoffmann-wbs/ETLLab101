@@ -180,7 +180,7 @@
 			{@const pages = [...new Set(d.requests.map((r) => r.url))]}
 			<p>
 				{L.readout.pages.replace('{n}', num(pages.length))}: {pages
-					.map(pageName)
+					.map((u) => pageName(u, L))
 					.slice(0, 6)
 					.join(', ')}{pages.length > 6 ? ' …' : ''}
 			</p>
@@ -207,7 +207,7 @@
 				<tbody>
 					{#each d.requests as r, i (i)}
 						<tr class:bad={!r.ok && !r.cached}>
-							<td>{pageName(r.url)}</td>
+							<td>{pageName(r.url, L)}</td>
 							<td class="mono">
 								{#if r.cached}{L.fetchDetail.cached}{:else}
 									{r.attempts.map((a) => attemptText(a.status, a.error)).join(' → ')}

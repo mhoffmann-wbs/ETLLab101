@@ -29,7 +29,7 @@ export function loadSnapshotIndex(): Promise<SnapshotIndex> {
 }
 
 export async function browserWorld(events: WorldEvent[] = []): Promise<World> {
-	return createWorld(await loadSnapshotIndex(), loadText, events);
+	return createWorld(await loadSnapshotIndex(), loadText, events, wikiApi);
 }
 
 export function parseHtml(html: string): Document {

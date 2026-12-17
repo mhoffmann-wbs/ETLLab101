@@ -218,8 +218,8 @@ export const PRESETS: Preset[] = [
 			de: 'Das Laden erkennt ein Team an seinem Namen. Wenn aus den Oakland Raiders die Las Vegas Raiders werden (2020) und Washington zweimal den Namen wechselt (2020 und 2022), sieht das Laden neue Teams: teams wächst von 32 auf 35 Zeilen, und die drei alten Namen behalten für immer ihre letzten Daten.'
 		},
 		tryThis: {
-			en: 'In Load, identify teams by franchise: a rename updates the name of the row that is already there, and teams stays at 32.',
-			de: 'Erkenne Teams in Load am Franchise: Eine Umbenennung ändert den Namen der Zeile, die schon da ist, und teams bleibt bei 32.'
+			en: 'In Load, identify teams by franchise: a rename updates the name of the row that is already there, and teams stays at 32. That works from a list of old names someone keeps by hand. Page id gives the same 32 rows without a list: Wikipedia keeps a page’s id when the page is renamed, and one API request more per day (34 instead of 33) asks for it.',
+			de: 'Erkenne Teams in Load am Franchise: Eine Umbenennung ändert den Namen der Zeile, die schon da ist, und teams bleibt bei 32. Das funktioniert mit einer Liste alter Namen, die jemand von Hand pflegt. Die Page-ID ergibt dieselben 32 Zeilen ohne Liste: Wikipedia behält die ID einer Seite, wenn sie umbenannt wird, und eine Anfrage mehr an die API pro Tag (34 statt 33) fragt sie ab.'
 		}
 	},
 	{
