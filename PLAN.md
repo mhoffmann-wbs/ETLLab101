@@ -228,11 +228,10 @@ head coaches change every day (Patriots: Belichick → Mayo → Vrabel). One cap
 
 ## Additional examples (backlog)
 
-- Explorer: outline the cells of a target table that changed since the day before; more presets from the plan
-  ("run it twice", "coach carousel", "the rename", "label drift", "partial failure", "the silent zero", "markup
-  drift"; Phase 7). Facts found for them: with the table found by header names but the columns by position,
-  2019–2022 fetch team pages that do not exist (404s); by header names everywhere, the team keyed by name grows
-  to 35 rows through the renames, and 2022 loads 0 league championships for nearly every team (the "(6)" form).
+- Explorer: outline the cells of a target table that changed since the day before; a "Reference" preset
+  (every fix at once, with its own story); synthetic 429/timeout presets (retries and backoff, the hang
+  without a timeout); a 404 preset (table found by header names, columns read by position: 2019–2022 fetch team
+  pages that do not exist); B in A/B compare with its own settings instead of a setup.
 
 - `extract-web/table-grid`: the 2019/2020 layout (no Conference column, the conference as a `colspan=8` row) as a
   second example; a colspan example; `pd.read_html` on the same table in the Python panel.
