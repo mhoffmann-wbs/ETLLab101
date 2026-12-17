@@ -176,7 +176,7 @@
 	<p class="status" aria-live="polite">{status}</p>
 
 	{#if current}
-		<section aria-label={L.checks}>
+		<section>
 			<h3>{L.checks}</h3>
 			<ul class="cards">
 				{#each current.checks as r (r.rule)}
@@ -213,7 +213,7 @@
 		</section>
 	{/if}
 
-	<section aria-label={L.matrix}>
+	<section>
 		<h3>{L.matrix}</h3>
 		<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 		<div class="scroll" role="region" aria-label={L.matrix} tabindex="0">
