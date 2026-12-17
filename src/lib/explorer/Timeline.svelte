@@ -23,6 +23,9 @@
 
 	const status = $derived.by(() => {
 		if (session.error) return fill(T.failed, { error: session.error });
+		if (session.stepping) {
+			return fill(T.stepping, { n: session.shown + 1, day: session.days[session.shown] });
+		}
 		const next = session.days[session.results.length];
 		if (session.busy && next) {
 			return fill(session.results.length === 0 ? T.runningFirst : T.running, { day: next });

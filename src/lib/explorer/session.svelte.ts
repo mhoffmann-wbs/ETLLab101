@@ -8,6 +8,7 @@ import { readTables, runPipeline, type DayResult, type RunContext } from '#lib/e
 import type { WorldEvent } from '#lib/etl/sources/world.ts';
 import type { PipelineConfig } from '#lib/etl/types.ts';
 import type { Dialect } from '#lib/sql/types.ts';
+import { nodeAtStep, playerSteps } from './captions.ts';
 import { LAST_STEP, type NodeId, type ToggleId } from './layout.ts';
 import { DAYS, PRESETS, type Preset } from './presets.ts';
 
@@ -29,6 +30,8 @@ export class ExplorerSession {
 	error = $state<string | null>(null);
 	/** The last start-over came from a change to the pipeline, not from a button. */
 	restarted = $state(false);
+	/** Step by step: playback waits for next/prev instead of moving on by itself. */
+	manual = $state(false);
 
 	private dialect: Dialect = 'postgres';
 	private queue: Promise<unknown> = Promise.resolve();
@@ -46,6 +49,10 @@ export class ExplorerSession {
 	}
 	get previous(): DayResult | null {
 		return this.results[this.shown - 1] ?? null;
+	}
+	/** The steps the player stops at for the pipeline on the canvas. */
+	get steps(): number[] {
+		return playerSteps(this.config);
 	}
 	get edited(): boolean {
 		return JSON.stringify(this.config) !== JSON.stringify(this.preset.config);
@@ -101,11 +108,11 @@ export class ExplorerSession {
 		this.runUntil(DAYS.length - 1);
 	}
 
-	/** Shows a day that has run, or runs every day up to it. */
+	/** Shows a day that has run (from its first step when stepping), or runs every day up to it. */
 	show(index: number) {
 		if (index < this.results.length) {
 			this.shown = index;
-			this.step = Infinity;
+			this.goTo(this.manual ? this.steps[0] : Infinity);
 		} else this.runUntil(index);
 	}
 
@@ -113,6 +120,44 @@ export class ExplorerSession {
 		this.skipping = true;
 		this.step = Infinity;
 		this.wake?.();
+	}
+
+	/** Switches step by step on (from the start of the day shown) or off (to the end). */
+	setManual(on: boolean) {
+		this.manual = on;
+		if (on && this.result) this.goTo(this.steps[0]);
+		else if (!on) this.goTo(Infinity);
+	}
+
+	next() {
+		this.goTo(this.steps.find((s) => s > this.step) ?? Infinity);
+	}
+
+	prev() {
+		const steps = this.steps;
+		const before = this.step === Infinity ? steps.at(-1) : steps.findLast((s) => s < this.step);
+		this.goTo(before ?? steps[0]);
+	}
+
+	first() {
+		this.goTo(this.steps[0]);
+	}
+
+	/** To the end of the day shown (unlike skip, the next day is still played step by step). */
+	last() {
+		this.goTo(Infinity);
+	}
+
+	/** Waiting for the reader to step through a day that has just run. */
+	get stepping(): boolean {
+		return this.manual && this.busy && this.step !== Infinity;
+	}
+
+	/** Moves the playback; the inspector follows the piece the step lights. Infinity ends it. */
+	private goTo(step: number) {
+		this.step = step;
+		if (step === Infinity) this.wake?.();
+		else if (this.manual) this.selected = nodeAtStep(step);
 	}
 
 	private runUntil(last: number) {
@@ -162,12 +207,19 @@ export class ExplorerSession {
 		return this.context.ctx;
 	}
 
-	/** Moves the data along the canvas one edge at a time (not at all with reduced motion). */
+	/**
+	 * Moves the data along the canvas one edge at a time (not at all with reduced motion). Step by
+	 * step (also when switched on half-way), it waits until the reader has stepped to the end or
+	 * skipped.
+	 */
 	private async animate(gen: number) {
+		if (this.skipping) return;
+		if (this.manual) return this.waitForReader();
 		const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-		if (reduced || this.skipping) return;
+		if (reduced) return;
 		for (let s = 1; s <= LAST_STEP + 1; s++) {
 			if (gen !== this.generation || this.skipping) return;
+			if (this.manual) return this.waitForReader();
 			this.step = s;
 			await new Promise<void>((resolve) => {
 				const timer = setTimeout(done, STEP_MS);
@@ -180,5 +232,11 @@ export class ExplorerSession {
 		}
 		this.wake = null;
 		if (gen === this.generation) this.step = Infinity;
+	}
+
+	private async waitForReader() {
+		if (this.step === Infinity || !this.steps.includes(this.step)) this.goTo(this.steps[0]);
+		await new Promise<void>((resolve) => (this.wake = resolve));
+		this.wake = null;
 	}
 }

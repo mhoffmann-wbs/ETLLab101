@@ -5,6 +5,7 @@
 	import Inspector from '#lib/explorer/Inspector.svelte';
 	import { presetGroups, PRESETS } from '#lib/explorer/presets.ts';
 	import { ExplorerSession } from '#lib/explorer/session.svelte.ts';
+	import StepPlayer from '#lib/explorer/StepPlayer.svelte';
 	import { text } from '#lib/explorer/text.ts';
 	import Timeline from '#lib/explorer/Timeline.svelte';
 	import { t } from '#lib/i18n/index.ts';
@@ -92,6 +93,7 @@ ORDER BY t.team_name;`;
 			{L}
 			{lang}
 		/>
+		<StepPlayer {session} {L} {lang} />
 		<Timeline {session} {L} {lang} />
 	</section>
 

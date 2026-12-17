@@ -117,7 +117,9 @@ const en = {
 		failed: 'The run could not finish: {error}',
 		rows: 'Rows after each day',
 		table: 'Table',
-		changedConfig: 'You changed the pipeline, so the runs start over.'
+		changedConfig: 'You changed the pipeline, so the runs start over.',
+		stepping:
+			'Day {n} ({day}), step by step: ▶ moves on, and the next day runs after the last step.'
 	},
 	inspector: {
 		settings: 'Settings',
@@ -188,6 +190,55 @@ const en = {
 		statements: '{ok} of {n} statements ran without error.',
 		mysql: 'MySQL is shown, PostgreSQL ran.',
 		shown: 'The first {n} statements:'
+	},
+	player: {
+		toggle: 'Step by step',
+		hint: 'Run a day, then walk through it one piece at a time with ◀ ▶.',
+		label: 'Step-by-step player',
+		step: 'Step {i} of {n}',
+		first: 'First step',
+		prev: 'Previous step',
+		next: 'Next step',
+		last: 'Last step',
+		replay: 'Replay',
+		tables: 'The tables',
+		source:
+			'Day {n}, {day}. The pipeline reads the pages as they were on that day: the NFL page, then one page per team it lists.',
+		fetchBlocked:
+			'The first request, for the NFL page, is answered {status}. Without that page the pipeline cannot know which team pages exist, so nothing else is asked for.',
+		fetchHang:
+			'A request never gets an answer and there is no timeout: the run waits forever and ends here. Nothing after Fetch runs.',
+		fetch: '{sent} requests go out, {s} s of simulated time.',
+		fetchOne: 'One request goes out, {s} s of simulated time.',
+		fetchFailed: ' {n} pages could not be fetched.',
+		fetchRetried: ' {n} pages needed more than one attempt.',
+		extractNoPage: 'There is no NFL page, so there is nothing to extract.',
+		extractNoTable:
+			'The teams table is not where this extractor looks for it. Without teams there is nothing to read, and the run goes on with empty hands.',
+		extract: 'The teams table lists {teams} teams, and each team page is read for its infobox.',
+		extractNoInfobox: ' On {n} pages no infobox is found: every field of those teams stays NULL.',
+		extractUnknown: ' {n} labels map to no field and are skipped: {labels}.',
+		transformEmpty: 'Nothing came out of Extract, so the four tables are empty.',
+		transform:
+			'The records become four tables: {teams} rows for teams and conferences, {personnel} for personnel, {championships} for championships.',
+		transformRenamed: ' {n} conference names are shortened (“{from}” → “{to}”).',
+		validateClean: 'Every rule passes.',
+		validate: 'Rule hits ({n}): {rules}.',
+		validateQuarantine: ' {n} rows are kept out of the load.',
+		validateWarn: ' The rules only warn, so every row goes on to the load.',
+		validateStop: ' A rule set to stop ends the run before anything is written.',
+		loadOff: 'Load is switched off: nothing is written, and the tables keep what they had.',
+		loadStopped: 'Validation stopped the run: nothing is written.',
+		loadNothing: 'There are no rows to load.',
+		load: '{n} SQL statements run.',
+		loadCommitted: ' All of them succeed, and the load is committed.',
+		loadOk: ' All of them succeed.',
+		loadFailed: ' Statement {i} fails ({team}): {error}.',
+		loadDropped: ' The connection drops after {i} statements.',
+		loadRolledBack: ' The transaction rolls everything back: the tables are as before this run.',
+		loadPartial: ' Without a transaction, what ran so far stays written: a partial load.',
+		tablesLine: 'After the run: {list}.',
+		tableCount: '{table} {n} ({delta})'
 	},
 	tableDetail: {
 		after: '{n} rows after {day}.',
@@ -393,7 +444,9 @@ const de: Text = {
 		failed: 'Der Lauf konnte nicht beendet werden: {error}',
 		rows: 'Zeilen nach jedem Tag',
 		table: 'Tabelle',
-		changedConfig: 'Du hast die Pipeline geändert, also beginnen die Läufe von vorn.'
+		changedConfig: 'Du hast die Pipeline geändert, also beginnen die Läufe von vorn.',
+		stepping:
+			'Tag {n} ({day}), Schritt für Schritt: ▶ geht weiter, und nach dem letzten Schritt läuft der nächste Tag.'
 	},
 	inspector: {
 		settings: 'Einstellungen',
@@ -464,6 +517,58 @@ const de: Text = {
 		statements: '{ok} von {n} Statements liefen ohne Fehler.',
 		mysql: 'Gezeigt wird MySQL, gelaufen ist PostgreSQL.',
 		shown: 'Die ersten {n} Statements:'
+	},
+	player: {
+		toggle: 'Schritt für Schritt',
+		hint: 'Lass einen Tag laufen und geh ihn dann mit ◀ ▶ Stück für Stück durch.',
+		label: 'Schritt-für-Schritt-Player',
+		step: 'Schritt {i} von {n}',
+		first: 'Erster Schritt',
+		prev: 'Voriger Schritt',
+		next: 'Nächster Schritt',
+		last: 'Letzter Schritt',
+		replay: 'Noch einmal',
+		tables: 'Die Tabellen',
+		source:
+			'Tag {n}, {day}. Die Pipeline liest die Seiten so, wie sie an diesem Tag waren: die NFL-Seite, dann eine Seite pro Team, das dort steht.',
+		fetchBlocked:
+			'Die erste Anfrage, für die NFL-Seite, wird mit {status} beantwortet. Ohne diese Seite weiß die Pipeline nicht, welche Teamseiten es gibt, also fragt sie nichts weiter an.',
+		fetchHang:
+			'Eine Anfrage bekommt nie eine Antwort, und es gibt kein Timeout: Der Lauf wartet ewig und endet hier. Nach Fetch läuft nichts mehr.',
+		fetch: '{sent} Anfragen gehen raus, {s} s simulierte Zeit.',
+		fetchOne: 'Eine Anfrage geht raus, {s} s simulierte Zeit.',
+		fetchFailed: ' {n} Seiten konnten nicht geladen werden.',
+		fetchRetried: ' {n} Seiten brauchten mehr als einen Versuch.',
+		extractNoPage: 'Es gibt keine NFL-Seite, also gibt es nichts zu extrahieren.',
+		extractNoTable:
+			'Die Teamtabelle ist nicht dort, wo dieser Extraktor sie sucht. Ohne Teams gibt es nichts zu lesen, und der Lauf geht mit leeren Händen weiter.',
+		extract:
+			'Die Teamtabelle nennt {teams} Teams, und auf jeder Teamseite wird die Infobox gelesen.',
+		extractNoInfobox:
+			' Auf {n} Seiten wird keine Infobox gefunden: Jedes Feld dieser Teams bleibt NULL.',
+		extractUnknown: ' {n} Labels passen zu keinem Feld und werden übersprungen: {labels}.',
+		transformEmpty: 'Aus Extract kam nichts, also sind die vier Tabellen leer.',
+		transform:
+			'Aus den Datensätzen werden vier Tabellen: {teams} Zeilen für teams und conferences, {personnel} für personnel, {championships} für championships.',
+		transformRenamed: ' {n} Conference-Namen werden gekürzt („{from}“ → „{to}“).',
+		validateClean: 'Jede Regel ist erfüllt.',
+		validate: 'Regelverstöße ({n}): {rules}.',
+		validateQuarantine: ' {n} Zeilen bleiben aus dem Laden draußen.',
+		validateWarn: ' Die Regeln warnen nur, also geht jede Zeile weiter zum Laden.',
+		validateStop: ' Eine Regel auf Stopp beendet den Lauf, bevor etwas geschrieben wird.',
+		loadOff:
+			'Load ist ausgeschaltet: Nichts wird geschrieben, und die Tabellen behalten, was sie hatten.',
+		loadStopped: 'Die Validierung hat den Lauf gestoppt: Nichts wird geschrieben.',
+		loadNothing: 'Es gibt keine Zeilen zum Laden.',
+		load: '{n} SQL-Statements laufen.',
+		loadCommitted: ' Alle gelingen, und das Laden wird committet.',
+		loadOk: ' Alle gelingen.',
+		loadFailed: ' Statement {i} scheitert ({team}): {error}.',
+		loadDropped: ' Die Verbindung bricht nach {i} Statements ab.',
+		loadRolledBack: ' Die Transaktion rollt alles zurück: Die Tabellen sind wie vor diesem Lauf.',
+		loadPartial: ' Ohne Transaktion bleibt geschrieben, was bis dahin lief: ein halber Load.',
+		tablesLine: 'Nach dem Lauf: {list}.',
+		tableCount: '{table} {n} ({delta})'
 	},
 	tableDetail: {
 		after: '{n} Zeilen nach dem {day}.',
