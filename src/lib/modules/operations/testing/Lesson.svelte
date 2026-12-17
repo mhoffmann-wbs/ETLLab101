@@ -464,6 +464,9 @@
 		font-size: 0.88rem;
 		color: var(--ink);
 	}
+	.list li {
+		min-width: 0;
+	}
 	.list li.failed {
 		padding-left: 0.5rem;
 		border-left: 3px solid var(--critical);
@@ -483,8 +486,8 @@
 		background: var(--surface-2);
 		border: 1px solid var(--grid);
 		border-radius: 4px;
-		overflow-x: auto;
 		font-size: 0.75rem;
-		white-space: pre;
+		white-space: pre-wrap;
+		overflow-wrap: anywhere;
 	}
 </style>
