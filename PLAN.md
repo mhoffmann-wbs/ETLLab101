@@ -175,7 +175,7 @@ head coaches change every day (Patriots: Belichick → Mayo → Vrabel). One cap
       "62001 championships" (glued text: 10 range warnings, loaded anyway; quarantine → 22 rows). a11y: zero
       violations idle and after a run (every inspector view, light/dark, EN/DE); narrow widths scroll the canvas
 
-### Phase 6 – Chapters 3–5
+### Phase 6 – Chapters 3–5 ✅ (2026-12-16)
 
 - [x] Chapter 3 complete (2026-12-16), each module's data derived from the snapshots and pinned (text claims,
       pandas output, SQL on both engines): `footnotes` (owner cells of 2026: `\[\d+\]` removes 0 of 18 markers,
@@ -220,7 +220,7 @@ head coaches change every day (Patriots: Belichick → Mayo → Vrabel). One cap
       per preset is pinned in `compare.test.ts`. a11y: zero violations with the player, the scoreboard and a
       compare open (light/dark, EN/DE)
 
-### Phase 8 – Chapters 6–7 & polish ✓
+### Phase 8 – Chapters 6–7 & polish ✅ (2026-12-17)
 
 - [x] Chapter 6 complete (2026-12-17), every fact pinned (both engines where SQL runs, pandas via `runSnippet`):
       `rules` (six runs of the reference with one setting changed, five checks on the rows before the load: count,
