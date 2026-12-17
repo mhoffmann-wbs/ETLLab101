@@ -273,7 +273,39 @@ head coaches change every day (Patriots: Belichick → Mayo → Vrabel). One cap
       third column is the city, 34 requests answer 404, team count 34 stops the load, empty tables until 2024. The
       404s are the World's (only saved pages exist; live Wikipedia would send the town's page), and the story says so
 - [ ] Engine options (design pass first: they change the Trace/config contract and the schema): SCD2 with
-      `valid_from`/`valid_to`, a franchise key by `pageid`, bulk inserts in the load
+      `valid_from`/`valid_to`, a franchise key by `pageid`, bulk inserts in the load. Design (2026-12-17, proposed):
+  - [ ] **Schema per config.** The target schema stays exactly as it is for every existing config, so no lesson,
+        pin or `SELECT *` changes. `schemaScript(dialect, options?)` adds columns only for the new options
+        (`teams.page_id`, personnel `valid_from`/`valid_to`); `Db.reset(options?)` takes them, and `runTimeline`
+        and the Explorer session pass `schemaOptions(config)`. A config change already starts the runs over, so a
+        new schema never meets old rows. `compare.ts` skips the bookkeeping columns as it skips `extraction_date`.
+  - [ ] **Bulk load**: `LoadConfig.rowsPerStatement: 1 | 32` (default 1, so `DROP_AFTER` and every statement count
+        stay). With 32, one multi-row statement per table, built like `load/bulk`'s `planBulk` but for every
+        strategy: upsert as `INSERT … VALUES … ON CONFLICT` (teams) and `INSERT … SELECT … FROM (VALUES …) AS v
+    JOIN teams … WHERE true ON CONFLICT` (children; SQLite needs the `WHERE`), personnel "changes" as one
+        `NOT EXISTS` against `v`, "latest" as one `DELETE … WHERE team_id IN (…)`. Renames stay single UPDATEs.
+        Trace: `Statement.teams?: string[]` for a statement that covers several teams (`team` stays null);
+        the inspector and captions name the table then. New dialect notes only where a claim is new, pinned on
+        both engines. Lesson for the Explorer: ~6 statements instead of 130; with the connection drop and no
+        transaction, a whole table is lost or kept, never half of one
+  - [ ] **Franchise key by page id**: `keyBy: 'name' | 'franchise' | 'pageid'`. `franchise` keeps the hand-kept
+        `FRANCHISES` list; `pageid` asks the source instead: after the teams table, one API request
+        (`prop=revisions`, up to 50 titles, the request the saved API answers; the World routes `/w/api.php`
+        to `wikiApi`) gives each title its `pageid`, which stays the same through a rename (Raiders 22312,
+        Washington 33673 on every day). Schema: `teams.page_id INT UNIQUE`; teams upsert `ON CONFLICT (page_id)`
+        and also updates `team_name`; children find `team_id` by `page_id`. Trace: `TeamExtract.pageid`, the
+        API request in `FetchDetail.requests` like any other (34 requests a day instead of 33). A title the API
+        does not know (`missing`) gets no page id, and its rows are kept out with a log line
+  - [ ] **SCD2 on personnel**: `personnel: 'append' | 'changes' | 'latest' | 'scd2'`. Personnel is where history
+        matters, and its rows hang off `team_id` without children of their own, so versions break no foreign key
+        (SCD2 on `teams` would need a version key the three child tables cannot point at; teams history goes to
+        the backlog as a separate history table). Schema with `scd2`: `valid_from`, `valid_to` instead of
+        `extraction_date`; per team, an UPDATE closes the open row when a value changed (`valid_to = day`), then
+        the new row is inserted with `valid_to` NULL. Point-in-time query: `valid_from <= d AND (valid_to IS
+    NULL OR valid_to > d)`. With the date guard (`valid_from < day`), a late backfill no longer overwrites
+        newer rows (link `operations/backfill`)
+  - [ ] Each option: settings in the inspector (EN/DE), log codes in `text.ts`, one preset only where something
+        goes wrong with the option off (e.g. a rename the hand-kept list misses), pinned on both engines
 - [ ] Second examples for the modules, from the backlog below, one module at a time
 
 ## Additional examples (backlog)
