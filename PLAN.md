@@ -220,7 +220,7 @@ head coaches change every day (Patriots: Belichick → Mayo → Vrabel). One cap
       per preset is pinned in `compare.test.ts`. a11y: zero violations with the player, the scoreboard and a
       compare open (light/dark, EN/DE)
 
-### Phase 8 – Chapters 6–7 & polish
+### Phase 8 – Chapters 6–7 & polish ✓
 
 - [x] Chapter 6 complete (2026-12-17), every fact pinned (both engines where SQL runs, pandas via `runSnippet`):
       `rules` (six runs of the reference with one setting changed, five checks on the rows before the load: count,
@@ -247,7 +247,8 @@ head coaches change every day (Patriots: Belichick → Mayo → Vrabel). One cap
 - [x] Each chapter's own `ChapterArt` (the `BORROWED` map is gone): a record through E/T/L, a table lifted out of a
       page, three sources into one table, marks removed from a column, a wide table split by its key, staging rows
       upserted, a failing row set aside, runs on a time axis with a retry
-- [ ] Full a11y audit (light/dark, EN/DE, W=500), deploy
+- [x] Full a11y audit (light/dark, EN/DE, W=500), deploy (2026-12-17): axe finds no violations on all 90 pages in
+      both themes, nor on the lesson pages after a run at W=500; deployed to https://mhoffmann-wbs.github.io/ETLLab101/
 
 ## Additional examples (backlog)
 
