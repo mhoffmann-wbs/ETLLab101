@@ -40,8 +40,8 @@ infoboxes had no stadium row then. That is true, and after the first week nobody
 
 </TryThis>
 
-What a failing check should do (only report it, keep the row out of the load, or stop the run) is the topic of the
-next module. The Explorer's Validate node has eight such rules, each with that choice. Where these bugs come
+What a failing check should do (only report it, keep the row out of the load, or stop the run) is the topic of
+the next module, <ModuleLink to="quality/quarantine" />. The Explorer's Validate node has eight such rules, each with that choice. Where these bugs come
 from is in <ModuleLink to="extract-web/html-selectors" />, <ModuleLink to="extract-web/text-pitfalls" /> and <ModuleLink to="cleaning/missing-values" />.
 
 **Takeaway:** a pipeline needs checks on its rows and checks on the batch as a whole. Row checks pass on an empty

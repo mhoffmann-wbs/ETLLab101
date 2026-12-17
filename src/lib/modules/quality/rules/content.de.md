@@ -46,7 +46,7 @@ liest es niemand mehr.
 </TryThis>
 
 Was eine fehlgeschlagene Prüfung tun soll (nur melden, die Zeile aus dem Load heraushalten oder den Lauf stoppen),
-behandelt das nächste Modul. Der Validate-Knoten im Explorer hat acht solche Regeln, jede mit dieser Wahl.
+behandelt <ModuleLink to="quality/quarantine" />. Der Validate-Knoten im Explorer hat acht solche Regeln, jede mit dieser Wahl.
 Woher diese Fehler kommen, steht in <ModuleLink to="extract-web/html-selectors" />,
 in <ModuleLink to="extract-web/text-pitfalls" /> und in <ModuleLink to="cleaning/missing-values" />.
 
