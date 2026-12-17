@@ -33,10 +33,11 @@ export const LINKS: Record<NodeId, string[]> = {
 		'load/upsert',
 		'load/history',
 		'load/transactions',
-		'pipelines/idempotency'
+		'pipelines/idempotency',
+		'operations/incremental'
 	],
 	teams: [...TABLES, 'quality/reconciliation'],
 	conferences: TABLES,
-	personnel: [...TABLES, 'load/history'],
+	personnel: [...TABLES, 'load/history', 'operations/backfill'],
 	championships: TABLES
 };

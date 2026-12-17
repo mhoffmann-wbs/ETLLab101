@@ -232,7 +232,18 @@ head coaches change every day (Patriots: Belichick → Mayo → Vrabel). One cap
       `reconciliation` (reference / keyed by name / names not cleaned over five days: pages, teams and
       championships against the source, extra and missing keys, SQL anti-join on the lessons db, pandas outer merge
       with `indicator`). Explorer links: validate and quarantine → the four modules, teams → reconciliation
-- [ ] Chapter 7 (operations modules)
+- [x] Chapter 7 complete (2026-12-17), every fact pinned: `incremental` (full reload vs revision watermark vs
+      row hash between the snapshot days: 33 changed pages on every step, the hash writes 56/52/66/75 of 128 rows,
+      the Jets' colors change only in case), `run-log` (four weeks of five runs: quiet, slow day with retries,
+      partial load, silent zero; five alerts on the log; the log as a SQL table), `dags` (ten tasks with
+      dependencies, failures skip what depends on them, measured cost of rerunning all vs only what did not
+      succeed, `graphlib`), `backfill` (the run of 2022 failed: skip loses 18 sets of people, a late backfill
+      writes 211 older values over the current tables and adds 11 repeated personnel rows, rerunning the last day
+      fixes the current tables, a rebuild costs 9 runs; the date guard in Python), `testing` (unit tests on
+      hand-written HTML, golden tests on the saved pages, data tests on the 2026 run, against six real bugs; only
+      the glued text gets past the saved pages). Retries & backoff are covered by `extract-web/http-requests`
+      and mentioned in `dags` (task retries), so they got no module of their own. Explorer links: load →
+      incremental, personnel → backfill
 - [ ] Each chapter's own `ChapterArt` (replace the `BORROWED` map)
 - [ ] Full a11y audit (light/dark, EN/DE, W=500), deploy
 
@@ -252,6 +263,15 @@ head coaches change every day (Patriots: Belichick → Mayo → Vrabel). One cap
   stops the run in the Explorer.
 - `quality/reconciliation`: a day where the count balances by chance (one missing, one extra) and only the keys
   tell; reconciling `personnel` rows written against the changes the run detected.
+
+- `operations/incremental`: a watermark on `extraction_date` in SQL; deletes in the source (a team that leaves).
+- `operations/run-log`: the log written by the Explorer for every run; alert fatigue (thresholds that fire too
+  often).
+- `operations/dags`: tasks that run in parallel and the time it saves; sensors (wait for the source to change).
+- `operations/backfill`: the date guard as a condition on the upsert, with a `valid_from` column on the current
+  tables; backfilling a range of days in parallel vs in order.
+- `operations/testing`: a property-based test (any infobox with a count must give that count); turning a
+  production incident into a golden test step by step.
 
 - `extract-web/table-grid`: the 2019/2020 layout (no Conference column, the conference as a `colspan=8` row) as a
   second example; a colspan example; `pd.read_html` on the same table in the Python panel.
