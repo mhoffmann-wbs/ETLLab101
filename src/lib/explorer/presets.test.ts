@@ -1,6 +1,6 @@
 // The stories the presets tell (their `notice` and `tryThis`), run day after day on both engines.
 import { afterAll, describe, expect, it } from 'vitest';
-import { cloneConfig } from '#lib/etl/config.ts';
+import { cloneConfig, schemaOptions } from '#lib/etl/config.ts';
 import { runTimeline, type DayResult } from '#lib/etl/pipeline.ts';
 import { nodeContext, snapshotIndex } from '#lib/etl/testing.ts';
 import type { PipelineConfig, StageId, TableName } from '#lib/etl/types.ts';
@@ -24,6 +24,10 @@ it('the reference is a preset of its own and the first setup, listed once', () =
 	expect(getPreset('reference')!.config).toEqual(REFERENCE);
 	expect(SETUPS[0].id).toBe('reference');
 	expect(SETUPS.map((s) => s.id).sort()).toEqual(PRESETS.map((p) => p.id).sort());
+});
+
+it('every preset runs on the notebook’s schema (no extra columns)', () => {
+	for (const p of PRESETS) expect(schemaOptions(p.config), p.id).toEqual({});
 });
 
 it('the days are the snapshot days, and every preset is complete', () => {

@@ -3,7 +3,7 @@ import type { Dialect } from '../types.ts';
 /**
  * The target schema of the NFL pipeline (the four tables of the notebook), created empty: the
  * pipeline fills them. Per dialect only the auto-increment key differs (MySQL is notes mode and
- * runs the PostgreSQL text).
+ * runs the PostgreSQL text). Without options it is the notebook's schema, which every lesson uses.
  */
 export const targetTables = ['teams', 'conferences', 'personnel', 'championships'] as const;
 
@@ -13,10 +13,25 @@ function autoId(dialect: Dialect): string {
 	return 'INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY';
 }
 
-export function schemaScript(dialect: Dialect): string {
+/**
+ * Columns that only some pipeline configs need (see `schemaOptions` in etl/config.ts). Each one left
+ * out (or false) keeps the notebook's schema for that table.
+ */
+export interface SchemaOptions {
+	/** `teams.page_id`: the Wikipedia page id, a key that stays the same through a rename. */
+	pageId?: boolean;
+	/** personnel as SCD2: `valid_from` / `valid_to` instead of `extraction_date`. */
+	scd2?: boolean;
+}
+
+export function schemaScript(dialect: Dialect, options: SchemaOptions = {}): string {
 	const id = autoId(dialect);
+	const pageId = options.pageId ? '\n  page_id INT UNIQUE,' : '';
+	const dates = options.scd2
+		? 'valid_from DATE NOT NULL,\n  valid_to DATE'
+		: 'extraction_date DATE';
 	return `CREATE TABLE teams (
-  team_id ${id},
+  team_id ${id},${pageId}
   team_name VARCHAR(255) NOT NULL UNIQUE,
   city VARCHAR(255),
   state VARCHAR(255),
@@ -38,7 +53,7 @@ CREATE TABLE personnel (
   president TEXT,
   head_coach TEXT,
   general_manager TEXT,
-  extraction_date DATE
+  ${dates}
 );
 CREATE TABLE championships (
   team_id INT PRIMARY KEY REFERENCES teams (team_id),
@@ -49,6 +64,6 @@ CREATE TABLE championships (
 }
 
 /** Script a fresh database starts with. */
-export function datasetScript(dialect: Dialect): string {
-	return schemaScript(dialect);
+export function datasetScript(dialect: Dialect, options: SchemaOptions = {}): string {
+	return schemaScript(dialect, options);
 }

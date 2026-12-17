@@ -1,6 +1,7 @@
 // The contract of the ETL engine: the config a pipeline runs with and the Trace it returns.
 // Pure data, no UI: the Explorer and the modules only render these.
 
+import type { SchemaOptions } from '#lib/sql/dataset/index.ts';
 import type { Dialect, ExecOutcome } from '#lib/sql/types.ts';
 
 // ---------------------------------------------------------------------------------------------
@@ -284,6 +285,6 @@ export interface Trace {
 /** The database a pipeline loads into: one of the named browser databases, or a Node engine in tests. */
 export interface Db {
 	exec(sql: string): Promise<ExecOutcome>;
-	/** Back to the empty target schema. */
-	reset(): Promise<void>;
+	/** Back to the empty target schema, with the columns `schema` adds (see `schemaOptions`). */
+	reset(schema?: SchemaOptions): Promise<void>;
 }

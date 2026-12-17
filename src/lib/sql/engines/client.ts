@@ -1,5 +1,6 @@
 // Browser-side access to the engine worker. The worker is created on the first call, never during
 // prerendering, so components may import this module freely.
+import type { SchemaOptions } from '../dataset/index.ts';
 import type { DbName, ExecOutcome, Runnable } from '../types.ts';
 import type { WorkerRequest, WorkerResponse } from './engine.worker.ts';
 
@@ -54,9 +55,16 @@ export async function runSql(
 	return { ok: false, error: r.type === 'error' ? r.error : 'Unexpected response', ms: 0 };
 }
 
-/** Restores the empty target schema in one database, undoing every change made so far. */
-export async function resetDatabase(dialect: Runnable, db: DbName = 'lessons'): Promise<void> {
-	const r = await send({ type: 'reset', dialect, db });
+/**
+ * Restores the empty target schema in one database, undoing every change made so far. `schema`
+ * adds the columns some pipeline configs need; a later `fresh` run goes back to the plain schema.
+ */
+export async function resetDatabase(
+	dialect: Runnable,
+	db: DbName = 'lessons',
+	schema: SchemaOptions = {}
+): Promise<void> {
+	const r = await send({ type: 'reset', dialect, db, schema });
 	started.add(`${dialect}/${db}`);
 	if (r.type === 'error') throw new Error(r.error);
 }

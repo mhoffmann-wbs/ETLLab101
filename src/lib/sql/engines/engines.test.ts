@@ -33,6 +33,19 @@ async function last(d: Runnable, sql: string): Promise<StatementResult> {
 	return r.results.at(-1)!;
 }
 
+/** A table's columns in the notebook's schema. */
+async function columnsOf(d: Runnable, table: string): Promise<string[]> {
+	const e = await createNodeEngine(d);
+	try {
+		await e.reset(datasetScript(d));
+		const r = await e.exec(`SELECT * FROM ${table}`);
+		if (!r.ok) throw new Error(r.error);
+		return r.results[0].columns.map((c) => c.name);
+	} finally {
+		await e.close();
+	}
+}
+
 const addTeam = (name: string, city: string) =>
 	`INSERT INTO teams (team_name, city) VALUES ('${name}', '${city}')`;
 
@@ -44,6 +57,41 @@ describe.each(both)('%s engine', (dialect) => {
 			expect(r.rows[0][0], t).toBe(0);
 			expect(r.columns[0]).toEqual({ name: 'n', kind: 'number' });
 		}
+	});
+
+	it('adds only the columns the schema options ask for, and none without them', async () => {
+		const columns = async (table: string) =>
+			only(await engines[dialect].exec(`SELECT * FROM ${table}`)).columns.map((c) => c.name);
+		const notebook = {
+			teams: ['team_id', 'team_name', 'city', 'state', 'stadium', 'established_year'],
+			personnel: ['personnel_id', 'team_id', 'owner', 'president', 'head_coach', 'general_manager']
+		};
+		expect(datasetScript(dialect, {})).toBe(datasetScript(dialect));
+		expect(datasetScript(dialect, { pageId: false, scd2: false })).toBe(datasetScript(dialect));
+
+		await fresh();
+		expect((await columns('teams')).slice(0, 6)).toEqual(notebook.teams);
+		expect(await columns('personnel')).toEqual([...notebook.personnel, 'extraction_date']);
+
+		await engines[dialect].reset(datasetScript(dialect, { pageId: true, scd2: true }));
+		const teams = await columns('teams');
+		expect(teams.slice(0, 2)).toEqual(['team_id', 'page_id']);
+		expect(teams.filter((c) => c !== 'page_id')).toEqual(await columnsOf(dialect, 'teams'));
+		expect(await columns('personnel')).toEqual([...notebook.personnel, 'valid_from', 'valid_to']);
+		// page_id is unique; NULL page ids don't collide.
+		const run = (sql: string) => engines[dialect].exec(sql);
+		expect(
+			(
+				await run(
+					`INSERT INTO teams (team_name, page_id) VALUES ('A', 1), ('B', NULL), ('C', NULL)`
+				)
+			).ok
+		).toBe(true);
+		expect((await run(`INSERT INTO teams (team_name, page_id) VALUES ('D', 1)`)).ok).toBe(false);
+		// valid_from is required.
+		const personnel = `INSERT INTO personnel (team_id, head_coach, valid_from) VALUES (1, 'X', NULL)`;
+		expect((await run(personnel)).ok).toBe(false);
+		await fresh();
 	});
 
 	it('numbers teams by itself (autoId) and reports one result per statement', async () => {

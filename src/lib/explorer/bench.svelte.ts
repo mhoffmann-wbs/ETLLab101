@@ -3,6 +3,7 @@
 // the methods from event handlers only.
 
 import { browserContext } from '#lib/etl/browser.ts';
+import { schemaOptions } from '#lib/etl/config.ts';
 import { readTables, runPipeline, type DayResult } from '#lib/etl/pipeline.ts';
 import type { WorldEvent } from '#lib/etl/sources/world.ts';
 import type { PipelineConfig } from '#lib/etl/types.ts';
@@ -22,7 +23,7 @@ export function runOnBench(
 ): Promise<DayResult[]> {
 	const run = queue.then(async () => {
 		const ctx = await browserContext(dialect, events, 'bench');
-		await ctx.db.reset();
+		await ctx.db.reset(schemaOptions(config));
 		const results: DayResult[] = [];
 		for (const day of DAYS) {
 			onDay(day);

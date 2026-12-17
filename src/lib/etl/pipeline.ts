@@ -2,6 +2,7 @@
 // nothing to work on. The UI renders traces and never re-implements a stage.
 
 import type { Cell, Dialect } from '#lib/sql/types.ts';
+import { schemaOptions } from './config.ts';
 import { extractTeamPage, teamUrl } from './extract/team.ts';
 import { extractTeamsTable } from './extract/teamsTable.ts';
 import type { ParseHtml } from './html/dom.ts';
@@ -446,7 +447,7 @@ export async function runTimeline(
 	days: string[],
 	ctx: RunContext
 ): Promise<DayResult[]> {
-	await ctx.db.reset();
+	await ctx.db.reset(schemaOptions(config));
 	const results: DayResult[] = [];
 	for (const day of days) {
 		const trace = await runPipeline(config, day, ctx);

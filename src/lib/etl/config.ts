@@ -1,3 +1,4 @@
+import type { SchemaOptions } from '#lib/sql/dataset/index.ts';
 import type { ExtractConfig, Field, PipelineConfig, RuleAction, RuleId } from './types.ts';
 
 /** The notebook's LABEL_ALIASES: every label Wikipedia has used for a field (2019–2026). */
@@ -99,6 +100,15 @@ export const ROBUST: PipelineConfig = {
 	},
 	load: { ...NOTEBOOK.load, keyBy: 'franchise', transaction: true }
 };
+
+/**
+ * The columns a config needs beyond the notebook's schema; a database a pipeline runs on is reset
+ * with them. No option needs one yet, so every config gets the notebook's schema.
+ */
+// eslint-disable-next-line @typescript-eslint/no-unused-vars -- read once an option needs a column
+export function schemaOptions(config: PipelineConfig): SchemaOptions {
+	return {};
+}
 
 /** A deep copy, so callers can change a config without touching the shared presets. */
 export function cloneConfig(config: PipelineConfig): PipelineConfig {

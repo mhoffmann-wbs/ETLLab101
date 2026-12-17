@@ -3,7 +3,7 @@
 // or the dialect starts over. Call the methods from event handlers or effects only (browser code).
 
 import { browserContext } from '#lib/etl/browser.ts';
-import { cloneConfig } from '#lib/etl/config.ts';
+import { cloneConfig, schemaOptions } from '#lib/etl/config.ts';
 import { readTables, runPipeline, type DayResult, type RunContext } from '#lib/etl/pipeline.ts';
 import type { WorldEvent } from '#lib/etl/sources/world.ts';
 import type { PipelineConfig } from '#lib/etl/types.ts';
@@ -105,7 +105,8 @@ export class ExplorerSession {
 		this.wake?.();
 		if (this.dirty) {
 			this.dirty = false;
-			this.enqueue(async () => (await this.ctx()).db.reset());
+			const schema = schemaOptions($state.snapshot(this.config));
+			this.enqueue(async () => (await this.ctx()).db.reset(schema));
 		}
 	}
 
@@ -181,7 +182,7 @@ export class ExplorerSession {
 			for (let d = this.results.length; d <= last; d++) {
 				if (gen !== this.generation) return;
 				const ctx = await this.ctx();
-				if (d === 0) await ctx.db.reset();
+				if (d === 0) await ctx.db.reset(schemaOptions(config));
 				this.dirty = true;
 				const trace = await runPipeline(config, DAYS[d], ctx);
 				const tables = await readTables(ctx.db);

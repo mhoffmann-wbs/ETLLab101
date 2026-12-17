@@ -274,7 +274,8 @@ head coaches change every day (Patriots: Belichick → Mayo → Vrabel). One cap
       404s are the World's (only saved pages exist; live Wikipedia would send the town's page), and the story says so
 - [ ] Engine options (design pass first: they change the Trace/config contract and the schema): SCD2 with
       `valid_from`/`valid_to`, a franchise key by `pageid`, bulk inserts in the load. Design (2026-12-17, proposed):
-  - [ ] **Schema per config.** The target schema stays exactly as it is for every existing config, so no lesson,
+  - [x] **Schema per config** (2026-12-17; `SchemaOptions` `pageId`/`scd2`, both engines pinned in `engines.test.ts`;
+        every preset pinned to `{}`). The target schema stays exactly as it is for every existing config, so no lesson,
         pin or `SELECT *` changes. `schemaScript(dialect, options?)` adds columns only for the new options
         (`teams.page_id`, personnel `valid_from`/`valid_to`); `Db.reset(options?)` takes them, and `runTimeline`
         and the Explorer session pass `schemaOptions(config)`. A config change already starts the runs over, so a
@@ -282,7 +283,7 @@ head coaches change every day (Patriots: Belichick → Mayo → Vrabel). One cap
   - [ ] **Bulk load**: `LoadConfig.rowsPerStatement: 1 | 32` (default 1, so `DROP_AFTER` and every statement count
         stay). With 32, one multi-row statement per table, built like `load/bulk`'s `planBulk` but for every
         strategy: upsert as `INSERT … VALUES … ON CONFLICT` (teams) and `INSERT … SELECT … FROM (VALUES …) AS v
-    JOIN teams … WHERE true ON CONFLICT` (children; SQLite needs the `WHERE`), personnel "changes" as one
+JOIN teams … WHERE true ON CONFLICT` (children; SQLite needs the `WHERE`), personnel "changes" as one
         `NOT EXISTS` against `v`, "latest" as one `DELETE … WHERE team_id IN (…)`. Renames stay single UPDATEs.
         Trace: `Statement.teams?: string[]` for a statement that covers several teams (`team` stays null);
         the inspector and captions name the table then. New dialect notes only where a claim is new, pinned on
@@ -302,7 +303,7 @@ head coaches change every day (Patriots: Belichick → Mayo → Vrabel). One cap
         the backlog as a separate history table). Schema with `scd2`: `valid_from`, `valid_to` instead of
         `extraction_date`; per team, an UPDATE closes the open row when a value changed (`valid_to = day`), then
         the new row is inserted with `valid_to` NULL. Point-in-time query: `valid_from <= d AND (valid_to IS
-    NULL OR valid_to > d)`. With the date guard (`valid_from < day`), a late backfill no longer overwrites
+NULL OR valid_to > d)`. With the date guard (`valid_from < day`), a late backfill no longer overwrites
         newer rows (link `operations/backfill`)
   - [ ] Each option: settings in the inspector (EN/DE), log codes in `text.ts`, one preset only where something
         goes wrong with the option off (e.g. a rename the hand-kept list misses), pinned on both engines

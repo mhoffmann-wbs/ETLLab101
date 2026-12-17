@@ -38,7 +38,10 @@ function context(
 		world: createWorld(snapshotIndex, loadFile, events),
 		parse: parseHtml,
 		dialect: shown,
-		db: { exec: (sql) => engine.exec(sql), reset: () => engine.reset(datasetScript(dialect)) }
+		db: {
+			exec: (sql) => engine.exec(sql),
+			reset: (schema) => engine.reset(datasetScript(dialect, schema))
+		}
 	};
 }
 

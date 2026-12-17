@@ -19,7 +19,15 @@ export interface ViewRow {
 /** table → row key → row. Ids and dates are left out: they differ by design. */
 export type View = Record<TableName, Map<string, ViewRow>>;
 
-const SKIP = new Set(['team_id', 'personnel_id', 'extraction_date', 'team_name']);
+const SKIP = new Set([
+	'team_id',
+	'personnel_id',
+	'page_id',
+	'extraction_date',
+	'valid_from',
+	'valid_to',
+	'team_name'
+]);
 
 export function view(tables: Tables): View {
 	const names = new Map<Cell, string>();

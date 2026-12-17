@@ -3,7 +3,7 @@
 // Messages are answered in order per engine.
 import initSqlJs from 'sql.js';
 import sqlWasmUrl from 'sql.js/dist/sql-wasm.wasm?url';
-import { datasetScript } from '../dataset/index.ts';
+import { datasetScript, type SchemaOptions } from '../dataset/index.ts';
 import type { DbName, Engine, ExecOutcome, Runnable } from '../types.ts';
 import { createPgliteEngine } from './pglite.ts';
 import { createSqliteEngine } from './sqlite.ts';
@@ -18,7 +18,7 @@ export type WorkerRequest =
 			fresh?: boolean;
 			continueOnError?: boolean;
 	  }
-	| { id: number; type: 'reset'; dialect: Runnable; db: DbName };
+	| { id: number; type: 'reset'; dialect: Runnable; db: DbName; schema?: SchemaOptions };
 
 export type WorkerResponse =
 	| { id: number; type: 'exec'; outcome: ExecOutcome }
@@ -63,7 +63,7 @@ self.onmessage = (event: MessageEvent<WorkerRequest>) => {
 					outcome: await e.exec(req.sql, { continueOnError: req.continueOnError })
 				});
 			} else {
-				await e.reset(datasetScript(req.dialect));
+				await e.reset(datasetScript(req.dialect, req.schema));
 				post({ id: req.id, type: 'reset' });
 			}
 		} catch (err) {

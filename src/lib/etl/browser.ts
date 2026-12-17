@@ -47,7 +47,7 @@ export function browserDb(dialect: Dialect, db: DbName = 'explorer'): Db {
 	const runnable = dialect === 'sqlite' ? 'sqlite' : 'postgres';
 	return {
 		exec: (sql) => runSql(runnable, sql, db),
-		reset: () => resetDatabase(runnable, db)
+		reset: (schema) => resetDatabase(runnable, db, schema)
 	};
 }
 
