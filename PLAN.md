@@ -196,7 +196,7 @@ head coaches change every day (Patriots: Belichick → Mayo → Vrabel). One cap
       mascot / replace → FK error or a new id 4 with the mascot lost), `history` (121 change rows as versions with
       LEAD; as-of query; dates are run days), `transactions` (the real pipeline with the connection dropped after N
       of 124 statements: half 2024 / half 2026 vs rolled back; a retry heals both). Explorer links: load → the four
-      modules, personnel → history. Row-by-row vs bulk is in the backlog
+      modules, personnel → history. Row-by-row vs bulk came later (Phase 9)
 
 ### Phase 7 – Explorer complete ✅ (2026-12-17)
 
@@ -249,6 +249,22 @@ head coaches change every day (Patriots: Belichick → Mayo → Vrabel). One cap
       upserted, a failing row set aside, runs on a time axis with a retry
 - [x] Full a11y audit (light/dark, EN/DE, W=500), deploy (2026-12-17): axe finds no violations on all 90 pages in
       both themes, nor on the lesson pages after a run at W=500; deployed to https://mhoffmann-wbs.github.io/ETLLab101/
+
+### Phase 9 – Bulk loading, Explorer extras, engine options
+
+- [x] `load/bulk` (2026-12-17): row-by-row vs bulk loading, the last gap in chapter 5. The 2026 run's 128 rows go
+      into the empty tables with 1, 4, 8 or 32 rows per statement (128/32/16/4 statements; 3.84 s vs 0.12 s of round
+      trips at 30 ms) plus the measured time. A CHECK on `championships` with the glued text refuses 10 rows, and
+      each takes its statement down: 22/8/0/0 rows get in. New dialect notes `multiRowInsert`, `valuesTable` (an
+      all-NULL column is text in PostgreSQL) and `checkConstraint`, pinned on both engines. The Python panel shows
+      pandas `to_sql` with `executemany` vs `method='multi'`, which runs in one transaction (one bad row: 0 rows)
+- [ ] Explorer: a "Reference" preset (every fix at once, with its own story) and an outline on the target-table
+      cells that changed since the day before
+- [ ] Explorer: synthetic presets for 429/timeout (retries and backoff, the hang without a timeout) and 404 (2019–2022
+      fetch team pages that do not exist)
+- [ ] Engine options (design pass first: they change the Trace/config contract and the schema): SCD2 with
+      `valid_from`/`valid_to`, a franchise key by `pageid`, bulk inserts in the load
+- [ ] Second examples for the modules, from the backlog below, one module at a time
 
 ## Additional examples (backlog)
 
@@ -324,8 +340,8 @@ head coaches change every day (Patriots: Belichick → Mayo → Vrabel). One cap
   a history of `teams` (stadium, website) instead of personnel; joining a fact to the version valid on its date.
 - `load/transactions`: savepoints for per-team recovery; a staging table swapped in at the end (load beside, then
   rename); several runs at once (locks, isolation levels).
-- Row-by-row vs bulk loading (one INSERT per row, multi-row VALUES, `COPY` / `executemany`, `to_sql(chunksize=…)`):
-  a chapter-5 module still to write.
+- `load/bulk`: PostgreSQL `COPY` as a third way; a failed batch retried row by row; batching the personnel
+  `changes` rule (the NOT EXISTS per row).
 
 - `extract-sources/api-vs-scraping`: `action=parse` (rendered HTML through the API); Wikidata claims instead of
   infobox text; parsing wikitext with `mwparserfromhell`; mapping renamed templates.

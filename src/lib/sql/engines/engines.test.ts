@@ -147,6 +147,54 @@ describe('dialect notes hold in the real engines', () => {
 		await fresh();
 	});
 
+	it('multiRowInsert: one failing row and none of the statement’s rows is written', async () => {
+		await fresh();
+		for (const d of both) {
+			const bad = await engines[d].exec(
+				"INSERT INTO teams (team_name) VALUES ('Buffalo Bills'), ('Miami Dolphins'), ('Buffalo Bills')"
+			);
+			expect(bad.ok).toBe(false);
+			expect((await last(d, 'SELECT COUNT(*) FROM teams')).rows).toEqual([[0]]);
+			const good = await last(
+				d,
+				"INSERT INTO teams (team_name) VALUES ('Buffalo Bills'), ('Miami Dolphins')"
+			);
+			expect(good.rowsAffected).toBe(2);
+		}
+	});
+
+	it('valuesTable: column1, column2 …; PostgreSQL types an all-NULL column as text', async () => {
+		await fresh();
+		for (const d of both) {
+			const r = await last(
+				d,
+				"SELECT * FROM (VALUES ('Buffalo Bills', 2), ('Miami Dolphins', NULL)) AS v"
+			);
+			expect(r.columns.map((c) => c.name)).toEqual(['column1', 'column2']);
+			expect(r.rows).toEqual([
+				['Buffalo Bills', 2],
+				['Miami Dolphins', null]
+			]);
+		}
+		const insert = (value: string) =>
+			`${addTeam('Buffalo Bills', 'Orchard Park')}; INSERT INTO championships (team_id, league_championships) SELECT t.team_id, ${value} FROM (VALUES ('Buffalo Bills', NULL)) AS v JOIN teams t ON t.team_name = v.column1`;
+		expect((await engines.postgres.exec(insert('v.column2'))).ok).toBe(false);
+		await fresh();
+		expect((await engines.postgres.exec(insert('CAST(v.column2 AS INT)'))).ok).toBe(true);
+		expect((await engines.sqlite.exec(insert('v.column2'))).ok).toBe(true);
+		await fresh();
+	});
+
+	it('checkConstraint: both reject a false condition and let NULL through', async () => {
+		for (const d of both) {
+			await engines[d].exec('CREATE TABLE c (n INT CHECK (n BETWEEN 0 AND 100))');
+			expect((await engines[d].exec('INSERT INTO c VALUES (6)')).ok).toBe(true);
+			expect((await engines[d].exec('INSERT INTO c VALUES (62001)')).ok).toBe(false);
+			expect((await engines[d].exec('INSERT INTO c VALUES (NULL)')).ok).toBe(true);
+		}
+		await fresh();
+	});
+
 	it('foreignKeyCheck: SQLite checks only with the pragma on', async () => {
 		await fresh();
 		const sql =

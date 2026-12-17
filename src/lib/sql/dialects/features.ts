@@ -134,7 +134,7 @@ export const features = {
 		},
 		syntax: {
 			postgres: "UPDATE teams SET established_year = 'unknown'  → error",
-			sqlite: "UPDATE teams SET established_year = 'unknown'  → stores the text 'many'",
+			sqlite: "UPDATE teams SET established_year = 'unknown'  → stores the text 'unknown'",
 			mysql: "UPDATE teams SET established_year = 'unknown'  → error (strict mode)"
 		},
 		note: {
@@ -215,6 +215,48 @@ export const features = {
 		note: {
 			en: 'In PostgreSQL and SQLite, CREATE, ALTER and DROP are part of the transaction, and ROLLBACK undoes them. In MySQL each of them commits the open transaction first and can’t be rolled back.',
 			de: 'In PostgreSQL und SQLite gehören CREATE, ALTER und DROP zur Transaktion, und ROLLBACK macht sie rückgängig. In MySQL speichert jede dieser Anweisungen zuerst die offene Transaktion und lässt sich nicht zurückrollen.'
+		}
+	},
+	multiRowInsert: {
+		title: { en: 'Several rows in one INSERT', de: 'Mehrere Zeilen in einem INSERT' },
+		syntax: {
+			postgres: "INSERT INTO teams (team_name) VALUES ('Buffalo Bills'), ('Miami Dolphins')",
+			sqlite: "INSERT INTO teams (team_name) VALUES ('Buffalo Bills'), ('Miami Dolphins')",
+			mysql: "INSERT INTO teams (team_name) VALUES ('Buffalo Bills'), ('Miami Dolphins')"
+		},
+		note: {
+			en: 'The same in all three: a list of rows after VALUES. The statement is all or nothing, even without a transaction: if one row breaks a constraint, none of its rows is written.',
+			de: 'In allen dreien gleich: eine Liste von Zeilen nach VALUES. Die Anweisung gilt ganz oder gar nicht, auch ohne Transaktion: Verletzt eine Zeile einen Constraint, wird keine ihrer Zeilen geschrieben.'
+		}
+	},
+	valuesTable: {
+		title: {
+			en: 'A list of rows as a table (VALUES)',
+			de: 'Eine Liste von Zeilen als Tabelle (VALUES)'
+		},
+		syntax: {
+			postgres:
+				"SELECT * FROM (VALUES ('Buffalo Bills', 2), ('Miami Dolphins', NULL)) AS v  -- column1, column2",
+			sqlite:
+				"SELECT * FROM (VALUES ('Buffalo Bills', 2), ('Miami Dolphins', NULL)) AS v  -- column1, column2",
+			mysql:
+				"SELECT * FROM (VALUES ROW('Buffalo Bills', 2), ROW('Miami Dolphins', NULL)) AS v  -- column_0, column_1"
+		},
+		note: {
+			en: 'PostgreSQL and SQLite name the columns column1, column2 …; MySQL needs ROW(…) for each row and names them column_0, column_1 … PostgreSQL types a column by its values: a column of only NULLs becomes text, so CAST it before it goes into an INT column.',
+			de: 'PostgreSQL und SQLite nennen die Spalten column1, column2 …; MySQL braucht ROW(…) für jede Zeile und nennt sie column_0, column_1 … PostgreSQL bestimmt den Typ einer Spalte aus ihren Werten: Eine Spalte nur aus NULL wird text, also wandle sie mit CAST um, bevor sie in eine INT-Spalte geht.'
+		}
+	},
+	checkConstraint: {
+		title: { en: 'CHECK constraints', de: 'CHECK-Constraints' },
+		syntax: {
+			postgres: 'league_championships INT CHECK (league_championships BETWEEN 0 AND 100)',
+			sqlite: 'league_championships INT CHECK (league_championships BETWEEN 0 AND 100)',
+			mysql: 'league_championships INT CHECK (league_championships BETWEEN 0 AND 100)'
+		},
+		note: {
+			en: 'All three reject a row that makes the condition false (MySQL from 8.0.16; before that it read CHECK and ignored it). NULL makes the condition unknown, not false, so a NULL passes.',
+			de: 'Alle drei lehnen eine Zeile ab, für die die Bedingung falsch ist (MySQL ab 8.0.16; davor las es CHECK und ignorierte es). Mit NULL ist die Bedingung unbekannt, nicht falsch, also kommt NULL durch.'
 		}
 	},
 	savepoints: {
