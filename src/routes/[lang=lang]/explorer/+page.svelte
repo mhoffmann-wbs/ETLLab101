@@ -1,9 +1,12 @@
 <script lang="ts">
 	import { untrack } from 'svelte';
 	import SqlPanel from '#lib/editor/SqlPanel.svelte';
+	import { CompareState, ScoreboardState } from '#lib/explorer/bench.svelte.ts';
 	import Canvas from '#lib/explorer/Canvas.svelte';
+	import ComparePanel from '#lib/explorer/ComparePanel.svelte';
 	import Inspector from '#lib/explorer/Inspector.svelte';
 	import { presetGroups, PRESETS } from '#lib/explorer/presets.ts';
+	import Scoreboard from '#lib/explorer/Scoreboard.svelte';
 	import { ExplorerSession } from '#lib/explorer/session.svelte.ts';
 	import StepPlayer from '#lib/explorer/StepPlayer.svelte';
 	import { text } from '#lib/explorer/text.ts';
@@ -19,6 +22,10 @@
 	const L = $derived(text[lang]);
 
 	const session = new ExplorerSession();
+	const compare = new CompareState(session);
+	const board = new ScoreboardState(session);
+	/** What the card under the canvas shows. */
+	let panel = $state<'inspector' | 'compare' | 'scoreboard'>('inspector');
 
 	// Any change to the pipeline or the dialect starts the runs over (and so does the first render).
 	$effect(() => {
@@ -76,7 +83,7 @@ ORDER BY t.team_name;`;
 		</div>
 	</section>
 
-	<section class="card" aria-label={t(lang, 'explorer.title')}>
+	<section class="card" id="explorer-canvas" aria-label={t(lang, 'explorer.title')}>
 		<ul class="legend">
 			{#each legend as c (c)}
 				<li><span class="swatch cat-{c}" aria-hidden="true"></span>{L.legend[c]}</li>
@@ -88,7 +95,10 @@ ORDER BY t.team_name;`;
 			previous={session.previous}
 			step={session.step}
 			selected={session.selected}
-			onselect={(id) => (session.selected = id)}
+			onselect={(id) => {
+				session.selected = id;
+				panel = 'inspector';
+			}}
 			ontoggle={(id) => session.toggle(id)}
 			{L}
 			{lang}
@@ -98,7 +108,28 @@ ORDER BY t.team_name;`;
 	</section>
 
 	<section class="card">
-		<Inspector {session} {L} {lang} />
+		<SegmentedControl
+			label={L.views.label}
+			options={(['inspector', 'compare', 'scoreboard'] as const).map((v) => ({
+				value: v,
+				label: L.views[v]
+			}))}
+			bind:value={panel}
+		/>
+		{#if panel === 'compare'}
+			<ComparePanel {compare} {L} {lang} />
+		{:else if panel === 'scoreboard'}
+			<Scoreboard
+				{board}
+				{session}
+				{L}
+				{lang}
+				onuse={() =>
+					document.getElementById('explorer-canvas')?.scrollIntoView({ behavior: 'smooth' })}
+			/>
+		{:else}
+			<Inspector {session} {L} {lang} />
+		{/if}
 	</section>
 
 	<section class="card" aria-labelledby="explorer-sql">

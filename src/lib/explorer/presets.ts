@@ -35,10 +35,17 @@ function variant(
 	return config;
 }
 
-/** The pipeline that loads every day (ROBUST) with one thing changed: one lesson per preset. */
-const robust = (change: (c: PipelineConfig) => void) => variant(change, ROBUST);
+/**
+ * The reference: ROBUST, with a championship category that has no row counted as 0 (the
+ * notebook's reading) instead of NULL, so no row is quarantined for it. It loads every day; the
+ * scoreboard measures every pipeline against what it loads.
+ */
+export const REFERENCE: PipelineConfig = variant((c) => (c.extract.missingAsZero = true), ROBUST);
 
-/** Where the partial-failure preset's connection drops on the last day (of 124 load statements). */
+/** The reference with one thing changed: one lesson per preset. */
+const robust = (change: (c: PipelineConfig) => void) => variant(change, REFERENCE);
+
+/** Where the partial-failure preset's connection drops on the last day (of 130 load statements). */
 export const DROP_AFTER = 82;
 
 export const PRESETS: Preset[] = [
@@ -197,8 +204,8 @@ export const PRESETS: Preset[] = [
 		focus: 'load',
 		title: { en: 'Partial failure', de: 'Halb geladen' },
 		notice: {
-			en: 'On 2026-12-01 the database connection drops after 82 of 124 statements, and the load runs without a transaction. Teams and conferences are written, personnel only for the 16 AFC teams, championships not at all: the tables now mix 2026 and 2024, and nothing in them shows where the line is.',
-			de: 'Am 2026-12-01 bricht die Datenbankverbindung nach 82 von 124 Anweisungen ab, und das Laden läuft ohne Transaktion. Teams und Conferences sind geschrieben, personnel nur für die 16 AFC-Teams, championships gar nicht: Die Tabellen mischen jetzt 2026 und 2024, und nichts darin zeigt, wo die Grenze verläuft.'
+			en: 'On 2026-12-01 the database connection drops after 82 of 130 statements, and the load runs without a transaction. Teams and conferences are written, personnel only for the 16 AFC teams, championships not at all: the tables now mix 2026 and 2024, and nothing in them shows where the line is.',
+			de: 'Am 2026-12-01 bricht die Datenbankverbindung nach 82 von 130 Anweisungen ab, und das Laden läuft ohne Transaktion. Teams und Conferences sind geschrieben, personnel nur für die 16 AFC-Teams, championships gar nicht: Die Tabellen mischen jetzt 2026 und 2024, und nichts darin zeigt, wo die Grenze verläuft.'
 		},
 		tryThis: {
 			en: 'In Load, wrap the load in a transaction: the drop rolls the whole day back, and every table still shows 2024 in one piece. The 2026 data is still missing, but a rerun can load all of it.',
@@ -210,3 +217,16 @@ export const PRESETS: Preset[] = [
 export function getPreset(id: string): Preset | undefined {
 	return PRESETS.find((p) => p.id === id);
 }
+
+/** A named pipeline and the World it runs in: the reference, then every preset. */
+export interface Setup {
+	id: string;
+	title: Record<Lang, string>;
+	config: PipelineConfig;
+	events: WorldEvent[];
+}
+
+export const SETUPS: Setup[] = [
+	{ id: 'reference', title: { en: 'Reference', de: 'Referenz' }, config: REFERENCE, events: [] },
+	...PRESETS.map(({ id, title, config, events }) => ({ id, title, config, events }))
+];

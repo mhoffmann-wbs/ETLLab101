@@ -58,6 +58,15 @@ export class ExplorerSession {
 		return JSON.stringify(this.config) !== JSON.stringify(this.preset.config);
 	}
 
+	get dialectInUse(): Dialect {
+		return this.dialect;
+	}
+
+	/** Puts a pipeline on the canvas without changing the scenario (its World stays). */
+	useConfig(config: PipelineConfig) {
+		this.config = cloneConfig(config);
+	}
+
 	applyPreset(preset: Preset) {
 		this.preset = preset;
 		this.config = cloneConfig(preset.config);

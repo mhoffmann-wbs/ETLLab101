@@ -256,11 +256,11 @@ describe.each(['postgres', 'sqlite'] as const)('presets on %s', (dialect) => {
 		expect([Math.min(...ids), Math.max(...ids)]).toEqual([129, 160]);
 	}, 60_000);
 
-	it('partial failure: the drop after 82 of 124 leaves 2026 teams, AFC-only personnel, 2024 championships', async () => {
+	it('partial failure: the drop after 82 of 130 leaves 2026 teams, AFC-only personnel, 2024 championships', async () => {
 		const runs = await timelineIn('partial-failure');
 		const [day2024, last] = [runs[3], runs[4]];
 		const load = stageOf(last, 'load')!;
-		expect(load.detail!.statements.filter((s) => s.table)).toHaveLength(124);
+		expect(load.detail!.statements.filter((s) => s.table)).toHaveLength(130);
 		expect(load.detail!.statements.filter((s) => s.ran && s.ok)).toHaveLength(DROP_AFTER);
 		expect(codes(last, 'load')).toEqual(['db-dropped', 'partial-load']);
 		const ran = load.detail!.statements.filter((s) => s.ran);

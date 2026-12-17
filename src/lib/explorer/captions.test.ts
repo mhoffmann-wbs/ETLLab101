@@ -83,7 +83,7 @@ describe('captions on sqlite', () => {
 		const c = captions(await runs('partial-failure'), 4, getPreset('partial-failure')!.config);
 		const load = c.en.find((x) => x.focus === 'load')!.text;
 		expect(load).toBe(
-			`124 SQL statements run. The connection drops after ${DROP_AFTER} statements. Without a transaction, what ran so far stays written: a partial load.`
+			`130 SQL statements run. The connection drops after ${DROP_AFTER} statements. Without a transaction, what ran so far stays written: a partial load.`
 		);
 		const tx = await runs('partial-failure', (x) => (x.load.transaction = true));
 		const rolled = captions(tx, 4, getPreset('partial-failure')!.config);

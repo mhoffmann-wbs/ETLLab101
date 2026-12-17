@@ -7,10 +7,11 @@ export type Runnable = 'postgres' | 'sqlite';
 
 /**
  * Named browser databases, each a separate engine so changes never leak between them: `lessons`
- * for the SQL panels in the modules, `explorer` for the tables the Explorer's pipeline loads, and
- * `scratch` for runs that must start from the empty schema (`{ fresh: true }`).
+ * for the SQL panels in the modules, `explorer` for the tables the Explorer's pipeline loads,
+ * `bench` for the Explorer's A/B compare and scoreboard runs, and `scratch` for runs that must
+ * start from the empty schema (`{ fresh: true }`).
  */
-export type DbName = 'lessons' | 'explorer' | 'scratch';
+export type DbName = 'lessons' | 'explorer' | 'bench' | 'scratch';
 
 export const dialectNames: Record<Dialect, string> = {
 	postgres: 'PostgreSQL',

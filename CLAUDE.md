@@ -81,7 +81,7 @@ deploys `build/` to Pages.
   languages. `extract-web/table-grid` is the reference module to copy (it adds `example.ts` and a test that pins the claims its text makes).
 - **`src/lib/sql/`** (from SQLLab101, minus the teaching engine): a common `Engine` interface over PGlite and sql.js
   in one Web Worker (`engines/engine.worker.ts`, started by `client.ts`). There is one engine per dialect and named
-  database (`DbName`: `lessons`, `explorer`, `scratch`), so changes never leak between them. Every database starts
+  database (`DbName`: `lessons`, `explorer`, `bench`, `scratch`), so changes never leak between them. Every database starts
   from `dataset/index.ts`: the **empty** NFL target schema, which the pipeline fills. SQL errors come back as
   `ok: false`, never thrown. Without BEGIN each statement commits on its own; outcomes report `transaction`.
   `dialects/features.ts` holds the dialect notes relevant to loading data (upsert, autoId, RETURNING, type checks,
@@ -106,9 +106,12 @@ deploys `build/` to Pages.
   renders traces and never re-implements stage logic.
 - **`src/lib/explorer/`** (the Explorer, page in `routes/[lang=lang]/explorer/`): pure `layout.ts` (canvas geometry
   from the config), `summary.ts` (readouts from a trace), `presets.ts` (config + World events + EN/DE story; every
-  claim pinned on both engines in `presets.test.ts`), `text.ts` (all wording, `de: Text` typed against `en`; a new
-  log code in the engine needs a line here, `text.test.ts` checks it). `session.svelte.ts` holds the state and runs
-  the days; the components only render it.
+  claim pinned on both engines in `presets.test.ts`; presets are `REFERENCE` with one thing changed), `captions.ts`
+  (the step player's narration), `compare.ts` (per-team diff of two runs' tables; the scoreboard's score),
+  `text.ts` (all wording, `de: Text` typed against `en`; a new log code in the engine needs a line here,
+  `text.test.ts` checks it). `session.svelte.ts` holds the state and runs the days; `bench.svelte.ts` runs A/B
+  compare and the scoreboard on the `bench` database so the canvas tables stay untouched. The components only
+  render state.
 - **Python `requests` shim** (`python/requestsShim.ts`): in Pyodide, `requests` serves the snapshots of
   `<PythonPanel day=…>` (default: latest), with 403 for the default User-Agent, like the real site. API URLs (`/w/api.php`) are answered from the saved API responses (`prop=revisions`
   by title, that day's revision; `list=categorymembers` with `continue`); `etl/sources/wikiApi.ts` is the TS twin

@@ -198,9 +198,27 @@ head coaches change every day (Patriots: Belichick → Mayo → Vrabel). One cap
       of 124 statements: half 2024 / half 2026 vs rolled back; a retry heals both). Explorer links: load → the four
       modules, personnel → history. Row-by-row vs bulk is in the backlog
 
-### Phase 7 – Explorer complete
+### Phase 7 – Explorer complete ✅ (2026-12-17)
 
-- [ ] All presets, A/B compare, scoreboard, step player with captions
+- [x] All presets (2026-12-17), grouped by stage in the picker. The seven new ones are `REFERENCE` (ROBUST with
+      a missing championship category read as 0, so it quarantines nothing and loads every day) with one thing
+      changed, each claim pinned on both engines: "Markup drift" (infobox by class: no infobox on 2019 and 2020,
+      32 head-coach warnings, championships empty), "Label drift" (today's labels: colors/owner NULL until 2024,
+      no warning; 32 new personnel rows on 2026), "The silent zero" (colon only + 0: every league count 0 until
+      2024, no warning), "The rename" (keyed by name: 32 → 34 → 35), "Coach carousel" (latest only: 32 rows,
+      only Vrabel; changes 121, append 160), "Run it twice" (append: rolled back from day 2, frozen at 2019;
+      replace renumbers to 129–160), "Partial failure" (connection drops after 82 of 130 statements on
+      2026-12-01, no transaction: AFC personnel only, championships of 2024)
+- [x] Step player (2026-12-17): "Step by step" waits on each piece of the canvas with a caption from the
+      trace (`captions.ts`, EN/DE, pinned in `captions.test.ts`); the inspector follows; the next day runs after
+      the last step
+- [x] A/B compare and scoreboard (2026-12-17) on a third database, `bench` (`bench.svelte.ts`, one run at a
+      time). `compare.ts` compares the tables per team (personnel as the history of distinct people). Compare:
+      A (canvas) vs a setup, both in the scenario's World, per-day rows and every differing value. Scoreboard:
+      the reference and every preset (and the canvas pipeline when it is none of them) against the reference,
+      per day; a row or cell puts the pipeline on the canvas (a cell also runs it to that day). What it shows
+      per preset is pinned in `compare.test.ts`. a11y: zero violations with the player, the scoreboard and a
+      compare open (light/dark, EN/DE)
 
 ### Phase 8 – Chapters 6–7 & polish
 
