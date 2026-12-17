@@ -73,7 +73,7 @@ const en = {
 			label: 'Load',
 			sub: 'SQL',
 			role: 'Writes the rows into the database, in the dialect you picked at the top.',
-			how: 'Replace deletes everything and inserts again, append only inserts, upsert inserts or updates by key. Personnel can grow a row every run, only when something changed, or keep only the latest. In a transaction, a failure rolls the whole load back.'
+			how: 'Replace deletes everything and inserts again, append only inserts, upsert inserts or updates by key. Personnel can grow a row every run, only when something changed, or keep only the latest. In a transaction, a failure rolls the whole load back. One INSERT per table sends a few statements instead of one per row; a row the database refuses then takes its whole table down with it.'
 		},
 		teams: {
 			label: 'teams',
@@ -349,7 +349,10 @@ const en = {
 		keyBy: 'Key a team by',
 		name: 'name',
 		franchise: 'franchise',
-		transaction: 'Transaction'
+		transaction: 'Transaction',
+		rowsPerStatement: 'Rows per INSERT',
+		oneRow: '1',
+		wholeTable: 'whole table'
 	},
 	actions: {
 		off: 'off',
@@ -390,6 +393,7 @@ const en = {
 		'nothing-to-load': 'No team rows to load.',
 		'db-dropped': 'The database connection dropped after {after} statements (synthetic).',
 		'no-row-inserted': '{table}: no row written for {team}.',
+		'rows-not-inserted': '{table}: {n} of {of} rows not written (no matching team).',
 		'statement-failed': '{table}, {team}: {error}',
 		'rolled-back': 'Rolled back: the tables are as they were before this run.',
 		'partial-load': 'Stopped half-way: {done} statements stay written.'
@@ -458,7 +462,7 @@ const de: Text = {
 			label: 'Load',
 			sub: 'SQL',
 			role: 'Schreibt die Zeilen in die Datenbank, im Dialekt, den du oben gewählt hast.',
-			how: 'Replace löscht alles und fügt neu ein, append fügt nur ein, upsert fügt ein oder aktualisiert über einen Schlüssel. Personnel kann bei jedem Lauf eine Zeile dazubekommen, nur bei einer Änderung oder nur den neuesten Stand behalten. In einer Transaktion macht ein Fehler das ganze Laden rückgängig.'
+			how: 'Replace löscht alles und fügt neu ein, append fügt nur ein, upsert fügt ein oder aktualisiert über einen Schlüssel. Personnel kann bei jedem Lauf eine Zeile dazubekommen, nur bei einer Änderung oder nur den neuesten Stand behalten. In einer Transaktion macht ein Fehler das ganze Laden rückgängig. Ein INSERT pro Tabelle schickt wenige Statements statt eines pro Zeile; eine Zeile, die die Datenbank ablehnt, reißt dann ihre ganze Tabelle mit.'
 		},
 		teams: {
 			label: 'teams',
@@ -737,7 +741,10 @@ const de: Text = {
 		keyBy: 'Team erkennen über',
 		name: 'Name',
 		franchise: 'Franchise',
-		transaction: 'Transaktion'
+		transaction: 'Transaktion',
+		rowsPerStatement: 'Zeilen pro INSERT',
+		oneRow: '1',
+		wholeTable: 'ganze Tabelle'
 	},
 	actions: {
 		off: 'aus',
@@ -780,6 +787,7 @@ const de: Text = {
 		'nothing-to-load': 'Keine Teamzeilen zum Laden.',
 		'db-dropped': 'Die Datenbankverbindung ist nach {after} Statements abgebrochen (synthetisch).',
 		'no-row-inserted': '{table}: keine Zeile für {team} geschrieben.',
+		'rows-not-inserted': '{table}: {n} von {of} Zeilen nicht geschrieben (kein passendes Team).',
 		'statement-failed': '{table}, {team}: {error}',
 		'rolled-back': 'Zurückgerollt: Die Tabellen sind wie vor diesem Lauf.',
 		'partial-load': 'Mittendrin gestoppt: {done} Statements bleiben geschrieben.'

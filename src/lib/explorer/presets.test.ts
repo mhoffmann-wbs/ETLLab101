@@ -388,6 +388,37 @@ describe.each(['postgres', 'sqlite'] as const)('presets on %s', (dialect) => {
 		}
 	}, 60_000);
 
+	it('one INSERT per table: the same tables as row by row in every preset but the partial failure', async () => {
+		for (const p of PRESETS.filter((p) => p.id !== 'partial-failure')) {
+			const rows = await timelineIn(p.id);
+			const bulk = await timelineIn(p.id, (c) => (c.load.rowsPerStatement = 32));
+			for (let d = 0; d < DAYS.length; d++) {
+				expect(bulk[d].tables, `${p.id} ${DAYS[d]}`).toEqual(rows[d].tables);
+				expect(stage(bulk[d], 'load').status, `${p.id} ${DAYS[d]}`).toBe(
+					stage(rows[d], 'load').status
+				);
+			}
+		}
+	}, 120_000);
+
+	it('partial failure in bulk: the drop cuts the personnel statement, a whole table at a time', async () => {
+		const runs = await timelineIn('partial-failure', (c) => (c.load.rowsPerStatement = 32));
+		const [day2024, last] = [runs[3], runs[4]];
+		const load = stageOf(last, 'load')!.detail!;
+		expect(load.statements.map((s) => [s.table, s.ran && s.ok])).toEqual([
+			['teams', true],
+			['teams', true],
+			['teams', true],
+			['conferences', true],
+			['personnel', false],
+			['championships', false]
+		]);
+		expect(codes(last, 'load')).toEqual(['db-dropped', 'partial-load']);
+		expect(column(last, 'teams', 'city').every((v) => v !== null)).toBe(true);
+		expect(last.tables.personnel).toEqual(day2024.tables.personnel);
+		expect(last.tables.championships).toEqual(day2024.tables.championships);
+	}, 60_000);
+
 	it('reference: 32 teams with 33 requests every day; warnings only until 2024; outlined changes', async () => {
 		const runs = await timelineIn('reference');
 		for (const r of runs) {

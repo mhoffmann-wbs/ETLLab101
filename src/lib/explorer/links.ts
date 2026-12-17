@@ -33,6 +33,7 @@ export const LINKS: Record<NodeId, string[]> = {
 		'load/upsert',
 		'load/history',
 		'load/transactions',
+		'load/bulk',
 		'pipelines/idempotency',
 		'operations/incremental'
 	],

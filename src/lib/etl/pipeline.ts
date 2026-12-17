@@ -167,17 +167,21 @@ async function runLoad(
 		statements.push({ ...control('BEGIN;'), ok: begin.ok });
 	}
 	let failed = false;
+	// The connection drop counts rows sent: a statement of n rows counts as n statements of one.
+	let sent = 0;
 	for (let i = 0; i < shown.length; i++) {
-		const { table, team, sql } = shown[i];
+		const { table, team, teams, sql } = shown[i];
+		const rows = teams?.length ?? 1;
 		if (failed) {
-			statements.push({ table, team, sql, ran: false, ok: false, rowsAffected: null });
+			statements.push({ table, team, teams, sql, ran: false, ok: false, rowsAffected: null });
 			continue;
 		}
-		if (dropAfter !== null && i >= dropAfter) {
+		if (dropAfter !== null && sent + rows > dropAfter) {
 			failed = true;
 			statements.push({
 				table,
 				team,
+				teams,
 				sql,
 				ran: false,
 				ok: false,
@@ -189,22 +193,28 @@ async function runLoad(
 			continue;
 		}
 		const outcome = await ctx.db.exec(run[i].sql);
+		sent += rows;
 		if (outcome.ok) {
 			const rowsAffected = outcome.results.at(-1)?.rowsAffected ?? null;
-			statements.push({ table, team, sql, ran: true, ok: true, rowsAffected });
-			if (
-				rowsAffected === 0 &&
-				table !== 'personnel' &&
-				!sql.startsWith('UPDATE') &&
-				!sql.startsWith('DELETE')
-			) {
-				log.push({ level: 'warn', code: 'no-row-inserted', params: { table, team } });
+			statements.push({ table, team, teams, sql, ran: true, ok: true, rowsAffected });
+			const insert = table !== 'personnel' && sql.startsWith('INSERT');
+			if (insert && rowsAffected !== null && rowsAffected < rows) {
+				log.push(
+					teams
+						? {
+								level: 'warn',
+								code: 'rows-not-inserted',
+								params: { table, n: rows - rowsAffected, of: rows }
+							}
+						: { level: 'warn', code: 'no-row-inserted', params: { table, team } }
+				);
 			}
 		} else {
 			failed = true;
 			statements.push({
 				table,
 				team,
+				teams,
 				sql,
 				ran: true,
 				ok: false,

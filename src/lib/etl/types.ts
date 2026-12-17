@@ -90,6 +90,8 @@ export interface LoadConfig {
 	keyBy: 'name' | 'franchise';
 	/** Wrap the whole load in BEGIN … COMMIT, rolled back on the first error. */
 	transaction: boolean;
+	/** One INSERT per row, or one per table (the rows as a list after VALUES). */
+	rowsPerStatement: 1 | 32;
 }
 
 export interface PipelineConfig {
@@ -236,7 +238,10 @@ export interface ValidateDetail {
 
 export interface Statement {
 	table: TableName | null;
+	/** The team a row-by-row statement is about. */
 	team: string | null;
+	/** The teams a statement with several rows covers (then `team` is null). */
+	teams?: string[];
 	/** The text in the selected dialect (what the reader sees). */
 	sql: string;
 	/** What ran: the same, except for MySQL, which runs the PostgreSQL text. */

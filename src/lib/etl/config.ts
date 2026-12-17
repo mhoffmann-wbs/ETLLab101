@@ -71,7 +71,8 @@ export const NOTEBOOK: PipelineConfig = {
 		strategy: 'upsert',
 		personnel: 'changes',
 		keyBy: 'name',
-		transaction: false
+		transaction: false,
+		rowsPerStatement: 1
 	}
 };
 

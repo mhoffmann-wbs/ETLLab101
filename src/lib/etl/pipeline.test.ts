@@ -173,6 +173,97 @@ describe.each(['postgres', 'sqlite'] as const)('%s', (dialect) => {
 		});
 	});
 
+	describe('one INSERT per table (rowsPerStatement 32)', () => {
+		const modes = ['append', 'changes', 'latest'] as const;
+		const strategies = ['upsert', 'replace', 'append'] as const;
+		it.each(strategies.flatMap((s) => modes.map((p) => [s, p] as const)))(
+			'%s, personnel %s: the same tables as row by row, every day',
+			async (strategy, personnel) => {
+				const rows = config(ROBUST, (c) => {
+					c.load.strategy = strategy;
+					c.load.personnel = personnel;
+				});
+				const bulk = config(rows, (c) => (c.load.rowsPerStatement = 32));
+				const a = await runTimeline(rows, DAYS, context(dialect));
+				const b = await runTimeline(bulk, DAYS, context(dialect));
+				for (let d = 0; d < DAYS.length; d++) {
+					expect(b[d].tables, DAYS[d]).toEqual(a[d].tables);
+					expect(stage(b[d].trace, 'load').status).toBe(stage(a[d].trace, 'load').status);
+				}
+				// Two renames, then one statement per table (and a DELETE per table or for personnel).
+				const statements = (d: number) =>
+					(stage(b[d].trace, 'load').detail as LoadDetail).statements.filter((s) => s.table);
+				const deletes = (strategy === 'replace' ? 4 : 0) + (personnel === 'latest' ? 1 : 0);
+				expect(statements(4)).toHaveLength(2 + 4 + deletes);
+				const insert = statements(4).find((s) => s.table === 'teams' && s.teams)!;
+				expect(insert.team).toBeNull();
+				expect(insert.teams).toHaveLength(32);
+			},
+			60_000
+		);
+
+		it('a statement of n rows counts as n towards the connection drop', async () => {
+			const drop: WorldEvent[] = [{ kind: 'db-drop', day: LAST, afterStatements: 40 }];
+			const ctx = context(dialect, drop);
+			await ctx.db.reset();
+			const trace = await runPipeline(
+				config(NOTEBOOK, (c) => (c.load.rowsPerStatement = 32)),
+				LAST,
+				ctx
+			);
+			const load = stage(trace, 'load').detail as LoadDetail;
+			// Row by row 32 teams and 8 conferences get in; in bulk the conferences statement is cut.
+			expect(load.statements.map((s) => [s.table, s.ran && s.ok])).toEqual([
+				['teams', true],
+				['conferences', false],
+				['personnel', false],
+				['championships', false]
+			]);
+			expect(load.statements[1].synthetic).toBe(true);
+			expect(await tableCounts(ctx.db)).toEqual({
+				teams: 32,
+				conferences: 0,
+				personnel: 0,
+				championships: 0
+			});
+		});
+
+		it('a child row without its team is reported with how many rows are missing', async () => {
+			const ctx = context(dialect);
+			await ctx.db.reset();
+			// The teams statement loses Miami's row on its way to the database.
+			const exec = ctx.db.exec;
+			const trace = await runPipeline(
+				config(ROBUST, (c) => {
+					c.load.rowsPerStatement = 32;
+					c.extract.missingAsZero = true; // the reference: no championship row quarantined
+				}),
+				LAST,
+				{
+					...ctx,
+					db: {
+						...ctx.db,
+						exec: (sql) => exec(sql.replace(/,\n {2}\('Miami Dolphins'[^\n]*\)/, ''))
+					}
+				}
+			);
+			// teams itself writes 31 of its 32 rows; personnel is never checked (it may skip rows).
+			expect(stage(trace, 'load').log).toEqual(
+				['teams', 'conferences', 'championships'].map((table) => ({
+					level: 'warn',
+					code: 'rows-not-inserted',
+					params: { table, n: 1, of: 32 }
+				}))
+			);
+			expect(await tableCounts(ctx.db)).toEqual({
+				teams: 31,
+				conferences: 31,
+				personnel: 31,
+				championships: 31
+			});
+		});
+	});
+
 	it('replace gives new team_ids on every run', async () => {
 		const replace = config(NOTEBOOK, (c) => (c.load.strategy = 'replace'));
 		const ctx = context(dialect);
@@ -291,5 +382,30 @@ describe('MySQL (notes mode)', () => {
 		);
 		expect(load.statements.find((s) => s.table === 'personnel')!.sql).toContain('<=>');
 		expect(await tableCounts(ctx.db)).toMatchObject({ teams: 32 });
+	});
+
+	it('one INSERT per table: VALUES ROW(…) and a derived table for the upserts', async () => {
+		const ctx = context('postgres', [], 'mysql');
+		await ctx.db.reset();
+		const trace = await runPipeline(
+			config(NOTEBOOK, (c) => (c.load.rowsPerStatement = 32)),
+			LAST,
+			ctx
+		);
+		const load = stage(trace, 'load').detail as LoadDetail;
+		expect(load.statements.every((s) => s.ok)).toBe(true);
+		const sql = (table: string) => load.statements.find((s) => s.table === table)!.sql;
+		expect(sql('teams')).toContain('),\n  (');
+		expect(sql('teams')).toContain('AS new\nON DUPLICATE KEY UPDATE');
+		expect(sql('conferences')).toContain('VALUES\n  ROW(');
+		expect(sql('conferences')).toContain(') AS new\nON DUPLICATE KEY UPDATE');
+		expect(sql('championships')).toContain('CAST(v.column_1 AS SIGNED)');
+		expect(sql('personnel')).toContain('p.owner <=> v.column_1');
+		expect(await tableCounts(ctx.db)).toEqual({
+			teams: 32,
+			conferences: 32,
+			personnel: 32,
+			championships: 32
+		});
 	});
 });

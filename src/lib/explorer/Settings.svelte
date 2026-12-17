@@ -200,6 +200,14 @@
 				() => l.transaction,
 				(v) => (l.transaction = v)
 			)}
+			<SegmentedControl
+				label={S.rowsPerStatement}
+				options={[
+					{ value: 1, label: S.oneRow },
+					{ value: 32, label: S.wholeTable }
+				]}
+				bind:value={l.rowsPerStatement}
+			/>
 		{/if}
 	{:else}
 		<p class="none">{L.inspector.noSettings}</p>

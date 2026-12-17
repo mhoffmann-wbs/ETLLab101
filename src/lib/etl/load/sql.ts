@@ -1,6 +1,8 @@
 // The load as SQL text, per dialect and strategy. Values are written as literals so every statement
 // reads on its own in the trace. Rows of child tables find their team_id with INSERT … SELECT, so a
-// team that is missing simply inserts nothing (like the notebook's inner merge).
+// team that is missing simply inserts nothing (like the notebook's inner merge). With
+// `rowsPerStatement: 32` each table is one statement: its rows as a list after VALUES, the child
+// tables selecting from that list joined to teams.
 
 import type { Dialect } from '#lib/sql/types.ts';
 import type { LoadConfig, TableName, Tables } from '../types.ts';
@@ -14,6 +16,8 @@ export const FRANCHISES: string[][] = [
 export interface PlannedStatement {
 	table: TableName | null;
 	team: string | null;
+	/** The teams a statement with several rows covers (then `team` is null). */
+	teams?: string[];
 	sql: string;
 }
 
@@ -74,10 +78,147 @@ function childInsert(
 	return `${head}\nSELECT team_id, ${literals.join(', ')} FROM teams ${where}\n${onConflict('team_id', columns, dialect)};`;
 }
 
-function notDistinct(column: string, value: Value, dialect: Dialect): string {
+/** `p.column` equals `value` (an SQL expression), NULL counting as a value. */
+function sameAs(column: string, value: string, dialect: Dialect): string {
 	return dialect === 'mysql'
-		? `p.${column} <=> ${literal(value, dialect)}`
-		: `p.${column} IS NOT DISTINCT FROM ${literal(value, dialect)}`;
+		? `p.${column} <=> ${value}`
+		: `p.${column} IS NOT DISTINCT FROM ${value}`;
+}
+
+/** No personnel row yet, or the team's latest one differs: `p` is the latest row of `t.team_id`. */
+function latestDiffers(values: string[], dialect: Dialect): string {
+	return `NOT EXISTS (\n  SELECT 1 FROM personnel p\n  WHERE p.team_id = t.team_id\n    AND p.extraction_date = (SELECT MAX(extraction_date) FROM personnel p2 WHERE p2.team_id = t.team_id)\n    AND ${PEOPLE.map((c, i) => sameAs(c, values[i], dialect)).join('\n    AND ')}\n)`;
+}
+
+const PEOPLE = ['owner', 'president', 'head_coach', 'general_manager'] as const;
+
+/**
+ * Rows as a table to select from: `(VALUES (…), (…)) AS v` with columns column1, column2 …
+ * (MySQL: `VALUES ROW(…)` with column_0, column_1 …).
+ */
+export function valuesFrom(
+	rows: Value[][],
+	dialect: Dialect
+): { from: string; col: (i: number) => string } {
+	const mysql = dialect === 'mysql';
+	const list = rows
+		.map((r) => `${mysql ? 'ROW' : ''}(${r.map((v) => literal(v, dialect)).join(', ')})`)
+		.join(',\n  ');
+	return {
+		from: `(VALUES\n  ${list}\n) AS v`,
+		col: (i) => (mysql ? `v.column_${i}` : `v.column${i + 1}`)
+	};
+}
+
+/**
+ * One INSERT … SELECT for a child table's rows, each `[team_name, ...values]`, joined to teams by
+ * name. Integer columns get a CAST: PostgreSQL types a VALUES column of only NULLs as text. With
+ * upsert, `WHERE true` keeps SQLite from reading ON CONFLICT as part of the join.
+ */
+function childBulk(
+	table: TableName,
+	columns: string[],
+	rows: Value[][],
+	upsert: boolean,
+	dialect: Dialect,
+	ints = false
+): string {
+	const { from, col } = valuesFrom(rows, dialect);
+	const int = dialect === 'mysql' ? 'SIGNED' : 'INT';
+	const picks = columns.map((_, i) => (ints ? `CAST(${col(i + 1)} AS ${int})` : col(i + 1)));
+	const head = `INSERT INTO ${table} (team_id, ${columns.join(', ')})`;
+	const join = `FROM ${from}\nJOIN teams t ON t.team_name = ${col(0)}`;
+	if (!upsert) return `${head}\nSELECT t.team_id, ${picks.join(', ')}\n${join};`;
+	if (dialect === 'mysql') {
+		const select = picks.map((p, i) => `${p} AS ${columns[i]}`).join(', ');
+		return `${head}\nSELECT * FROM (\nSELECT t.team_id, ${select}\n${join}\n) AS new\n${onConflict('team_id', columns, dialect)};`;
+	}
+	return `${head}\nSELECT t.team_id, ${picks.join(', ')}\n${join}\nWHERE true\n${onConflict('team_id', columns, dialect)};`;
+}
+
+/** The INSERTs of the load with every table in one statement (renames and DELETEs come before). */
+function planBulk(
+	tables: Tables,
+	config: LoadConfig,
+	dialect: Dialect,
+	day: string
+): PlannedStatement[] {
+	const out: PlannedStatement[] = [];
+	const upsert = config.strategy === 'upsert';
+	const bulk = (table: TableName, teams: string[], sql: string) =>
+		out.push({ table, team: null, teams, sql });
+
+	if (tables.teams.length) {
+		const columns = ['team_name', ...TEAM_COLUMNS];
+		const values = tables.teams
+			.map((r) => `(${columns.map((c) => literal(r[c as keyof typeof r], dialect)).join(', ')})`)
+			.join(',\n  ');
+		let sql = `INSERT INTO teams (${columns.join(', ')})\nVALUES\n  ${values}`;
+		if (upsert) sql += dialect === 'mysql' ? ' AS new\n' : '\n';
+		if (upsert) sql += onConflict('team_name', TEAM_COLUMNS, dialect);
+		bulk(
+			'teams',
+			tables.teams.map((r) => r.team_name),
+			`${sql};`
+		);
+	}
+
+	const conferences = tables.conferences.filter((r) => r.team_name);
+	if (conferences.length) {
+		bulk(
+			'conferences',
+			conferences.map((r) => r.team_name!),
+			childBulk(
+				'conferences',
+				['conference', 'division'],
+				conferences.map((r) => [r.team_name, r.conference, r.division]),
+				upsert,
+				dialect
+			)
+		);
+	}
+
+	const personnel = tables.personnel;
+	if (personnel.length) {
+		const teams = personnel.map((r) => r.team_name);
+		if (config.personnel === 'latest') {
+			bulk(
+				'personnel',
+				teams,
+				`DELETE FROM personnel WHERE team_id IN (\n  SELECT team_id FROM teams WHERE team_name IN (${teams.map((n) => literal(n, dialect)).join(', ')})\n);`
+			);
+		}
+		const { from, col } = valuesFrom(
+			personnel.map((r) => [r.team_name, ...PEOPLE.map((c) => r[c])]),
+			dialect
+		);
+		const people = PEOPLE.map((_, i) => col(i + 1));
+		let sql = `INSERT INTO personnel (team_id, ${PEOPLE.join(', ')}, extraction_date)\nSELECT t.team_id, ${people.join(', ')}, ${dateLiteral(day, dialect)}\nFROM ${from}\nJOIN teams t ON t.team_name = ${col(0)}`;
+		if (config.personnel === 'changes') sql += `\nWHERE ${latestDiffers(people, dialect)}`;
+		bulk('personnel', teams, `${sql};`);
+	}
+
+	const championships = tables.championships;
+	if (championships.length) {
+		const titles = [
+			'league_championships',
+			'conference_championships',
+			'division_championships'
+		] as const;
+		bulk(
+			'championships',
+			championships.map((r) => r.team_name),
+			childBulk(
+				'championships',
+				[...titles],
+				championships.map((r) => [r.team_name, ...titles.map((c) => r[c])]),
+				upsert,
+				dialect,
+				true
+			)
+		);
+	}
+	return out;
 }
 
 export function planLoad(
@@ -109,6 +250,8 @@ export function planLoad(
 			});
 		}
 	}
+
+	if (config.rowsPerStatement > 1) return [...out, ...planBulk(tables, config, dialect, day)];
 
 	for (const row of tables.teams) {
 		const columns = ['team_name', ...TEAM_COLUMNS];
@@ -145,7 +288,10 @@ export function planLoad(
 		let sql = `${head}\n${select}`;
 		if (config.personnel === 'changes') {
 			// Insert only when the latest row differs (NULL counts as a value).
-			sql += `\nAND NOT EXISTS (\n  SELECT 1 FROM personnel p\n  WHERE p.team_id = t.team_id\n    AND p.extraction_date = (SELECT MAX(extraction_date) FROM personnel p2 WHERE p2.team_id = t.team_id)\n    AND ${columns.map((c, i) => notDistinct(c, people[i], dialect)).join('\n    AND ')}\n)`;
+			sql += `\nAND ${latestDiffers(
+				people.map((v) => literal(v, dialect)),
+				dialect
+			)}`;
 		}
 		out.push({ table: 'personnel', team, sql: `${sql};` });
 	}

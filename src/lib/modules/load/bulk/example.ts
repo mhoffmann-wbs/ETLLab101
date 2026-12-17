@@ -4,7 +4,7 @@
 // bulk.test.ts pins the facts on both engines.
 
 import { cloneConfig, ROBUST } from '#lib/etl/config.ts';
-import { literal } from '#lib/etl/load/sql.ts';
+import { literal, valuesFrom } from '#lib/etl/load/sql.ts';
 import { runPipeline, tableCounts, type RunContext } from '#lib/etl/pipeline.ts';
 import type { Counts, TableName, Tables } from '#lib/etl/types.ts';
 import type { Dialect } from '#lib/sql/types.ts';
@@ -115,24 +115,6 @@ const chunks = <T>(rows: T[], size: number): T[][] =>
 	Array.from({ length: Math.ceil(rows.length / size) }, (_, i) =>
 		rows.slice(i * size, i * size + size)
 	);
-
-/**
- * The rows as a table to select from: `(VALUES (…), (…)) AS v` with columns column1, column2 …
- * (MySQL: `VALUES ROW(…)` with column_0, column_1 …).
- */
-function valuesFrom(
-	rows: Value[][],
-	dialect: Dialect
-): { from: string; col: (i: number) => string } {
-	const mysql = dialect === 'mysql';
-	const list = rows
-		.map((r) => `${mysql ? 'ROW' : ''}(${r.map((v) => literal(v, dialect)).join(', ')})`)
-		.join(',\n  ');
-	return {
-		from: `(VALUES\n  ${list}\n) AS v`,
-		col: (i) => (mysql ? `v.column_${i}` : `v.column${i + 1}`)
-	};
-}
 
 /**
  * A child table's rows, each finding its team_id by name: INSERT … SELECT from the VALUES list

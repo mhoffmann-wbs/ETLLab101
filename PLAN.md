@@ -280,7 +280,10 @@ head coaches change every day (Patriots: Belichick → Mayo → Vrabel). One cap
         (`teams.page_id`, personnel `valid_from`/`valid_to`); `Db.reset(options?)` takes them, and `runTimeline`
         and the Explorer session pass `schemaOptions(config)`. A config change already starts the runs over, so a
         new schema never meets old rows. `compare.ts` skips the bookkeeping columns as it skips `extraction_date`.
-  - [ ] **Bulk load**: `LoadConfig.rowsPerStatement: 1 | 32` (default 1, so `DROP_AFTER` and every statement count
+  - [x] **Bulk load** (2026-12-17; same tables as row by row for every strategy × personnel mode and every preset
+        but the partial failure, both engines; the connection drop counts a statement of n rows as n, so in the
+        partial-failure preset it cuts the personnel statement and 2024 personnel/championships stay; log code
+        `rows-not-inserted`; `load/bulk` reuses the engine's `valuesFrom`): `LoadConfig.rowsPerStatement: 1 | 32` (default 1, so `DROP_AFTER` and every statement count
         stay). With 32, one multi-row statement per table, built like `load/bulk`'s `planBulk` but for every
         strategy: upsert as `INSERT … VALUES … ON CONFLICT` (teams) and `INSERT … SELECT … FROM (VALUES …) AS v
 JOIN teams … WHERE true ON CONFLICT` (children; SQLite needs the `WHERE`), personnel "changes" as one
