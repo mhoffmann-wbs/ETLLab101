@@ -4,75 +4,35 @@
 	loop and CSS transitions animate between them. At rest it shows the last phase, the finished picture.
 -->
 <script lang="ts">
-	import { ART_H, ART_W, P, colX as cx, range, rowY as ry, tr } from './art.ts';
+	import { ART_H, ART_W, BASE, P, colX as cx, range, rowY as ry, tr } from './art.ts';
 	import { ArtPhases } from './artPhases.svelte.ts';
 
-	let { chapter: etlChapter }: { chapter: string } = $props();
-	// Placeholder: each ETL chapter borrows the closest SQLLab picture until it gets its own art
-	// (see the backlog in PLAN.md).
-	const BORROWED: Record<string, string> = {
-		pipelines: 'tables',
-		'extract-web': 'select',
-		'extract-sources': 'set-operations',
-		cleaning: 'functions',
-		shaping: 'joins',
-		load: 'changing-data',
-		quality: 'filtering',
-		operations: 'transactions'
-	};
-	const chapter = $derived(BORROWED[etlChapter] ?? etlChapter);
+	let { chapter }: { chapter: string } = $props();
 
 	const PHASES: Record<string, number> = {
-		tables: 5,
-		select: 4,
-		filtering: 7,
-		null: 5,
-		functions: 6,
-		aggregation: 4,
-		joins: 5,
-		subqueries: 5,
-		'set-operations': 5,
-		'window-functions': 5,
-		'changing-data': 5,
-		'creating-tables': 5,
-		modelling: 4,
-		indexes: 5,
-		transactions: 6
+		pipelines: 4,
+		'extract-web': 3,
+		'extract-sources': 4,
+		cleaning: 3,
+		shaping: 3,
+		load: 3,
+		quality: 3,
+		operations: 4
 	};
 	const art = new ArtPhases(() => PHASES[chapter] ?? 1);
 	const p = $derived(art.phase);
 
-	// filtering: which rows pass, and where they end up
-	const KEEP = [true, false, true, true, false];
-	const RANK = [0, 0, 1, 2, 0];
-	// null: the cells that become NULL, in order
-	const NULLS: [number, number][] = [
-		[0, 2],
-		[2, 1],
-		[3, 3]
-	];
-	const nullAt = (r: number, c: number) => NULLS.findIndex(([nr, nc]) => nr === r && nc === c);
-	// functions: input and output widths per row
-	const IN_W = [44, 30, 48, 36];
-	const OUT_W = [26, 40, 18, 32];
-	// aggregation: group of each row (A = 0, B = 1), its position once sorted, its group's first row
-	const GROUP = [0, 1, 0, 1, 0];
-	const SORTED = [0, 3, 1, 4, 2];
-	// joins: left row → right row
-	const MATCH: [number, number][] = [
-		[0, 1],
-		[1, 0],
-		[3, 2]
-	];
-	const matchOf = (side: 0 | 1, row: number) => MATCH.findIndex((m) => m[side] === row);
-	// window functions: running total per row as a bar width
-	const RUNNING = [3, 4, 8, 10, 15].map((v) => (v / 15) * 90);
-	// modelling: left row → right row through link row k
-	const LINKS: [number, number][] = [
-		[0, 0],
-		[1, 2],
-		[3, 1]
-	];
+	// cleaning: the cells that carry a footnote mark
+	const DIRTY = [true, false, true, false, true];
+	// load: staging row → target row, and whether it updates a row that was there
+	const TARGET = [1, 2, 3];
+	const UPDATE = [true, false, false];
+	// quality: the row that fails the check
+	const BAD = 2;
+	// operations: the run that fails and is retried
+	const FAILED = 2;
+	const runState = (i: number) =>
+		p === 0 ? '' : p === 1 ? (i < 2 ? 'ok' : '') : p === 2 && i === FAILED ? 'no' : 'ok';
 </script>
 
 <svg
@@ -82,604 +42,236 @@
 	focusable="false"
 	{@attach art.attach}
 >
-	{#if chapter === 'tables'}
-		<!-- a table fills up row by row; then its key column lights up -->
-		{@const shown = [0, 2, 4, 5, 5][p]}
-		<rect class="fill" x="40" y="12" width="169" height="14" rx="3" />
-		{#each range(5) as r (r)}
-			<g class="t" style:opacity={r < shown ? 1 : 0} style:transform={tr(0, r < shown ? 0 : -8)}>
-				{#each range(4) as c (c)}
-					<rect
-						class="t cell"
-						class:ok={c === 0 && p >= 4}
-						style:transition-delay="{c * 50 + (p >= 4 ? r * 60 : 0)}ms"
-						x={cx(40, c, 40)}
-						y={ry(12, r)}
-						width="40"
-						height="14"
-						rx="2"
-					/>
-				{/each}
-			</g>
+	{#if chapter === 'pipelines'}
+		<!-- a record travels through extract, transform and load, and lands as rows in a table -->
+		{#each ['E', 'T', 'L'] as s, i (s)}
+			<rect
+				class="t cell"
+				class:hot={p === i}
+				x={20 + i * 75}
+				y="12"
+				width="50"
+				height="30"
+				rx="4"
+			/>
+			<text class="label" x={45 + i * 75} y="32" text-anchor="middle">{s}</text>
+			{#if i < 2}<path class="guide" d="M{74 + i * 75},27 L{91 + i * 75},27" />{/if}
 		{/each}
-	{:else if chapter === 'select'}
-		<!-- two columns are picked one after the other; the rest goes, the picks close ranks -->
-		{#each range(4) as c (c)}
-			{@const picked = (c === 0 && p >= 1) || (c === 2 && p >= 2)}
-			<g
-				class="t"
-				style:opacity={p >= 3 && c % 2 === 1 ? 0 : 1}
-				style:transform={tr(p >= 3 && c === 0 ? 43 : 0)}
-			>
-				<rect class="fill" x={cx(30, c, 40)} y="12" width="40" height="14" rx="3" />
-				{#each range(5) as r (r)}
-					<rect
-						class="t cell"
-						class:hot={picked}
-						style:transition-delay="{r * 60}ms"
-						x={cx(30, c, 40)}
-						y={ry(12, r)}
-						width="40"
-						height="14"
-						rx="2"
-					/>
-				{/each}
-			</g>
+		<g class="t" style:transform={tr(Math.min(p, 2) * 75)}>
+			<circle class="dot c2" cx="45" cy="54" r="5" />
+		</g>
+		{#each range(3) as r (r)}
+			<rect
+				class="t cell"
+				class:ok={p >= 3}
+				style:opacity={p >= 3 ? 1 : 0.3}
+				style:transition-delay="{r * 80}ms"
+				x="170"
+				y={ry(48, r)}
+				width="50"
+				height="14"
+				rx="2"
+			/>
 		{/each}
-	{:else if chapter === 'filtering'}
-		<!-- WHERE checks one row at a time; the rows that pass move up together -->
-		<rect class="fill" x="40" y="12" width="153" height="14" rx="3" />
-		{#each range(5) as r (r)}
-			{@const judged = r < p}
-			<g
-				class="t"
-				style:opacity={judged && !KEEP[r] ? (p >= 6 ? 0 : 0.18) : 1}
-				style:transform={tr(0, p >= 6 && KEEP[r] ? (RANK[r] - r) * P : 0)}
-			>
-				{#each range(4) as c (c)}
-					<rect
-						class="t cell"
-						class:ok={judged && KEEP[r]}
-						x={cx(40, c, 36)}
-						y={ry(12, r)}
-						width="36"
-						height="14"
-						rx="2"
-					/>
-				{/each}
-				<circle
-					class="t dot oc"
-					class:c3={KEEP[r]}
-					class:bad={!KEEP[r]}
-					cx="206"
-					cy={ry(12, r) + 7}
-					r="4"
-					style:opacity={judged ? 1 : 0}
-					style:transform={judged ? 'none' : 'scale(0)'}
-				/>
-			</g>
+	{:else if chapter === 'extract-web'}
+		<!-- a page with a table in it; the table is found, then lifted out as a grid -->
+		<rect class="ink" x="16" y="8" width="104" height="104" rx="4" />
+		{#each range(3) as l (l)}
+			<rect class="soft" x="26" y={18 + l * 9} width={[70, 84, 56][l]} height="4" rx="2" />
+		{/each}
+		{#each range(3) as r (r)}
+			{#each range(3) as c (c)}
+				<rect class="cell" x={cx(26, c, 26)} y={ry(36, r)} width="26" height="14" rx="2" />
+			{/each}
 		{/each}
 		<rect
 			class="t guide"
-			x="34"
-			y={ry(12, 0) - 3}
-			width="182"
-			height="20"
-			rx="4"
-			style:opacity={p < 5 ? 1 : 0}
-			style:transform={tr(0, Math.min(p, 4) * P)}
+			x="22"
+			y="49"
+			width="92"
+			height="55"
+			rx="3"
+			style:opacity={p >= 1 ? 1 : 0}
 		/>
-	{:else if chapter === 'null'}
-		<!-- three values go missing one by one; IS NULL then finds exactly those -->
-		<rect class="fill" x="40" y="12" width="169" height="14" rx="3" />
-		{#each range(5) as r (r)}
-			{#each range(4) as c (c)}
-				{@const n = nullAt(r, c)}
-				{@const gone = n >= 0 && p > n}
+		<g class="t" style:opacity={p >= 2 ? 1 : 0} style:transform={tr(p >= 2 ? 112 : 0)}>
+			{#each range(3) as r (r)}
+				{#each range(3) as c (c)}
+					<rect class="ok" x={cx(26, c, 26)} y={ry(36, r)} width="26" height="14" rx="2" />
+				{/each}
+			{/each}
+		</g>
+	{:else if chapter === 'extract-sources'}
+		<!-- an API, a paged result and a file each deliver rows into one table -->
+		{#each range(3) as s (s)}
+			{@const y = 10 + s * 36}
+			<g class="c{s + 1}">
+				{#if s === 1}
+					<rect class="ink" x="28" y={y + 6} width="44" height="24" rx="3" />
+					<rect class="ink" x="24" y={y + 3} width="44" height="24" rx="3" />
+				{/if}
+				<rect class="cell" x="20" {y} width="44" height="24" rx="3" />
+				<text class="label" x="42" y={y + 16} text-anchor="middle">
+					{['{ }', '1 2', 'a,b'][s]}
+				</text>
+				<path
+					class="t line wire"
+					d="M78,{y + 12} L148,{ry(18, s) + 7}"
+					pathLength="1"
+					style:stroke-dashoffset={p > s ? 0 : 1}
+				/>
 				<rect
-					class="t cell oc"
-					x={cx(40, c, 40)}
-					y={ry(12, r)}
-					width="40"
+					class="t"
+					class:cell={p <= s}
+					class:soft={p > s}
+					x="150"
+					y={ry(18, s)}
+					width="70"
 					height="14"
 					rx="2"
-					style:opacity={gone ? 0 : p >= 4 ? 0.4 : 1}
-					style:transform={gone ? 'scale(0.6)' : 'none'}
 				/>
-				{#if n >= 0}
-					<rect
-						class="t null"
-						class:found={p >= 4}
-						x={cx(40, c, 40)}
-						y={ry(12, r)}
-						width="40"
-						height="14"
-						rx="2"
-						style:opacity={gone ? 1 : 0}
-					/>
-				{/if}
-			{/each}
+			</g>
 		{/each}
-	{:else if chapter === 'functions'}
-		<!-- each value goes through the function and comes out changed -->
-		<rect class="fill" x="16" y="12" width="48" height="14" rx="3" />
-		<rect class="fill c3" x="176" y="12" width="48" height="14" rx="3" />
-		<path class="axis" d="M70,56H92M148,56H170" />
-		<rect
-			class="t ink box"
-			class:busy={p >= 1 && p <= 4}
-			x="96"
-			y="38"
-			width="48"
-			height="36"
-			rx="8"
-		/>
-		<text class="label" x="120" y="60" text-anchor="middle">f(x)</text>
-		{#each range(4) as r (r)}
+		<rect class="fill" x="150" y="18" width="70" height="14" rx="3" />
+	{:else if chapter === 'cleaning'}
+		<!-- a column of values, three with a stray mark; a pass over it removes the marks -->
+		<rect class="fill" x="70" y="4" width="100" height="14" rx="3" />
+		{#each range(5) as r (r)}
 			<rect
 				class="t cell"
-				class:hot={r === p - 1 && p <= 4}
-				x="16"
-				y={ry(12, r)}
-				width={IN_W[r]}
+				class:ok={p >= 2}
+				style:transition-delay="{r * 60}ms"
+				x="70"
+				y={ry(4, r)}
+				width="100"
 				height="14"
 				rx="2"
 			/>
-			<rect
-				class="t ok"
-				x="176"
-				y={ry(12, r)}
-				width={OUT_W[r]}
-				height="14"
-				rx="2"
-				style:opacity={r < p ? 1 : 0}
-				style:transform={tr(r < p ? 0 : -28)}
-			/>
-		{/each}
-	{:else if chapter === 'aggregation'}
-		<!-- rows sort into their groups, each group folds into one row, and the counts appear -->
-		<rect class="fill" x="20" y="12" width="24" height="14" rx="3" />
-		<rect class="fill" x="47" y="12" width="40" height="14" rx="3" />
-		<rect
-			class="t fill c3"
-			x="96"
-			y="12"
-			width="108"
-			height="14"
-			rx="3"
-			style:opacity={p >= 3 ? 1 : 0}
-		/>
-		{#each range(5) as r (r)}
-			{@const first = r < 2}
-			{@const to = p >= 2 ? GROUP[r] : p >= 1 ? SORTED[r] : r}
-			<g
-				class="t"
-				style:transform={tr(0, (to - r) * P)}
-				style:opacity={p >= 2 && !first ? 0 : 1}
-				style:transition-delay="{r * 50}ms"
-			>
-				<rect class={GROUP[r] ? 'gb' : 'ga'} x="20" y={ry(12, r)} width="24" height="14" rx="2" />
-				<rect class="cell" x="47" y={ry(12, r)} width="40" height="14" rx="2" />
-			</g>
-		{/each}
-		{#each [108, 72] as w, g (g)}
-			<rect
-				class="t ox {g ? 'gb' : 'ga'}"
-				x="96"
-				y={ry(12, g)}
-				width={w}
-				height="14"
-				rx="2"
-				style:transform={p >= 3 ? 'none' : 'scaleX(0)'}
-				style:opacity={p >= 3 ? 1 : 0}
-				style:transition-delay="{g * 120}ms"
-			/>
-		{/each}
-	{:else if chapter === 'joins'}
-		<!-- matching keys are linked one pair at a time; then the partners line up side by side -->
-		<rect class="fill" x="14" y="12" width="63" height="14" rx="3" />
-		{#each range(4) as r (r)}
-			{@const k = matchOf(0, r)}
-			<g class="t" style:opacity={p >= 4 && k < 0 ? 0.15 : 1}>
-				<rect class="cell" x="14" y={ry(12, r)} width="30" height="14" rx="2" />
+			{#if DIRTY[r]}
 				<rect
-					class="t cell"
-					class:hot={k >= 0 && p > k}
-					x="47"
-					y={ry(12, r)}
-					width="30"
-					height="14"
-					rx="2"
+					class="t no oc"
+					x="156"
+					y={ry(4, r) + 3}
+					width="8"
+					height="8"
+					rx="1"
+					style:opacity={p >= 2 ? 0 : 1}
+					style:transform={p >= 2 ? 'scale(0)' : 'none'}
 				/>
-			</g>
+			{/if}
 		{/each}
-		{#each MATCH as [a, b], k (k)}
-			<path
-				class="t line c2 wire"
-				d="M80,{36 + a * P}L147,{36 + b * P}"
-				pathLength="1"
-				style:stroke-dashoffset={p > k ? 0 : 1}
-				style:opacity={p >= 4 ? 0 : 1}
-			/>
-		{/each}
-		<g class="c2">
-			<rect
-				class="t fill"
-				x="150"
-				y="12"
-				width="63"
-				height="14"
-				rx="3"
-				style:transform={tr(p >= 4 ? -70 : 0)}
-			/>
-			{#each range(4) as r (r)}
-				{@const k = matchOf(1, r)}
-				<g
-					class="t"
-					style:transform={tr(
-						p >= 4 && k >= 0 ? -70 : 0,
-						p >= 4 && k >= 0 ? (MATCH[k][0] - r) * P : 0
-					)}
-					style:opacity={p >= 4 && k < 0 ? 0 : 1}
-				>
+		<rect
+			class="t guide"
+			x="64"
+			y={ry(4, 0) - 3}
+			width="112"
+			height={5 * P + 3}
+			rx="4"
+			style:opacity={p === 1 ? 1 : 0}
+		/>
+	{:else if chapter === 'shaping'}
+		<!-- one wide table splits in two; the key column, copied to both, links them -->
+		{#each range(5) as c (c)}
+			<g class="t" style:transform={tr(c >= 3 && p >= 1 ? 45 : 0)}>
+				<rect class="fill" x={cx(14, c, 30)} y="12" width="30" height="14" rx="3" />
+				{#each range(4) as r (r)}
 					<rect
 						class="t cell"
-						class:hot={k >= 0 && p > k}
-						x="150"
+						class:hot={c === 0 && p >= 2}
+						x={cx(14, c, 30)}
 						y={ry(12, r)}
 						width="30"
 						height="14"
 						rx="2"
 					/>
-					<rect class="cell" x="183" y={ry(12, r)} width="30" height="14" rx="2" />
-				</g>
-			{/each}
-		</g>
-	{:else if chapter === 'subqueries'}
-		<!-- the inner query folds into one value, hands it out, and the outer query filters with it -->
-		<rect class="fill" x="16" y="12" width="90" height="14" rx="3" />
-		{#each range(5) as r (r)}
-			{@const keep = r === 1 || r === 3}
-			<g class="t" style:opacity={p >= 4 && !keep ? 0.18 : 1} style:transition-delay="{r * 50}ms">
-				{#each range(3) as c (c)}
-					<rect
-						class="t cell"
-						class:hot={p >= 4 && keep}
-						x={cx(16, c, 28)}
-						y={ry(12, r)}
-						width="28"
-						height="14"
-						rx="2"
-					/>
 				{/each}
 			</g>
 		{/each}
-		<rect class="guide" x="144" y="10" width="82" height="98" rx="6" />
-		<g class="c2">
-			<rect class="fill" x="158" y="20" width="54" height="14" rx="3" />
+		<g class="t" style:opacity={p >= 1 ? 1 : 0}>
+			<rect class="fill" x={cx(14, 3, 30) + 12} y="12" width="30" height="14" rx="3" />
 			{#each range(4) as r (r)}
 				<rect
 					class="t cell"
-					x="158"
-					y={ry(20, r)}
-					width="54"
-					height="14"
-					rx="2"
-					style:transform={tr(0, p >= 1 ? (1.5 - r) * P : 0)}
-					style:opacity={p >= 2 ? 0 : p >= 1 ? 0.5 : 1}
-				/>
-			{/each}
-		</g>
-		<rect
-			class="t hot oc"
-			x="170"
-			y={ry(20, 1) + 8}
-			width="30"
-			height="14"
-			rx="3"
-			style:opacity={p >= 2 ? 1 : 0}
-			style:transform="{tr(p >= 3 ? -58 : 0)} scale({p >= 2 ? 1 : 0.2})"
-		/>
-	{:else if chapter === 'set-operations'}
-		<!-- both results stack into one; UNION drops the row that appears twice -->
-		<rect class="guide" x="143" y="15" width="77" height="77" rx="5" />
-		<text class="t label" x="104" y="60" text-anchor="middle" style:opacity={p >= 1 ? 1 : 0}>
-			UNION
-		</text>
-		{#each [14, 31, 72, 89] as y, i (i)}
-			<g class={i < 2 ? 'c1' : 'c2'} opacity="0.35">
-				<rect class="ghost" x="16" {y} width="30" height="14" rx="2" />
-				<rect class="ghost" x="49" {y} width={i === 1 || i === 2 ? 18 : 30} height="14" rx="2" />
-			</g>
-		{/each}
-		{#each [0, 1, 2, 3] as i (i)}
-			{@const fromY = [14, 31, 72, 89][i]}
-			{@const moved = p >= (i < 2 ? 1 : 2)}
-			{@const slot = i === 3 && p >= 4 ? 2 : i}
-			{@const dup = i === 2 && p >= 3}
-			<g
-				class="t {i < 2 ? 'c1' : 'c2'}"
-				style:transform={tr(moved ? 134 : 0, moved ? 22 + slot * P - fromY : 0)}
-				style:opacity={i === 2 && p >= 4 ? 0 : 1}
-				style:transition-delay="{(i % 2) * 90}ms"
-			>
-				<rect class="t cell" class:no={dup} x="16" y={fromY} width="30" height="14" rx="2" />
-				<rect
-					class="t cell"
-					class:no={dup}
-					x="49"
-					y={fromY}
-					width={i === 1 || i === 2 ? 18 : 30}
-					height="14"
-					rx="2"
-				/>
-			</g>
-		{/each}
-	{:else if chapter === 'window-functions'}
-		<!-- the window grows one row at a time; every row keeps its place and gets a running total -->
-		<rect class="fill" x="26" y="12" width="90" height="14" rx="3" />
-		<rect class="fill c2" x="124" y="12" width="90" height="14" rx="3" />
-		<rect
-			class="t soft c2"
-			x="22"
-			y={ry(12, 0) - 3}
-			width="196"
-			height="20"
-			rx="4"
-			style:transform={tr(0, p * P)}
-		/>
-		<path
-			class="t line c2 otop"
-			d="M16,{ry(12, 0)}V{ry(12, 4) + 14}"
-			style:transform="scaleY({(p + 1) / 5})"
-		/>
-		{#each range(5) as r (r)}
-			{#each range(3) as c (c)}
-				<rect class="cell" x={cx(26, c, 28)} y={ry(12, r)} width="28" height="14" rx="2" />
-			{/each}
-			<rect class="cell" x="124" y={ry(12, r)} width="90" height="14" rx="2" />
-			<rect
-				class="t hot ox"
-				x="124"
-				y={ry(12, r)}
-				width={RUNNING[r]}
-				height="14"
-				rx="2"
-				style:transform={r <= p ? 'none' : 'scaleX(0)'}
-				style:opacity={r <= p ? 1 : 0}
-			/>
-		{/each}
-	{:else if chapter === 'changing-data'}
-		<!-- INSERT adds a row, UPDATE changes two values, DELETE removes a row and the rest moves up -->
-		<rect class="fill" x="40" y="12" width="169" height="14" rx="3" />
-		{#each range(5) as r (r)}
-			{@const inserted = r === 4}
-			<g
-				class="t"
-				style:opacity={(inserted && p < 1) || (r === 2 && p >= 4) ? 0 : 1}
-				style:transform={tr(inserted && p < 1 ? 28 : 0, r >= 3 && p >= 4 ? -P : 0)}
-			>
-				{#each range(4) as c (c)}
-					<rect
-						class="t cell"
-						class:ok={inserted}
-						class:hot={r === 1 && c >= 2 && p >= 2}
-						class:no={r === 2 && p >= 3}
-						style:transition-delay="{c * 50}ms"
-						x={cx(40, c, 40)}
-						y={ry(12, r)}
-						width="40"
-						height="14"
-						rx="2"
-					/>
-				{/each}
-			</g>
-		{/each}
-	{:else if chapter === 'creating-tables'}
-		<!-- the columns are defined one by one (the rows stay empty); then ALTER TABLE adds one more -->
-		<text class="t label" x="120" y="60" text-anchor="middle" style:opacity={p === 0 ? 1 : 0}>
-			CREATE TABLE
-		</text>
-		<rect
-			class="t guide"
-			x="161"
-			y="8"
-			width="48"
-			height="90"
-			rx="4"
-			style:opacity={p >= 4 ? 1 : 0}
-		/>
-		{#each range(4) as c (c)}
-			{@const shown = p > c}
-			<g class={c === 3 ? 'c3' : 'c1'}>
-				<rect
-					class="t fill ox"
-					x={cx(36, c, 40)}
-					y="12"
-					width="40"
-					height="14"
-					rx="3"
-					style:opacity={shown ? 1 : 0}
-					style:transform={shown ? 'none' : 'scaleX(0.1)'}
-				/>
-				{#each range(4) as r (r)}
-					<rect
-						class="t null"
-						x={cx(36, c, 40)}
-						y={ry(12, r)}
-						width="40"
-						height="14"
-						rx="2"
-						style:opacity={shown ? 1 : 0}
-						style:transition-delay="{shown ? 150 + r * 70 : 0}ms"
-					/>
-				{/each}
-			</g>
-		{/each}
-	{:else if chapter === 'modelling'}
-		<!-- the link table gets one row per pair, wiring a row on the left to a row on the right -->
-		<rect class="fill" x="14" y="12" width="63" height="14" rx="3" />
-		<rect class="fill c3" x="104" y="30" width="31" height="14" rx="3" />
-		<rect class="fill c2" x="166" y="12" width="63" height="14" rx="3" />
-		{#each range(4) as r (r)}
-			{@const a = LINKS.findIndex((l) => l[0] === r)}
-			{@const b = LINKS.findIndex((l) => l[1] === r)}
-			<rect class="cell" x="14" y={ry(12, r)} width="30" height="14" rx="2" />
-			<rect
-				class="t cell"
-				class:hot={a >= 0 && p > a}
-				x="47"
-				y={ry(12, r)}
-				width="30"
-				height="14"
-				rx="2"
-			/>
-			<g class="c2">
-				<rect
-					class="t cell"
-					class:hot={b >= 0 && p > b}
-					x="166"
+					class:hot={p >= 2}
+					x={cx(14, 3, 30) + 12}
 					y={ry(12, r)}
 					width="30"
 					height="14"
 					rx="2"
 				/>
-				<rect class="cell" x="199" y={ry(12, r)} width="30" height="14" rx="2" />
-			</g>
-		{/each}
-		{#each LINKS as [a, b], k (k)}
-			<g
-				class="t c3 oc"
-				style:opacity={p > k ? 1 : 0}
-				style:transform={p > k ? 'none' : 'scale(0.4)'}
-			>
-				<rect class="soft" x="104" y={ry(30, k)} width="14" height="14" rx="2" />
-				<rect class="soft" x="121" y={ry(30, k)} width="14" height="14" rx="2" />
-			</g>
-			<path
-				class="t line wire"
-				d="M79,{36 + a * P}L102,{54 + k * P}"
-				pathLength="1"
-				style:stroke-dashoffset={p > k ? 0 : 1}
-			/>
-			<path
-				class="t line c2 wire"
-				d="M137,{54 + k * P}L164,{36 + b * P}"
-				pathLength="1"
-				style:stroke-dashoffset={p > k ? 0 : 1}
-				style:transition-delay="{p > k ? 300 : 0}ms"
-			/>
-		{/each}
-	{:else if chapter === 'indexes'}
-		<!-- the lookup walks the tree: root, the right leaf, straight to the one row -->
-		{#each [0, 1, 2] as i (i)}
-			<path class="axis" d="M{44 + i * 10},30L{22 + i * 34},62" />
-			<rect
-				class="t ink"
-				class:lit={i === 2 && p >= 2}
-				x={8 + i * 34}
-				y="62"
-				width="28"
-				height="14"
-				rx="3"
-			/>
-		{/each}
-		<rect class="t ink" class:lit={p >= 1} x="34" y="14" width="40" height="16" rx="4" />
+			{/each}
+		</g>
 		<path
-			class="t line c2 wire"
-			d="M64,30L90,62"
+			class="t line wire c2"
+			d="M29,{ry(12, 3) + 18} C29,{ry(12, 3) + 30} {cx(14, 3, 30) + 27},{ry(12, 3) + 30} {cx(
+				14,
+				3,
+				30
+			) + 27},{ry(12, 3) + 18}"
 			pathLength="1"
 			style:stroke-dashoffset={p >= 2 ? 0 : 1}
 		/>
-		<path
-			class="t line c2 wire"
-			d="M100,76L124,{ry(12, 3) + 7}"
-			pathLength="1"
-			style:stroke-dashoffset={p >= 3 ? 0 : 1}
-		/>
-		<rect class="fill" x="126" y="12" width="87" height="14" rx="3" />
-		{#each range(5) as r (r)}
-			{#each range(3) as c (c)}
-				<rect
-					class="t cell"
-					class:hot={r === 3 && p >= 4}
-					style:transition-delay="{c * 50}ms"
-					x={cx(126, c, 27)}
-					y={ry(12, r)}
-					width="27"
-					height="14"
-					rx="2"
-				/>
-			{/each}
+	{:else if chapter === 'load'}
+		<!-- rows from staging move into the target table: one updates a row, two are inserted -->
+		<rect class="fill" x="140" y="6" width="80" height="14" rx="3" />
+		{#each range(4) as r (r)}
+			<rect class={r < 2 ? 'cell' : 'null'} x="140" y={ry(6, r)} width="80" height="14" rx="2" />
 		{/each}
-	{:else if chapter === 'transactions'}
-		<!-- three changes collect in a transaction; COMMIT applies them to the table all at once -->
-		<rect class="t frame" class:committed={p >= 4} x="16" y="18" width="80" height="84" rx="6" />
-		{#each [0, 1, 2] as i (i)}
+		{#each range(3) as s (s)}
 			<rect
-				class="t oc"
-				class:pending={p < 4}
-				class:ok={p >= 4}
-				x="26"
-				y={34 + i * 20}
-				width={56 - i * 10}
-				height="12"
-				rx="3"
-				style:opacity={p > i ? 1 : 0}
-				style:transform={p > i ? 'none' : 'scale(0.3)'}
+				class="t cell c2"
+				class:hot={p >= 2 && UPDATE[s]}
+				class:ok={p >= 2 && !UPDATE[s]}
+				style:transform={tr(p >= 1 ? 120 : 0, p >= 1 ? (TARGET[s] - s) * P : 0)}
+				style:transition-delay="{s * 90}ms"
+				x="20"
+				y={ry(6, s)}
+				width="80"
+				height="14"
+				rx="2"
+			/>
+		{/each}
+	{:else if chapter === 'quality'}
+		<!-- rows pass a check; the one that fails is set aside in quarantine -->
+		<line class="axis" x1="118" y1="10" x2="118" y2="84" />
+		<rect class="guide" x="86" y="92" width="68" height="22" rx="4" />
+		{#each range(4) as r (r)}
+			{@const bad = r === BAD}
+			<rect
+				class="t cell"
+				class:ok={p >= 1 && !bad}
+				class:no={p >= 1 && bad}
+				style:transform={bad
+					? tr(p >= 2 ? 70 : p >= 1 ? 30 : 0, p >= 2 ? 96 - ry(4, r) : 0)
+					: tr(p >= 1 ? 140 : 0)}
+				style:transition-delay="{r * 70}ms"
+				x="20"
+				y={ry(4, r)}
+				width="60"
+				height="14"
+				rx="2"
+			/>
+		{/each}
+	{:else if chapter === 'operations'}
+		<!-- runs on a time axis go through one by one; one fails and is retried -->
+		<line class="axis" x1="16" y1={BASE} x2="224" y2={BASE} />
+		{#each range(5) as i (i)}
+			<rect
+				class="t cell {runState(i)}"
+				style:transition-delay="{i * 70}ms"
+				x={24 + i * 40}
+				y={BASE - 32}
+				width="28"
+				height="28"
+				rx="4"
 			/>
 		{/each}
 		<path
-			class="t line c3 wire"
-			d="M100,60H120"
+			class="t line wire c2"
+			d="M{24 + FAILED * 40 + 4},{BASE - 38} C{24 + FAILED * 40 + 4},{BASE - 62} {24 +
+				FAILED * 40 +
+				24},{BASE - 62} {24 + FAILED * 40 + 24},{BASE - 40}"
 			pathLength="1"
-			style:stroke-dashoffset={p >= 4 ? 0 : 1}
+			style:stroke-dashoffset={p >= 3 ? 0 : 1}
 		/>
-		<rect class="fill" x="126" y="12" width="87" height="14" rx="3" />
-		{#each range(5) as r (r)}
-			{#each range(3) as c (c)}
-				<rect
-					class="t cell"
-					class:ok={[1, 2, 4].includes(r) && p >= 5}
-					x={cx(126, c, 27)}
-					y={ry(12, r)}
-					width="27"
-					height="14"
-					rx="2"
-				/>
-			{/each}
-		{/each}
 	{/if}
 </svg>
-
-<style>
-	.ga {
-		fill: color-mix(in srgb, var(--series-1) 65%, transparent);
-	}
-	.gb {
-		fill: color-mix(in srgb, var(--series-2) 65%, transparent);
-	}
-	.null.found {
-		stroke: var(--series-4);
-		stroke-width: 2.2;
-		stroke-dasharray: none;
-	}
-	.box.busy {
-		stroke: var(--series-2);
-		fill: color-mix(in srgb, var(--series-2) 25%, var(--surface));
-	}
-	.pending {
-		fill: color-mix(in srgb, var(--series-2) 35%, transparent);
-	}
-	.frame {
-		fill: none;
-		stroke: var(--ink-2);
-		stroke-width: 1.5;
-		stroke-dasharray: 4 4;
-	}
-	.frame.committed {
-		stroke: var(--series-3);
-		stroke-width: 2.5;
-		stroke-dasharray: none;
-	}
-</style>

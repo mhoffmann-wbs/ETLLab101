@@ -74,7 +74,7 @@ deploys `build/` to Pages.
   root `/` redirects by browser language. `lib/modules/registry.ts` discovers modules via `import.meta.glob`, so
   adding a module never touches routes. Chapters (numbered from 0) are fixed in `chapters.ts`. Shared UI strings go
   in `src/lib/i18n/{en,de}.ts`, which must have the same keys (`satisfies` enforces it). `ui/ChapterArt.svelte`
-  still borrows SQLLab pictures through a `BORROWED` map until each chapter gets its own art.
+  draws each chapter's tile art (a short story in phases, vocabulary in `ui/art.css`).
 - **Modules**: a folder `src/lib/modules/<chapter>/<slug>/` with `meta.ts`, `content.{en,de}.md`, a module-local
   `Lesson.svelte` (own state, local `{en,de}` strings), optional `python.ts` (`(params) => string`, rendered with
   `<PythonPanel>`) and `Art.svelte` (tile art built from `ui/art.css`). `registry.test.ts` checks content in both

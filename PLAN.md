@@ -244,7 +244,9 @@ head coaches change every day (Patriots: Belichick → Mayo → Vrabel). One cap
       the glued text gets past the saved pages). Retries & backoff are covered by `extract-web/http-requests`
       and mentioned in `dags` (task retries), so they got no module of their own. Explorer links: load →
       incremental, personnel → backfill
-- [ ] Each chapter's own `ChapterArt` (replace the `BORROWED` map)
+- [x] Each chapter's own `ChapterArt` (the `BORROWED` map is gone): a record through E/T/L, a table lifted out of a
+      page, three sources into one table, marks removed from a column, a wide table split by its key, staging rows
+      upserted, a failing row set aside, runs on a time axis with a retry
 - [ ] Full a11y audit (light/dark, EN/DE, W=500), deploy
 
 ## Additional examples (backlog)
